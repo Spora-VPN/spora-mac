@@ -24,7 +24,14 @@ import SporaKit
 ///     press the default button of Sparkle's window: Install Update, Install and Relaunch)
 @MainActor
 enum DebugController {
+    /// Where shots go: dev.sh's artifacts/ (`SPORA_ARTIFACTS_DIR`). A
+    /// sandboxed build (one signed with a team) may not write there: it
+    /// writes into its container's artifacts/, and dev.sh moves them out.
     static var artifactsDir: URL = {
+        if ProcessInfo.processInfo.environment["APP_SANDBOX_CONTAINER_ID"] != nil {
+            return URL(fileURLWithPath: NSHomeDirectory(), isDirectory: true)
+                .appendingPathComponent("artifacts", isDirectory: true)
+        }
         if let env = ProcessInfo.processInfo.environment["SPORA_ARTIFACTS_DIR"] {
             return URL(fileURLWithPath: env, isDirectory: true)
         }

@@ -5,7 +5,9 @@
 build/
 build-direct/
 build-release/
-# scripts/release.sh's output: DMGs and the appcast as last published
+build-store/
+# scripts/release.sh's output: DMGs and the appcast as last published, the App
+# Store's packages and archives (dist/app-store/)
 dist/
 DerivedData/
 *.xcuserdatad/

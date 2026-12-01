@@ -2,6 +2,17 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- The Mac App Store requires the app sandbox. The app is the exit of
+	     its shares (the core's netstack, in this process): it dials out to
+	     the relays and to wherever a share's users go, and takes incoming
+	     QUIC on the share's socket. Everything it keeps is in its container
+	     and the app group's; the Keychain items are the app's own. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.network.server</key>
+	<true/>
 	<!-- Manage the packet-tunnel via NETunnelProviderManager (connect/use side). -->
 	<key>com.apple.developer.networking.networkextension</key>
 	<array>
@@ -9,8 +20,8 @@
 	</array>
 	<!-- Universal links: https://spora.to/s/<token>. Requires the server-side
 	     AASA at https://spora.to/.well-known/apple-app-site-association, naming
-	     the app ID of the team that signs the app (not served yet). The spora://
-	     custom scheme works without it. -->
+	     the app ID of the team that signs the app. The spora:// custom scheme
+	     works without it. -->
 	<key>com.apple.developer.associated-domains</key>
 	<array>
 		<string>applinks:spora.to</string>

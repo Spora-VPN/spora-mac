@@ -50,6 +50,8 @@ INSTALLED="/Applications/Spora.app"
 if [ "$DIRECT" = 1 ]; then RUN_APP="$INSTALLED"; else RUN_APP="$APP"; fi
 BIN="$RUN_APP/Contents/MacOS/Spora"
 ARTIFACTS="$ROOT/artifacts"
+# A sandboxed build (signed with a team) writes its shots into its container.
+SANDBOX_ARTIFACTS="$HOME/Library/Containers/to.spora.macos/Data/artifacts"
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister"
 
 send() { open "spora-debug://$1" >/dev/null 2>&1 || true; }
@@ -130,13 +132,20 @@ cmd_run() {
 
 cmd_quit() { send "quit"; sleep 0.3; pkill -x Spora >/dev/null 2>&1 || true; }
 
+# Moves what a sandboxed build wrote into its container to artifacts/.
+collect_shots() {
+  [ -d "$SANDBOX_ARTIFACTS" ] || return 0
+  mkdir -p "$ARTIFACTS"
+  find "$SANDBOX_ARTIFACTS" -maxdepth 1 -type f -name '*.png' -exec mv -f {} "$ARTIFACTS/" \;
+}
+
 cmd_shot() {
   local name="${1:-shot}"
   local out="$ARTIFACTS/$name.png"
   rm -f "$out"
   send "shot?name=$name"
   # Wait for the self-capture to land.
-  for _ in $(seq 1 30); do [ -f "$out" ] && break; sleep 0.2; done
+  for _ in $(seq 1 30); do collect_shots; [ -f "$out" ] && break; sleep 0.2; done
   if [ -f "$out" ]; then echo "wrote $out"; else echo "shot failed: $out not written" >&2; return 1; fi
 }
 

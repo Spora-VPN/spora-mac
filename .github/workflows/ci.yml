@@ -13,8 +13,9 @@ env:
 
 jobs:
   # Builds the core's FFI at the pinned ref, then the app and its tunnel
-  # extension, unsigned, in Debug and Release, the direct download's build
-  # (system extension) in Release, and runs SporaKitTests. Signing
+  # extension, unsigned, in Debug and Release, archives it as the App Store
+  # build is archived, builds the direct download's build (system extension)
+  # in Release, and runs SporaKitTests. Signing
   # and the NetworkExtension entitlements need a paid Apple Developer team,
   # which CI does not have.
   build:
@@ -70,6 +71,22 @@ jobs:
         run: >
           xcodebuild -project Spora.xcodeproj -scheme Spora -configuration Release
           -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+
+      # The App Store build (scripts/release.sh --app-store): its export takes
+      # an app's archive only, which nothing but the app installs itself into
+      # (a framework beside it makes a generic archive), and App Review an
+      # app with the sandbox. Unsigned, so the entitlements are the source's.
+      - name: Archive (App Store build)
+        working-directory: spora-mac
+        run: |
+          xcodebuild -project Spora.xcodeproj -scheme Spora -configuration Release \
+            -derivedDataPath build -archivePath build/Spora.xcarchive \
+            CODE_SIGNING_ALLOWED=NO archive
+          archive=build/Spora.xcarchive
+          test "$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:ApplicationPath' "$archive/Info.plist")" = Applications/Spora.app
+          test "$(ls "$archive/Products")" = Applications
+          test -f "$archive/Products/Applications/Spora.app/Contents/Resources/PrivacyInfo.xcprivacy"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.app-sandbox' App/Spora.entitlements)" = true
 
       # The direct download: the tunnel as a system extension (SPORA_DIRECT).
       - name: Build direct (Release)

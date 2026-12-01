@@ -48,7 +48,10 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos.SporaDesign
         DEFINES_MODULE: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
-        SKIP_INSTALL: "NO"
+        # Embedded in the app, never installed on its own: an archive with
+        # a framework beside the app is a generic one, which no App Store
+        # export takes.
+        SKIP_INSTALL: "YES"
 
   SporaKit:
     type: framework
@@ -62,7 +65,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos.SporaKit
         DEFINES_MODULE: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
-        SKIP_INSTALL: "NO"
+        SKIP_INSTALL: "YES" # as SporaDesign
         LIBRARY_SEARCH_PATHS: $(SRCROOT)/rust-out/lib
         OTHER_LDFLAGS: -lspora_ffi -lresolv
     dependencies:
@@ -84,13 +87,17 @@ targets:
 
   # The App Store build (and the day-to-day dev build): the tunnel as an app
   # extension in Contents/PlugIns. App extensions are App Store only on macOS
-  # (TN3134), so the spora.to download is SporaDirect below.
+  # (TN3134), so the spora.to download is SporaDirect below. Sandboxed, as
+  # the App Store requires (App/Spora.entitlements). scripts/release.sh
+  # --app-store archives it signed by hand for the App Store: the profiles'
+  # names come from the environment, never the repo.
   Spora:
     templates: [SporaApp]
     settings:
       base:
         ENABLE_HARDENED_RUNTIME: "NO"
         CODE_SIGN_ENTITLEMENTS: App/Spora.entitlements
+        PROVISIONING_PROFILE_SPECIFIER: $(SPORA_PROFILE_APP)
     dependencies:
       - target: SporaTunnelExt
         embed: true   # into Contents/PlugIns
@@ -166,6 +173,7 @@ targets:
         GENERATE_INFOPLIST_FILE: "NO"
         ENABLE_HARDENED_RUNTIME: "NO"
         CODE_SIGN_ENTITLEMENTS: Tunnel/SporaTunnelExt.entitlements
+        PROVISIONING_PROFILE_SPECIFIER: $(SPORA_PROFILE_TUNNEL)
         # Load SporaKit from the host app's Frameworks dir at runtime (the appex
         # lives at Spora.app/Contents/PlugIns/SporaTunnelExt.appex).
         LD_RUNPATH_SEARCH_PATHS:

@@ -36,8 +36,34 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `-allowProvisioningUpdates`); other arguments go to xcodebuild. An unsigned build runs all
   but the tunnel extension (the window, the menu bar, shares): its app group is empty, so
   records and the log go to Application Support/Spora (`SporaPaths.appGroup` ignores an
-  unprefixed group too), and `SecretStore` falls back to 0600 files where the Keychain would
-  prompt. The tunnel extension needs a paid team (NetworkExtension). Never commit a team ID.
+  unprefixed group too). `SecretStore` keeps to the login Keychain (0600 files only when a
+  Keychain call fails). A Keychain item answers only the signature that made it: a build
+  signed otherwise (another identity, or an ad-hoc rebuild) that reads one meets macOS's
+  access prompt and waits on it, `kSecUseAuthenticationUIFail` notwithstanding, so on a Mac
+  where another build made `to.spora.macos.*` items its service never starts. The tunnel
+  extension needs a paid team (NetworkExtension). Never commit a team ID.
+- **App Store build** (ADR-002): the `Spora` target, the tunnel as an app extension, with the
+  app sandbox wherever it is signed (`App/Spora.entitlements`: network client and server,
+  nothing more). Its Application Support, Caches and defaults are then in
+  `~/Library/Containers/to.spora.macos/Data/`, the harness's shots too (`dev.sh shot` moves
+  them out). A share's exit runs inside the sandbox; its DNS forwarder reads
+  `/etc/resolv.conf`, which the sandbox allows. `scripts/release.sh --app-store` (the build
+  Mac, the GUI session) archives it in Release, universal, signed with the team's Apple
+  Distribution certificate and the Mac App Store profiles named by `SPORA_STORE_PROFILE_APP`
+  / `SPORA_STORE_PROFILE_TUNNEL` (defaults "Spora macOS App Store", "Spora macOS Tunnel App
+  Store"), checks the archived app (version, both architectures, the sandbox on the app and
+  its extension, no Sparkle, no system extension), and exports
+  `dist/app-store/<version>/Spora.pkg`, signed with the Mac Installer Distribution
+  certificate, the archive beside it. The preflight, version, build number and tag are the
+  direct release's. It uploads nothing: the upload to App Store Connect (Transporter, or
+  `xcrun altool --upload-package` with an API key) is its own step, asked for first, then
+  TestFlight, then review. The frameworks never install themselves (`SKIP_INSTALL`): a
+  framework beside the app in the archive makes a generic archive, which no App Store export
+  takes (CI archives the app and checks). The store also wants `LSApplicationCategoryType`
+  (both Info.plists) and the privacy manifest `App/Resources/PrivacyInfo.xcprivacy`, the
+  reasons for the APIs Apple asks about (file timestamps, disk space, user defaults): a new
+  use of one (the core's too) adds its reason there. What the app collects, its export
+  compliance and its listing are entered in App Store Connect.
 - **Direct download build** (ADR-002): the `SporaDirect` target is the same app with
   `SPORA_DIRECT` set, embedding the tunnel as a system extension (`SporaTunnelSysExt`: the
   `Tunnel/` sources plus `TunnelSystemExtension/`, its own SporaKit copy, bundle named after
@@ -65,7 +91,7 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   login keychain, from Sparkle's `generate_keys`), and Sparkle installs nothing that fails
   it. The "Sign Sparkle's helpers" script phase signs the executables inside
   Sparkle.framework with the app's identity, the hardened runtime and a timestamp, or
-  notarization refuses them. The app has no app sandbox, so Sparkle's XPC services stay
+  notarization refuses them. The direct app has no app sandbox, so Sparkle's XPC services stay
   unused.
 - **After an update** the relaunched app replaces the system extension at launch, before
   it reconciles the tunnel (`TunnelManager.replaceOutdatedExtension`): only when macOS has
@@ -137,7 +163,8 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
 - **Where things live**: records (`records/`) and the diagnostic log (`diag/`) in the app group
   container `$(DEVELOPMENT_TEAM).to.spora.macos` (`SPORA_APP_GROUP`; none without a team), because the tunnel
   extension writes them too and the app's service bundles and uploads them; the service state
-  (`service/`) and connection logs (`connlog/`) in Application Support/Spora. All excluded from
+  (`service/`) and connection logs (`connlog/`) in Application Support/Spora (the container's,
+  in a sandboxed build). All excluded from
   Time Machine. The direct build's system extension runs as root, so the group container it
   writes into is root's, not the user's: the app fetches its records and log into its own.
 - **The hand-over (direct build)**: the system extension serves its `records/` and `diag/` to
