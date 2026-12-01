@@ -20,5 +20,10 @@
 	<array>
 		<string>$(SPORA_APP_GROUP)</string>
 	</array>
+	<!-- SecretStore's Keychain access group (see Spora.entitlements). -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)to.spora.macos</string>
+	</array>
 </dict>
 </plist>

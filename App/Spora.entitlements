@@ -32,5 +32,14 @@
 	<array>
 		<string>$(SPORA_APP_GROUP)</string>
 	</array>
+	<!-- SecretStore's items (share blobs, the service's state key, the relay
+	     settings) live in the data protection Keychain under this access
+	     group: the team-prefixed App ID, the same in the direct download
+	     (SporaDirect.entitlements), so either build reads what the other
+	     saved, with no prompt. The profiles allow <team>.*. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)to.spora.macos</string>
+	</array>
 </dict>
 </plist>

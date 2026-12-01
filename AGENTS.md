@@ -19,7 +19,8 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `telemetry-required`, and real actions: `create-share`, `toggle`, `make-new-link`, `delete`,
   `export-report`, `telemetry?on=`, `updates?do=check|accept` (the direct build's Sparkle).
 - `xcodebuild … -scheme Spora test` runs `SporaKitTests` (relay-address checks, error mapping,
-  `SPORA_API` parsing, the store migration, the diagnostics hand-over).
+  `SPORA_API` parsing, the store migration, `SecretStore`'s file fallback, the diagnostics
+  hand-over).
 - Rust FFI: `../spora/build-ffi-apple.sh` builds the staticlib + Swift bindings into
   `rust-out/` here (gitignored: rebuild it after pulling the core). Rust changes are made in
   `../spora` (its own repo — commit separately).
@@ -36,11 +37,15 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `-allowProvisioningUpdates`); other arguments go to xcodebuild. An unsigned build runs all
   but the tunnel extension (the window, the menu bar, shares): its app group is empty, so
   records and the log go to Application Support/Spora (`SporaPaths.appGroup` ignores an
-  unprefixed group too). `SecretStore` keeps to the login Keychain (0600 files only when a
-  Keychain call fails). A Keychain item answers only the signature that made it: a build
-  signed otherwise (another identity, or an ad-hoc rebuild) that reads one meets macOS's
-  access prompt and waits on it, `kSecUseAuthenticationUIFail` notwithstanding, so on a Mac
-  where another build made `to.spora.macos.*` items its service never starts. The tunnel
+  unprefixed group too), and `SecretStore` keeps the secrets in 0600 files: it uses the
+  data protection Keychain only in the access group a signed build carries
+  (`keychain-access-groups`: `$(AppIdentifierPrefix)to.spora.macos`, in both apps'
+  entitlements; the profiles allow `<team>.*`), and touches no Keychain without it. Items
+  there answer that entitlement, not the signature that made them: the direct and App Store
+  builds, an update and a rebuild read each other's, never prompted. Never the login
+  Keychain, where builds before it kept them (left there, unread): its items answer only
+  the signature that made them, and a read by another one waits on macOS's access prompt,
+  `kSecUseAuthenticationUIFail` notwithstanding, so a service start hung on it. The tunnel
   extension needs a paid team (NetworkExtension). Never commit a team ID.
 - **App Store build** (ADR-002): the `Spora` target, the tunnel as an app extension, with the
   app sandbox wherever it is signed (`App/Spora.entitlements`: network client and server,
@@ -52,7 +57,7 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   Distribution certificate and the Mac App Store profiles named by `SPORA_STORE_PROFILE_APP`
   / `SPORA_STORE_PROFILE_TUNNEL` (defaults "Spora macOS App Store", "Spora macOS Tunnel App
   Store"), checks the archived app (version, both architectures, the sandbox on the app and
-  its extension, no Sparkle, no system extension), and exports
+  its extension, the Keychain access group, no Sparkle, no system extension), and exports
   `dist/app-store/<version>/Spora.pkg`, signed with the Mac Installer Distribution
   certificate, the archive beside it. The preflight, version, build number and tag are the
   direct release's. It uploads nothing: the upload to App Store Connect (Transporter, or
@@ -104,8 +109,9 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   commit the release tags; build number: `git rev-list --count HEAD` (dev builds use epoch
   seconds, far above it: a Mac that ran one is never offered a release). It builds the
   core's release library and a universal Release `SporaDirect` signed as `dev.sh --direct
-  build` signs, notarizes and staples the app, then a DMG (the app beside a link to
-  /Applications), signed, notarized and stapled, signs that for Sparkle, adds its entry to
+  build` signs (and checks its Keychain access group), notarizes and staples the app, then
+  a DMG (the app beside a link to /Applications), signed, notarized and stapled, signs that
+  for Sparkle, adds its entry to
   `dist/appcast.xml` (keep the published appcast there, or download it from the feed
   first), and offers the `v<version>` tag. It publishes nothing: publishing is its own step,
   on spora.to (spora-web's AGENTS.md has how), `Spora-<version>.dmg` first, then
@@ -211,8 +217,8 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
 - Status arrows: ↑ share, ↓ use. Dual role shows both lines, no collapse.
 - Errors: enum-mapped to localized strings (raw Rust messages are debug text); attributed to a
   connection at failure time; survive service teardown.
-- Secrets → Keychain (`SecretStore`): share blobs, the service's state key, relay tokens. Share
-  URLs are bearer credentials.
+- Secrets → the data protection Keychain (`SecretStore`): share blobs, the service's state key,
+  relay tokens. Share URLs are bearer credentials.
 - The tunnel provider must stay tiny and sandboxed — one source set, packaged as an appex (Debug
   + App Store) and a system extension (Developer ID); app-side state reconciles from
   NEVPNStatus + provider messages. Never activate the system extension for someone who has not

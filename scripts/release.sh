@@ -23,7 +23,9 @@
 #   3. Builds the core's release library (build-ffi-apple.sh, no --debug), then
 #      SporaDirect in Release, universal, signed with Developer ID as
 #      `dev.sh --direct build` signs it (the profiles named by
-#      SPORA_PROFILE_APP / SPORA_PROFILE_TUNNEL).
+#      SPORA_PROFILE_APP / SPORA_PROFILE_TUNNEL), and checks it: its version,
+#      both architectures, Developer ID's signature, SecretStore's Keychain
+#      access group (<team>.to.spora.macos).
 #   4. Notarizes and staples the app (keychain profile SPORA_NOTARY_PROFILE,
 #      default spora-notary), puts it in a DMG beside a link to /Applications,
 #      signs the DMG, notarizes and staples it too.
@@ -45,8 +47,8 @@
 #      SPORA_STORE_PROFILE_TUNNEL (defaults "Spora macOS App Store", "Spora
 #      macOS Tunnel App Store").
 #   4. Checks the archived app: its version, both architectures, Apple
-#      Distribution's signature, the sandbox on the app and its extension, no
-#      Sparkle and no system extension.
+#      Distribution's signature, the sandbox on the app and its extension,
+#      SecretStore's Keychain access group, no Sparkle and no system extension.
 #   5. Exports dist/app-store/<version>/Spora.pkg for App Store Connect,
 #      signed with the team's Mac Installer Distribution certificate (3rd
 #      Party Mac Developer Installer); the archive stays beside it, for
@@ -145,6 +147,16 @@ mkdir -p "$DIST"
 SPORA_MAC_OUT="$PWD/rust-out" "$CORE_DIR/build-ffi-apple.sh"
 xcodegen generate >/dev/null
 plist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Contents/Info.plist"; }
+# SecretStore's Keychain access group (App/*.entitlements): an app signed
+# without it keeps the secrets in files.
+check_keychain_group() {
+  local ent group
+  ent=$(mktemp)
+  codesign -d --entitlements - --xml "$1" > "$ent" 2>/dev/null
+  group=$(/usr/libexec/PlistBuddy -c 'Print :keychain-access-groups:0' "$ent" 2>/dev/null)
+  rm -f "$ent"
+  [ "$group" = "$TEAM.to.spora.macos" ] || die "$1's Keychain access group is '$group', not $TEAM.to.spora.macos"
+}
 
 offer_tag() {
   local sha256="$1" artifact="$2"
@@ -203,6 +215,7 @@ if [ "$STORE" = 1 ]; then
       || die "$b allows a debugger (get-task-allow)"
   done
   rm -f "$ENT"
+  check_keychain_group "$APP"
   echo "signed: $IDENTITY"
 
   # --- 5. the package for App Store Connect
@@ -280,6 +293,7 @@ done
 codesign --verify --deep --strict "$APP" || die "the app's signature does not verify"
 IDENTITY=$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=\(Developer ID Application: .*\)$/\1/p' | head -1)
 [ -n "$IDENTITY" ] || die "the app is not signed with Developer ID"
+check_keychain_group "$APP"
 echo "signed: $IDENTITY"
 
 # --- 4. notarized app, notarized DMG
