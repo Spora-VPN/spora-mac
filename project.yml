@@ -106,7 +106,7 @@ targets:
   # notarized, the tunnel as a system extension in
   # Contents/Library/SystemExtensions, activated on the first connect
   # (`SPORA_DIRECT`). Same bundle ids as the App Store build; the two are
-  # never installed together.
+  # never installed together. Sandboxed like it (App/SporaDirect.entitlements).
   SporaDirect:
     templates: [SporaApp]
     settings:

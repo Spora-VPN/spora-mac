@@ -95,6 +95,15 @@ jobs:
           xcodebuild -project Spora.xcodeproj -scheme SporaDirect -configuration Release
           -derivedDataPath build-direct CODE_SIGNING_ALLOWED=NO build
 
+      # Sandboxed like the App Store build (unsigned here, so the source's
+      # entitlements), so it installs an update through Sparkle's installer
+      # launcher.
+      - name: Sandbox in the direct build
+        working-directory: spora-mac
+        run: |
+          test "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.app-sandbox' App/SporaDirect.entitlements)" = true
+          test "$(/usr/libexec/PlistBuddy -c 'Print :SUEnableInstallerLauncherService' build-direct/Build/Products/Release/Spora.app/Contents/Info.plist)" = true
+
       # The App Store forbids self-updaters: Sparkle is the direct build's alone.
       - name: Sparkle only in the direct build
         working-directory: spora-mac

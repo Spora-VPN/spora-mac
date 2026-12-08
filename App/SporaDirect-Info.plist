@@ -36,7 +36,9 @@
 	     SPORA_UPDATE_FEED (project.yml; a debug build's answers nothing).
 	     Every update is signed with the EdDSA key whose public half is
 	     below (the private half: the build Mac's login keychain). It checks
-	     daily without asking first, and asks before it installs. -->
+	     daily without asking first, and asks before it installs. The app is
+	     sandboxed: its installer launcher service installs the update (the
+	     app downloads it itself, so the downloader service stays off). -->
 	<key>SUFeedURL</key>
 	<string>$(SPORA_UPDATE_FEED)</string>
 	<key>SUPublicEDKey</key>
@@ -44,6 +46,8 @@
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>SUEnableInstallerLauncherService</key>
 	<true/>
 	<key>CFBundleURLTypes</key>
 	<array>

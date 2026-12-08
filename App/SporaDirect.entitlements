@@ -2,6 +2,22 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<!-- The app sandbox, as in the App Store build (see Spora.entitlements):
+	     the exit of its shares dials out and takes incoming QUIC. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<key>com.apple.security.network.server</key>
+	<true/>
+	<!-- Sparkle installs an update through its installer launcher XPC
+	     service (SUEnableInstallerLauncherService), whose installer and
+	     status services the sandbox must let the app look up. -->
+	<key>com.apple.security.temporary-exception.mach-lookup.global-name</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)-spks</string>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)-spki</string>
+	</array>
 	<!-- Manage the packet tunnel via NETunnelProviderManager; its provider is
 	     the system extension, so the Developer ID value. -->
 	<key>com.apple.developer.networking.networkextension</key>

@@ -24,8 +24,10 @@
 #      SporaDirect in Release, universal, signed with Developer ID as
 #      `dev.sh --direct build` signs it (the profiles named by
 #      SPORA_PROFILE_APP / SPORA_PROFILE_TUNNEL), and checks it: its version,
-#      both architectures, Developer ID's signature, SecretStore's Keychain
-#      access group (<team>.to.spora.macos).
+#      both architectures, Developer ID's signature, the sandbox on the app
+#      and its extension, Sparkle's installer launcher (the sandboxed app's
+#      way to install an update), SecretStore's Keychain access group
+#      (<team>.to.spora.macos).
 #   4. Notarizes and staples the app (keychain profile SPORA_NOTARY_PROFILE,
 #      default spora-notary), puts it in a DMG beside a link to /Applications,
 #      signs the DMG, notarizes and staples it too.
@@ -39,8 +41,8 @@
 # AGENTS.md has how): the DMG first, then appcast.xml, which names the DMG
 # relative to itself and is refused while a DMG it names is not there.
 #
-# With --app-store (the Spora scheme: the tunnel as an app extension, the app
-# sandboxed), steps 1, 2 and 6 as above, and instead of 3 to 5:
+# With --app-store (the Spora scheme: the tunnel as an app extension), steps
+# 1, 2 and 6 as above, and instead of 3 to 5:
 #   3. Builds the core's release library, then archives Spora in Release,
 #      universal, signed with the team's Apple Distribution certificate and
 #      the Mac App Store profiles named by SPORA_STORE_PROFILE_APP /
@@ -157,6 +159,19 @@ check_keychain_group() {
   rm -f "$ent"
   [ "$group" = "$TEAM.to.spora.macos" ] || die "$1's Keychain access group is '$group', not $TEAM.to.spora.macos"
 }
+# Both apps and their tunnels are sandboxed, and a release lets no debugger in.
+check_sandboxed() {
+  local ent b
+  ent=$(mktemp)
+  for b in "$@"; do
+    codesign -d --entitlements - --xml "$b" > "$ent" 2>/dev/null || die "no entitlements on $b"
+    [ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.app-sandbox' "$ent" 2>/dev/null)" = true ] \
+      || die "$b is not sandboxed"
+    [ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.get-task-allow' "$ent" 2>/dev/null)" != true ] \
+      || die "$b allows a debugger (get-task-allow)"
+  done
+  rm -f "$ent"
+}
 
 offer_tag() {
   local sha256="$1" artifact="$2"
@@ -206,15 +221,7 @@ if [ "$STORE" = 1 ]; then
   codesign --verify --deep --strict "$APP" || die "the app's signature does not verify"
   IDENTITY=$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=\(Apple Distribution: .*\)$/\1/p' | head -1)
   [ -n "$IDENTITY" ] || die "the app is not signed with Apple Distribution"
-  ENT="$OUT/entitlements.plist"
-  for b in "$APP" "$APPEX"; do
-    codesign -d --entitlements - --xml "$b" > "$ENT" 2>/dev/null || die "no entitlements on $b"
-    [ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.app-sandbox' "$ENT" 2>/dev/null)" = true ] \
-      || die "$b is not sandboxed"
-    [ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.get-task-allow' "$ENT" 2>/dev/null)" != true ] \
-      || die "$b allows a debugger (get-task-allow)"
-  done
-  rm -f "$ENT"
+  check_sandboxed "$APP" "$APPEX"
   check_keychain_group "$APP"
   echo "signed: $IDENTITY"
 
@@ -287,12 +294,15 @@ done
 FEED=$(plist "$APP" SUFeedURL)
 [[ $FEED == https://* ]] || die "SUFeedURL is '$FEED', not an https feed"
 [[ $(plist "$APP" SUPublicEDKey) =~ ^[A-Za-z0-9+/]{43}=$ ]] || die "SUPublicEDKey is not an EdDSA public key"
+[ "$(plist "$APP" SUEnableInstallerLauncherService)" = true ] \
+  || die "Sparkle's installer launcher is off: the sandboxed app could not install an update"
 for arch in arm64 x86_64; do # one per -verify_arch
   lipo "$APP/Contents/MacOS/Spora" -verify_arch "$arch" || die "the app has no $arch"
 done
 codesign --verify --deep --strict "$APP" || die "the app's signature does not verify"
 IDENTITY=$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=\(Developer ID Application: .*\)$/\1/p' | head -1)
 [ -n "$IDENTITY" ] || die "the app is not signed with Developer ID"
+check_sandboxed "$APP" "$SYSEXT"
 check_keychain_group "$APP"
 echo "signed: $IDENTITY"
 

@@ -48,13 +48,19 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   the signature that made them, and a read by another one waits on macOS's access prompt,
   `kSecUseAuthenticationUIFail` notwithstanding, so a service start hung on it. The tunnel
   extension needs a paid team (NetworkExtension). Never commit a team ID.
-- **App Store build** (ADR-002): the `Spora` target, the tunnel as an app extension, with the
-  app sandbox wherever it is signed (`App/Spora.entitlements`: network client and server,
-  nothing more). Its Application Support, Caches and defaults are then in
-  `~/Library/Containers/to.spora.macos/Data/`, the harness's shots too (`dev.sh shot` moves
-  them out). A share's exit runs inside the sandbox; its DNS forwarder reads
-  `/etc/resolv.conf`, which the sandbox allows. `scripts/release.sh --app-store` (the build
-  Mac, the GUI session) archives it in Release, universal, signed with the team's Apple
+- **App sandbox** (ADR-002 D4): both apps run in it wherever they are signed
+  (`App/Spora.entitlements`, `App/SporaDirect.entitlements`: network client and server; the
+  direct app also Sparkle's Mach lookups, below), and so do both packagings of the tunnel. An
+  unsigned build carries no entitlements and runs outside it. A signed build's Application
+  Support, Caches and defaults are in `~/Library/Containers/to.spora.macos/Data/`, the
+  harness's shots too (`dev.sh shot` moves them out); records and the diagnostic log stay in
+  the app group container. A share's exit runs inside the sandbox; its DNS forwarder reads
+  `/etc/resolv.conf`, which the sandbox allows. From inside it the direct app activates and
+  replaces its system extension and reaches the extension's Mach service (named under the
+  app group).
+- **App Store build** (ADR-002): the `Spora` target, the tunnel as an app extension.
+  `scripts/release.sh --app-store` (the build Mac, the GUI session) archives it in Release,
+  universal, signed with the team's Apple
   Distribution certificate and the Mac App Store profiles named by `SPORA_STORE_PROFILE_APP`
   / `SPORA_STORE_PROFILE_TUNNEL` (defaults "Spora macOS App Store", "Spora macOS Tunnel App
   Store"), checks the archived app (version, both architectures, the sandbox on the app and
@@ -97,8 +103,11 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   login keychain, from Sparkle's `generate_keys`), and Sparkle installs nothing that fails
   it. The "Sign Sparkle's helpers" script phase signs the executables inside
   Sparkle.framework with the app's identity, the hardened runtime and a timestamp, or
-  notarization refuses them. The direct app has no app sandbox, so Sparkle's XPC services stay
-  unused.
+  notarization refuses them. The app is sandboxed, so Sparkle installs an update through its
+  installer launcher XPC service (`SUEnableInstallerLauncherService`, and the entitlements'
+  Mach-lookup exception for `to.spora.macos-spks` and `-spki`; `release.sh` refuses a build
+  without the key); the app downloads the update itself (network client), so the downloader
+  service stays off.
 - **After an update** the relaunched app replaces the system extension at launch, before
   it reconciles the tunnel (`TunnelManager.replaceOutdatedExtension`): only when macOS has
   the extension enabled at another version than the app's copy (`ExtensionVersion`), so
@@ -110,7 +119,8 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   commit the release tags; build number: `git rev-list --count HEAD` (dev builds use epoch
   seconds, far above it: a Mac that ran one is never offered a release). It builds the
   core's release library and a universal Release `SporaDirect` signed as `dev.sh --direct
-  build` signs (and checks its Keychain access group), notarizes and staples the app, then
+  build` signs (and checks the sandbox on it and its extension, Sparkle's installer launcher
+  and its Keychain access group), notarizes and staples the app, then
   a DMG (the app beside a link to /Applications), signed, notarized and stapled, signs that
   for Sparkle, adds its entry to
   `dist/appcast.xml` (keep the published appcast there, or download it from the feed
@@ -120,10 +130,12 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   is not there. Ask before publishing.
 - **Testing an update** (Debug builds, the lab Mac): build and notarize version N and N+1;
   make N+1's DMG (`hdiutil`, `codesign`, `sign_update`) and an appcast item; serve them
-  from the dev machine on the Mac's loopback (`ssh -R`: a LAN address meets macOS's Local
-  Network privacy, error -1009) and point the app there (`defaults write to.spora.macos
-  SUFeedURL …`, which Sparkle reads before the Info.plist; delete it after). Sparkle
-  relaunches the app through LaunchServices, so pin `SPORA_API` there first (`launchctl
+  on the Mac's loopback (from the Mac itself, or from the dev machine with `ssh -R`: a LAN
+  address meets macOS's Local Network privacy, error -1009) and point the app there, in its
+  container's defaults (`defaults write
+  ~/Library/Containers/to.spora.macos/Data/Library/Preferences/to.spora.macos SUFeedURL …`
+  with the app not running, in the GUI session; Sparkle reads it before the Info.plist;
+  delete it after). Sparkle relaunches the app through LaunchServices, so pin `SPORA_API` there first (`launchctl
   setenv` in the GUI session; unset it after). Install and run N, connect, then `state
   updates do=check` and `state updates do=accept` twice (Install Update, Install and
   Relaunch); `systemextensionsctl list` then shows N+1's extension active.
@@ -178,13 +190,13 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   the upload switch; the force notice (`TelemetryRequiredSheet`) has one owner,
   `AppController`. Pages poll the service every 2 s while open.
 - **Feedback** (sidebar, Help menu, the force notice): `exportBugReport` zip into
-  `~/Library/Caches/to.spora.macos/reports` (pruned after a day), handed to the share picker
-  with support@spora.to prefilled for Mail. No Spora server involved.
+  `~/Library/Caches/to.spora.macos/reports` (the container's, in a signed build; pruned after
+  a day), handed to the share picker with support@spora.to prefilled for Mail. No Spora server involved.
 - **Where things live**: records (`records/`) and the diagnostic log (`diag/`) in the app group
   container `$(DEVELOPMENT_TEAM).to.spora.macos` (`SPORA_APP_GROUP`; none without a team), because the tunnel
   extension writes them too and the app's service bundles and uploads them; the service state
   (`service/`) and connection logs (`connlog/`) in Application Support/Spora (the container's,
-  in a sandboxed build). All excluded from
+  in a signed build). All excluded from
   Time Machine. The direct build's system extension runs as root, so the group container it
   writes into is root's, not the user's: the app fetches its records and log into its own.
 - **The hand-over (direct build)**: the system extension serves its `records/` and `diag/` to
