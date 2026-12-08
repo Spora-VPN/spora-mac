@@ -36,6 +36,12 @@ struct SporaApp: App {
                 .environmentObject(controller)
                 .environmentObject(service)
                 .onOpenURL { handleURL($0) }
+                // A share link clicked outside a browser's page is a
+                // universal link: macOS hands it over as a web browsing
+                // activity, which never reaches onOpenURL
+                .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
+                    if let url = activity.webpageURL { handleURL(url) }
+                }
                 .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
                     service.onForeground()
                     Task { await TunnelDiagnostics.fetch() }

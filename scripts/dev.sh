@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Spora macOS feedback harness — the counterpart to Android's emu.sh (ADR D6).
 # Subcommands: build [xcodebuild args…] · run [locale] · quit · shot [name] · state <cmd> [k=v…] · log
+# · link [--any] <url>
 # With --direct first: the direct download's build (SporaDirect, the tunnel as a
 # system extension), plus `notarize` and `install`.
 #
@@ -167,6 +168,11 @@ cmd_log() {
     'process == "Spora" OR process == "SporaTunnelExt" OR process == "to.spora.macos.tunnel"'
 }
 
+# Opens a link as a click in another app does (scripts/open-link.swift): a
+# share link then goes to the app as the universal link it is, where `open`
+# would send it to the browser. Prints the app macOS handed it to.
+cmd_link() { xcrun swift "$ROOT/scripts/open-link.swift" "$@"; }
+
 case "${1:-}" in
   build) shift; cmd_build "$@" ;;
   install) shift; cmd_install "$@" ;;
@@ -176,5 +182,6 @@ case "${1:-}" in
   shot)  shift; cmd_shot "$@" ;;
   state) shift; cmd_state "$@" ;;
   log)   shift; cmd_log "$@" ;;
-  *) echo "usage: dev.sh [--direct] {build [xcodebuild args…]|notarize|install|run [locale]|quit|shot [name]|state <cmd> [k=v…]|log}" >&2; exit 1 ;;
+  link)  shift; cmd_link "$@" ;;
+  *) echo "usage: dev.sh [--direct] {build [xcodebuild args…]|notarize|install|run [locale]|quit|shot [name]|state <cmd> [k=v…]|log|link [--any] <url>}" >&2; exit 1 ;;
 esac

@@ -16,8 +16,9 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `connect-connecting|connected|failed|disconnected`, `reset`; `err=` takes `SHARE_LINK_LOST`,
   `NO_RELAYS`, …). macOS extras (full list in `DebugController.swift`): `settings?page=`,
   `relays?spora=&own=&tokens=` (in memory), `make-failed?err=`, `sheet?name=`, `feedback`,
-  `telemetry-required`, and real actions: `create-share`, `toggle`, `make-new-link`, `delete`,
-  `export-report`, `telemetry?on=`, `updates?do=check|accept` (the direct build's Sparkle).
+  `telemetry-required`, `close-window` (the app left in the menu bar), and real actions:
+  `create-share`, `toggle`, `make-new-link`, `delete`, `export-report`, `telemetry?on=`,
+  `updates?do=check|accept` (the direct build's Sparkle).
 - `xcodebuild … -scheme Spora test` runs `SporaKitTests` (relay-address checks, error mapping,
   `SPORA_API` parsing, the store migration, `SecretStore`'s file fallback, the diagnostics
   hand-over).
@@ -126,6 +127,19 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   setenv` in the GUI session; unset it after). Install and run N, connect, then `state
   updates do=check` and `state updates do=accept` twice (Install Update, Install and
   Relaunch); `systemextensionsctl list` then shows N+1's extension active.
+- **Share links** reach the app in two forms, each by its own handler on the window
+  (`SporaApp`). `spora://s/<token>[?r=…]`, which spora.to's share page opens from a browser,
+  is a URL for `onOpenURL`. The `https://spora.to/s/…` link itself, clicked anywhere but in
+  a browser's page, is a universal link (`applinks:spora.to` in the entitlements): macOS
+  hands it to the app with no browser in between, as a web browsing activity, which reaches
+  `onContinueUserActivity` and never `onOpenURL`. Both end in
+  `AppController.handleDeepLink` (a link the app has saved connects, any other opens the
+  save sheet), and macOS brings a closed window back for either. To test,
+  `scripts/dev.sh link <url>` opens a link as a click in another app does (`open` sends an
+  https link to the browser instead) and prints the app that got it: only a build signed
+  with the associated domain gets a universal link (`--direct`, in /Applications), while
+  `spora:` works unsigned (`open -a <the app> 'spora://s/…'`). Try each form with the app
+  not running, with its window open, and with the window closed (`state close-window`).
 - For a share without production, run the core's open `relay` locally and seed it as an own
   relay (`state relays spora=0 own=<host:port>`, then `state create-share`).
 - **Never contact production from development.** Spora's relays are on by default, so the

@@ -14,6 +14,7 @@ import SporaKit
 ///   spora-debug://share-starting|started|failed|stopped?id=<id>[&url=][&err=]
 ///   spora-debug://connect-connecting|connected|failed|disconnected?id=<id>[&err=]
 ///   spora-debug://select?id=<id>   ·   reset   ·   shot?name=<n>   ·   quit
+///   spora-debug://close-window  (the window closed, the app left in the menu bar)
 ///   spora-debug://settings?page=list|relays|telemetry   ·   settings-close
 ///   spora-debug://relays?spora=1|0&own=<host:port>[,…]&tokens=1,0,…  (in memory)
 ///   spora-debug://make-failed?err=NO_RELAYS   ·   make-new-link?id=   ·   delete[?id=]   ·   toggle[?id=]
@@ -56,6 +57,10 @@ enum DebugController {
         case "shot": shoot(name: q["name"] ?? "shot")
         case "popover": shootPopover(name: q["name"] ?? "popover", model: model, controller: controller)
         case "quit": NSApp.terminate(nil)
+        case "close-window":
+            // Once this URL is dealt with: the window that takes it is
+            // brought back if closed here
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { openWindow()?.close() }
         case "reset":
             controller.loadPersisted()
             controller.service.reloadRelays()
@@ -123,13 +128,7 @@ enum DebugController {
                 if q["closed"] == "1" {
                     // As a connect from the menu bar finds it: no window
                     // (this URL opened one, if there was none)
-                    // Not mainWindow(), which settles for any window
-                    let window = {
-                        NSApp.windows.first {
-                            $0.isVisible && $0.styleMask.contains(.titled)
-                                && !String(describing: type(of: $0)).contains("StatusBar")
-                        }
-                    }
+                    let window = { openWindow() }
                     // Once this URL is dealt with: the window that takes it
                     // is brought back if closed here
                     DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
@@ -356,6 +355,15 @@ enum DebugController {
             try? png.write(to: out)
             SporaLog.d("DebugController", "popover: wrote \(out.path) (\(rep.pixelsWide)x\(rep.pixelsHigh))")
             window.close()
+        }
+    }
+
+    /// The app's window while it is open. Not `mainWindow()`, which settles
+    /// for any window.
+    static func openWindow() -> NSWindow? {
+        NSApp.windows.first {
+            $0.isVisible && $0.styleMask.contains(.titled)
+                && !String(describing: type(of: $0)).contains("StatusBar")
         }
     }
 
