@@ -226,6 +226,8 @@ if [ "$STORE" = 1 ]; then
   echo "signed: $IDENTITY"
 
   # --- 5. the package for App Store Connect
+  # The installer certificate by its name: Xcode 27.2's selector "Mac Installer
+  # Distribution" finds no 3rd Party Mac Developer Installer certificate.
   cat > "$OUT/ExportOptions.plist" <<EOF
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -236,7 +238,7 @@ if [ "$STORE" = 1 ]; then
   <key>teamID</key><string>$TEAM</string>
   <key>signingStyle</key><string>manual</string>
   <key>signingCertificate</key><string>Apple Distribution</string>
-  <key>installerSigningCertificate</key><string>Mac Installer Distribution</string>
+  <key>installerSigningCertificate</key><string>3rd Party Mac Developer Installer</string>
   <key>provisioningProfiles</key>
   <dict>
     <key>to.spora.apple</key><string>$PROFILE_APP</string>
