@@ -39,7 +39,7 @@
 	<!-- SecretStore's Keychain access group (see Spora.entitlements). -->
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)to.spora.macos</string>
+		<string>$(AppIdentifierPrefix)to.spora.apple</string>
 	</array>
 </dict>
 </plist>

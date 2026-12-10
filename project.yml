@@ -1,6 +1,6 @@
 name: Spora
 options:
-  bundleIdPrefix: to.spora.macos
+  bundleIdPrefix: to.spora.apple
   deploymentTarget:
     macOS: "13.0"
   createIntermediateGroups: true
@@ -17,13 +17,13 @@ settings:
     # No team here: scripts/dev.sh builds unsigned unless DEVELOPMENT_TEAM
     # names one. The NetworkExtension packet-tunnel appex needs a paid team;
     # with one, automatic signing + `-allowProvisioningUpdates` makes the
-    # profiles for the to.spora.macos / to.spora.macos.tunnel App IDs.
+    # profiles for the to.spora.apple / to.spora.apple.tunnel App IDs.
     CODE_SIGN_STYLE: Automatic
     # The app group the app and the tunnel extension share (connection
     # records and the diagnostic log live in its container; see SporaPaths).
     # macOS team-prefixed form: no portal registration needed. Without a
     # team it has no prefix, and SporaPaths keeps to Application Support.
-    SPORA_APP_GROUP: $(DEVELOPMENT_TEAM).to.spora.macos
+    SPORA_APP_GROUP: $(DEVELOPMENT_TEAM).to.spora.apple
     # The UniFFI-generated C module (spora_ffiFFI): a modulemap + header here,
     # the Rust staticlib (linked into SporaKit) provides its symbols. SporaKit's
     # interface imports it, so every target that imports SporaKit needs it too
@@ -45,7 +45,7 @@ targets:
       - path: Packages/SporaDesign/Sources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos.SporaDesign
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.SporaDesign
         DEFINES_MODULE: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
         # Embedded in the app, never installed on its own: an archive with
@@ -62,7 +62,7 @@ targets:
       - path: rust-out/Sources/SporaFFI/spora_ffi.swift
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos.SporaKit
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.SporaKit
         DEFINES_MODULE: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
         SKIP_INSTALL: "YES" # as SporaDesign
@@ -80,7 +80,7 @@ targets:
       - path: Packages/SporaKit/Tests
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos.SporaKitTests
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.SporaKitTests
         GENERATE_INFOPLIST_FILE: "YES"
     dependencies:
       - target: SporaKit
@@ -168,7 +168,7 @@ targets:
           - "*.entitlements"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos.tunnel
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.tunnel
         INFOPLIST_FILE: Tunnel/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         ENABLE_HARDENED_RUNTIME: "NO"
@@ -204,9 +204,9 @@ targets:
           - "*.entitlements"
     settings:
       base:
-        PRODUCT_NAME: to.spora.macos.tunnel
+        PRODUCT_NAME: to.spora.apple.tunnel
         PRODUCT_MODULE_NAME: SporaTunnel
-        PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos.tunnel
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.tunnel
         INFOPLIST_FILE: TunnelSystemExtension/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         ENABLE_HARDENED_RUNTIME: "YES"
@@ -242,7 +242,7 @@ targetTemplates:
         buildPhase: resources
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: to.spora.macos
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple
         INFOPLIST_FILE: App/Info.plist
         GENERATE_INFOPLIST_FILE: "NO"
         COMBINE_HIDPI_IMAGES: "YES"

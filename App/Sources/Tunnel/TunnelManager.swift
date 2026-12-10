@@ -9,7 +9,7 @@ import SporaKit
 /// build (`SPORA_DIRECT`) the system extension, activated before each connect.
 @MainActor
 final class TunnelManager {
-    private let providerBundleId = "to.spora.macos.tunnel"
+    private let providerBundleId = "to.spora.apple.tunnel"
     private var manager: NETunnelProviderManager?
     private var statusObserver: NSObjectProtocol?
 

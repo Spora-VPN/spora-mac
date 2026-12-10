@@ -18,8 +18,8 @@ import Security
 
 public enum DiagnosticsHandover {
     private static let tag = "Handover"
-    static let appBundleId = "to.spora.macos"
-    static let tunnelBundleId = "to.spora.macos.tunnel"
+    static let appBundleId = "to.spora.apple"
+    static let tunnelBundleId = "to.spora.apple.tunnel"
 
     /// The extension's Mach service, as its Info.plist names it: the app
     /// group, then `.tunnel`. None in a build without a team.

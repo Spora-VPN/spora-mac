@@ -39,7 +39,7 @@
 	     saved, with no prompt. The profiles allow <team>.*. -->
 	<key>keychain-access-groups</key>
 	<array>
-		<string>$(AppIdentifierPrefix)to.spora.macos</string>
+		<string>$(AppIdentifierPrefix)to.spora.apple</string>
 	</array>
 </dict>
 </plist>

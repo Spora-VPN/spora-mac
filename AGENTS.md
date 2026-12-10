@@ -29,10 +29,13 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `.github/workflows/ci.yml`: unsigned Debug + Release builds and `SporaKitTests`). A local
   build uses whatever `../spora` has checked out, so it can pass on core changes CI does not
   have yet. Bump the pin to a pushed core commit in the change that needs it.
-- Bundle ids: `to.spora.macos` (the app) and `to.spora.macos.tunnel` (the tunnel, in both
-  packagings). `to.spora.mac` is registered to another team: don't go back to it. Once a
-  release ships, they never change (the extension's replacement, the VPN configuration and
-  the Keychain items all key on them).
+- Bundle ids: `to.spora.apple` (the app) and `to.spora.apple.tunnel` (the tunnel, in both
+  packagings). Not macOS's alone: a future iPhone app joins the Mac app's App Store record
+  (universal purchase), which takes the same bundle id. `to.spora.mac` is registered to
+  another team: don't go back to it; `to.spora.macos`, which 0.1.0 shipped with, was
+  dropped before any App Store upload. They never change again: once a build is uploaded
+  the App Store holds the id, and the extension's replacement, the VPN configuration and
+  the Keychain items all key on them.
 - Signing: the repo names no team. `scripts/dev.sh build` is unsigned unless
   `DEVELOPMENT_TEAM=<team ID>` is set (environment or argument; then automatic signing with
   `-allowProvisioningUpdates`); other arguments go to xcodebuild. An unsigned build runs all
@@ -40,7 +43,7 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   records and the log go to Application Support/Spora (`SporaPaths.appGroup` ignores an
   unprefixed group too), and `SecretStore` keeps the secrets in 0600 files: it uses the
   data protection Keychain only in the access group a signed build carries
-  (`keychain-access-groups`: `$(AppIdentifierPrefix)to.spora.macos`, in both apps'
+  (`keychain-access-groups`: `$(AppIdentifierPrefix)to.spora.apple`, in both apps'
   entitlements; the profiles allow `<team>.*`), and touches no Keychain without it. Items
   there answer that entitlement, not the signature that made them: the direct and App Store
   builds, an update and a rebuild read each other's, never prompted. Never the login
@@ -52,7 +55,7 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   (`App/Spora.entitlements`, `App/SporaDirect.entitlements`: network client and server; the
   direct app also Sparkle's Mach lookups, below), and so do both packagings of the tunnel. An
   unsigned build carries no entitlements and runs outside it. A signed build's Application
-  Support, Caches and defaults are in `~/Library/Containers/to.spora.macos/Data/`, the
+  Support, Caches and defaults are in `~/Library/Containers/to.spora.apple/Data/`, the
   harness's shots too (`dev.sh shot` moves them out); records and the diagnostic log stay in
   the app group container. A share's exit runs inside the sandbox; its DNS forwarder reads
   `/etc/resolv.conf`, which the sandbox allows. From inside it the direct app activates and
@@ -105,7 +108,7 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   Sparkle.framework with the app's identity, the hardened runtime and a timestamp, or
   notarization refuses them. The app is sandboxed, so Sparkle installs an update through its
   installer launcher XPC service (`SUEnableInstallerLauncherService`, and the entitlements'
-  Mach-lookup exception for `to.spora.macos-spks` and `-spki`; `release.sh` refuses a build
+  Mach-lookup exception for `to.spora.apple-spks` and `-spki`; `release.sh` refuses a build
   without the key); the app downloads the update itself (network client), so the downloader
   service stays off.
 - **After an update** the relaunched app replaces the system extension at launch, before
@@ -133,7 +136,7 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   on the Mac's loopback (from the Mac itself, or from the dev machine with `ssh -R`: a LAN
   address meets macOS's Local Network privacy, error -1009) and point the app there, in its
   container's defaults (`defaults write
-  ~/Library/Containers/to.spora.macos/Data/Library/Preferences/to.spora.macos SUFeedURL …`
+  ~/Library/Containers/to.spora.apple/Data/Library/Preferences/to.spora.apple SUFeedURL …`
   with the app not running, in the GUI session; Sparkle reads it before the Info.plist;
   delete it after). Sparkle relaunches the app through LaunchServices, so pin `SPORA_API` there first (`launchctl
   setenv` in the GUI session; unset it after). Install and run N, connect, then `state
@@ -190,10 +193,10 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   the upload switch; the force notice (`TelemetryRequiredSheet`) has one owner,
   `AppController`. Pages poll the service every 2 s while open.
 - **Feedback** (sidebar, Help menu, the force notice): `exportBugReport` zip into
-  `~/Library/Caches/to.spora.macos/reports` (the container's, in a signed build; pruned after
+  `~/Library/Caches/to.spora.apple/reports` (the container's, in a signed build; pruned after
   a day), handed to the share picker with support@spora.to prefilled for Mail. No Spora server involved.
 - **Where things live**: records (`records/`) and the diagnostic log (`diag/`) in the app group
-  container `$(DEVELOPMENT_TEAM).to.spora.macos` (`SPORA_APP_GROUP`; none without a team), because the tunnel
+  container `$(DEVELOPMENT_TEAM).to.spora.apple` (`SPORA_APP_GROUP`; none without a team), because the tunnel
   extension writes them too and the app's service bundles and uploads them; the service state
   (`service/`) and connection logs (`connlog/`) in Application Support/Spora (the container's,
   in a signed build). All excluded from

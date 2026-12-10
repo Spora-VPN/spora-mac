@@ -52,7 +52,7 @@ if [ "$DIRECT" = 1 ]; then RUN_APP="$INSTALLED"; else RUN_APP="$APP"; fi
 BIN="$RUN_APP/Contents/MacOS/Spora"
 ARTIFACTS="$ROOT/artifacts"
 # A sandboxed build (signed with a team) writes its shots into its container.
-SANDBOX_ARTIFACTS="$HOME/Library/Containers/to.spora.macos/Data/artifacts"
+SANDBOX_ARTIFACTS="$HOME/Library/Containers/to.spora.apple/Data/artifacts"
 LSREGISTER="/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/LaunchServices.framework/Versions/A/Support/lsregister"
 
 send() { open "spora-debug://$1" >/dev/null 2>&1 || true; }
@@ -165,7 +165,7 @@ cmd_log() {
   # The app, and the tunnel: the app extension, or the system extension (its
   # process is named after its bundle identifier).
   log stream --style compact --level debug --predicate \
-    'process == "Spora" OR process == "SporaTunnelExt" OR process == "to.spora.macos.tunnel"'
+    'process == "Spora" OR process == "SporaTunnelExt" OR process == "to.spora.apple.tunnel"'
 }
 
 # Opens a link as a click in another app does (scripts/open-link.swift): a

@@ -24,7 +24,7 @@ private final class FakeKeychain: Keychain {
 }
 
 final class SecretStoreTests: XCTestCase {
-    private let service = "to.spora.macos.tests"
+    private let service = "to.spora.apple.tests"
     private var dir: URL!
     private var keychain: FakeKeychain!
     private let secret = Data("secret".utf8)

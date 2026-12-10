@@ -27,7 +27,7 @@
 #      both architectures, Developer ID's signature, the sandbox on the app
 #      and its extension, Sparkle's installer launcher (the sandboxed app's
 #      way to install an update), SecretStore's Keychain access group
-#      (<team>.to.spora.macos).
+#      (<team>.to.spora.apple).
 #   4. Notarizes and staples the app (keychain profile SPORA_NOTARY_PROFILE,
 #      default spora-notary), puts it in a DMG beside a link to /Applications,
 #      signs the DMG, notarizes and staples it too.
@@ -157,7 +157,7 @@ check_keychain_group() {
   codesign -d --entitlements - --xml "$1" > "$ent" 2>/dev/null
   group=$(/usr/libexec/PlistBuddy -c 'Print :keychain-access-groups:0' "$ent" 2>/dev/null)
   rm -f "$ent"
-  [ "$group" = "$TEAM.to.spora.macos" ] || die "$1's Keychain access group is '$group', not $TEAM.to.spora.macos"
+  [ "$group" = "$TEAM.to.spora.apple" ] || die "$1's Keychain access group is '$group', not $TEAM.to.spora.apple"
 }
 # Both apps and their tunnels are sandboxed, and a release lets no debugger in.
 check_sandboxed() {
@@ -239,8 +239,8 @@ if [ "$STORE" = 1 ]; then
   <key>installerSigningCertificate</key><string>Mac Installer Distribution</string>
   <key>provisioningProfiles</key>
   <dict>
-    <key>to.spora.macos</key><string>$PROFILE_APP</string>
-    <key>to.spora.macos.tunnel</key><string>$PROFILE_TUNNEL</string>
+    <key>to.spora.apple</key><string>$PROFILE_APP</string>
+    <key>to.spora.apple.tunnel</key><string>$PROFILE_TUNNEL</string>
   </dict>
   <key>manageAppVersionAndBuildNumber</key><false/>
   <key>uploadSymbols</key><true/>
@@ -284,7 +284,7 @@ xcodebuild -project Spora.xcodeproj -scheme SporaDirect -configuration Release \
   OTHER_CODE_SIGN_FLAGS=--timestamp \
   build > "$DIST/xcodebuild.log" 2>&1 || { tail -30 "$DIST/xcodebuild.log" >&2; die "the build failed ($DIST/xcodebuild.log)"; }
 APP="$DERIVED/Build/Products/Release/Spora.app"
-SYSEXT="$APP/Contents/Library/SystemExtensions/to.spora.macos.tunnel.systemextension"
+SYSEXT="$APP/Contents/Library/SystemExtensions/to.spora.apple.tunnel.systemextension"
 [ -d "$APP" ] || die "no $APP"
 
 for b in "$APP" "$SYSEXT"; do

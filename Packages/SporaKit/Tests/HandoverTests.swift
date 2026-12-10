@@ -355,12 +355,12 @@ final class HandoverTests: XCTestCase {
     // MARK: - Who may connect
 
     func testThePeerIsNamedByIdentifierAndTeam() {
-        let requirement = CodeSigning.requirement(identifier: "to.spora.macos", team: "ABCDE12345")
-        XCTAssertEqual(requirement, "anchor apple generic and identifier \"to.spora.macos\" "
+        let requirement = CodeSigning.requirement(identifier: "to.spora.apple", team: "ABCDE12345")
+        XCTAssertEqual(requirement, "anchor apple generic and identifier \"to.spora.apple\" "
             + "and certificate leaf[subject.OU] = \"ABCDE12345\"")
         // Nothing that is not a team ID gets into a requirement
         for bad in ["", "abcde12345", "ABCDE1234", "ABCDE123456", "ABCDE\"or 1", "ABCDE 2345"] {
-            XCTAssertNil(CodeSigning.requirement(identifier: "to.spora.macos", team: bad), bad)
+            XCTAssertNil(CodeSigning.requirement(identifier: "to.spora.apple", team: bad), bad)
         }
     }
 }

@@ -8,7 +8,7 @@ import Security
 ///
 /// The bytes go to the data protection Keychain, in the access group the app
 /// is signed with (`keychain-access-groups`: the team-prefixed App ID,
-/// `<team>.to.spora.macos`, the same in the direct download and the App Store
+/// `<team>.to.spora.apple`, the same in the direct download and the App Store
 /// build). Its items answer that entitlement, not the code signature that
 /// made them: either build, an update or a rebuild reads what another saved,
 /// and never meets a prompt.
@@ -29,7 +29,7 @@ public struct SecretStore {
     private let keychain: Keychain?
 
     /// - Parameters:
-    ///   - service: the Keychain service, e.g. `to.spora.macos.share`.
+    ///   - service: the Keychain service, e.g. `to.spora.apple.share`.
     ///   - fileDirName: the fallback directory under Application Support/Spora.
     public init(service: String, fileDirName: String) {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
@@ -47,14 +47,14 @@ public struct SecretStore {
     }
 
     /// Shares' blobs, by connection id.
-    public static let shares = SecretStore(service: "to.spora.macos.share", fileDirName: "shares")
+    public static let shares = SecretStore(service: "to.spora.apple.share", fileDirName: "shares")
     /// Before shares were the core's: a per-share identity, by connection id.
     /// Only read to delete what an older version left.
-    static let legacyIdentities = SecretStore(service: "to.spora.macos.identity", fileDirName: "identities")
+    static let legacyIdentities = SecretStore(service: "to.spora.apple.identity", fileDirName: "identities")
     /// The key the core's service seals `service.json`'s secrets with.
-    public static let serviceKey = SecretStore(service: "to.spora.macos.service-key", fileDirName: "service-key")
+    public static let serviceKey = SecretStore(service: "to.spora.apple.service-key", fileDirName: "service-key")
     /// The relay settings (own relays' tokens are secrets).
-    public static let relaySettings = SecretStore(service: "to.spora.macos.relay-settings", fileDirName: "relay-settings")
+    public static let relaySettings = SecretStore(service: "to.spora.apple.relay-settings", fileDirName: "relay-settings")
 
     /// Whether the bytes are stored (the Keychain, else the 0600 file).
     @discardableResult
