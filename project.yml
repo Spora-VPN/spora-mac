@@ -247,6 +247,11 @@ targetTemplates:
         GENERATE_INFOPLIST_FILE: "NO"
         COMBINE_HIDPI_IMAGES: "YES"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Every size in the loose AppIcon.icns, up to 1024. By default actool
+        # writes only 16-256 there (the rest goes to Assets.car alone), and
+        # App Store Connect takes the build's icon from the icns: TestFlight
+        # and the store then show a 256-pixel icon scaled up.
+        ASSETCATALOG_COMPILER_STANDALONE_ICON_BEHAVIOR: all
         # Fonts bundled in Resources are registered via ATSApplicationFontsPath.
     dependencies:
       - target: SporaKit
