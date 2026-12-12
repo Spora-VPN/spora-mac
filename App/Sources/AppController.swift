@@ -42,6 +42,17 @@ final class AppController: ObservableObject {
     /// The use connection whose tunnel is being (dis)connected — for status
     /// attribution back into the model.
     private var connectingUseId: String?
+    /// Connects under way, from the click until the start has been sent.
+    /// An end macOS reports meanwhile is not their outcome: saving the VPN
+    /// configuration can (re)attach the app to the tunnel's session, which
+    /// then reports "disconnected" as it stands (after the "add VPN
+    /// configurations" prompt it always does), and a switch to another link
+    /// sees the previous tunnel end. What the start left is read once it is
+    /// sent.
+    private var tunnelStarts = 0
+    /// Counts the statuses handled: an end, which waits for the provider's
+    /// error first, is dropped when a newer status came meanwhile.
+    private var tunnelStatusSeq = 0
 
     enum Flow: Equatable {
         case createShare(CreateStage)   // busy 3a → handoff 2c
@@ -217,11 +228,17 @@ final class AppController: ObservableObject {
             guard let use = model.uses.first(where: { $0.id == id }) else { return }
             connectingUseId = id
             model.connectConnecting(id) // optimistic; the status observer confirms
+            tunnelStarts += 1
             Task { [weak self] in
                 guard let self else { return }
                 do {
                     try await self.tunnel.connect(url: use.url)
+                    self.tunnelStarts -= 1
+                    // An end passed over while starting, a tunnel that was up
+                    // already (macOS skips the start): the status says which
+                    self.handleTunnelStatus(self.tunnel.status)
                 } catch {
+                    self.tunnelStarts -= 1
                     SporaLog.w(Self.tag, "tunnel not started", error)
                     self.model.connectFailed(Self.tunnelStartError(error), id: id)
                     self.connectingUseId = nil
@@ -291,22 +308,42 @@ final class AppController: ObservableObject {
         if sheet == .approveExtension { sheet = nil }
     }
 
-    /// Reconcile the authoritative NEVPNStatus into the model (ADR D3).
+    /// Reconcile the authoritative NEVPNStatus into the model (ADR D3). A
+    /// tunnel coming up is the connection its configuration's link names, so
+    /// the model follows the tunnel whatever was reported before it.
     private func handleTunnelStatus(_ status: NEVPNStatus) {
+        tunnelStatusSeq += 1
+        let seq = tunnelStatusSeq
         switch status {
         case .connecting, .reasserting:
-            if let id = connectingUseId { model.connectConnecting(id) }
+            SporaLog.i(Self.tag, "tunnel \(status.logName)")
+            if let id = attributeTunnel() { model.connectConnecting(id) }
         case .connected:
+            SporaLog.i(Self.tag, "tunnel connected")
+            let id = attributeTunnel()
+            let wasConnected = model.useConnected && model.useActiveId == id
+            if let id, model.useActiveId != id { model.connectConnecting(id) }
             model.connectConnected()
-            if let id = connectingUseId, let name = model.label(id) { notifications.connected(name: name) }
+            if !wasConnected, let id, let name = model.label(id) { notifications.connected(name: name) }
         case .disconnecting:
-            break
+            SporaLog.i(Self.tag, "tunnel disconnecting")
         case .disconnected, .invalid:
+            guard tunnelStarts == 0 else {
+                SporaLog.i(Self.tag, "tunnel \(status.logName) while a connect starts: not its outcome")
+                return
+            }
+            SporaLog.i(Self.tag, "tunnel \(status.logName)")
             // The run's record is finished: have it where uploads find it
             TunnelDiagnostics.fetchAfterDisconnect()
             Task { [weak self] in
                 guard let self else { return }
                 let key = await self.tunnel.lastErrorKey()
+                // A connect began, or the tunnel came up, while the error
+                // was fetched: this end is not the latest word
+                guard seq == self.tunnelStatusSeq, self.tunnelStarts == 0, !self.tunnel.isUp else {
+                    SporaLog.i(Self.tag, "tunnel end superseded")
+                    return
+                }
                 if let key {
                     let attributedId = self.connectingUseId
                     self.model.connectFailed(SporaError(messageKey: key), id: attributedId)
@@ -321,6 +358,16 @@ final class AppController: ObservableObject {
         @unknown default:
             break
         }
+    }
+
+    /// Which saved connection the tunnel is: the one whose link the VPN
+    /// configuration carries (as at launch), else the one being connected.
+    /// Kept as `connectingUseId`, to which the tunnel's end is attributed.
+    private func attributeTunnel() -> String? {
+        if let url = tunnel.configuredURL, let use = model.uses.first(where: { $0.url == url }) {
+            connectingUseId = use.id
+        }
+        return connectingUseId
     }
 
     // MARK: - Making shares

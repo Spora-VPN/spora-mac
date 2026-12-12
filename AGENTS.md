@@ -230,6 +230,15 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   each process that runs tunnels: the app (shares) and the tunnel extension.
 - The tunnel extension: `initLogging` into the shared log, `connectUtun(recordDir:)`, and the
   sharer's DNS forwarder (`dnsForwarderAddress()`) as the tunnel's resolver.
+- **The tunnel's status in the app** (`AppController.handleTunnelStatus`): the app follows
+  `NEVPNStatus`, and logs every status it gets. A tunnel coming up (`connecting`, `connected`)
+  is the saved connection whose link the VPN configuration carries, whatever was reported
+  before it. An end (`disconnected`, `invalid`) is not taken while a connect is being started
+  (from the click until the start is sent): saving the configuration can re-attach the app
+  to the tunnel's session, which then reports "disconnected" as it stands. After the "add VPN
+  configurations" prompt it always does, and the app used to show the tunnel that came up as
+  off. An end waits for the provider's error, and is dropped when a newer status or a connect
+  came meanwhile.
 - FFI calls that touch files or the network (`initService`, `refreshRelays`, `makeShare`,
   `startShare`, `setTelemetryEnabled`, `acknowledgeTelemetryNotice`, `exportBugReport`) run off
   the main thread (`offMain`); `logLine`, `telemetryStatus`, `relayAccessStatus` and the blob

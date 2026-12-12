@@ -16,6 +16,21 @@ final class TunnelManager {
     /// Reports tunnel state transitions from `NEVPNStatus`.
     var onStatus: ((NEVPNStatus) -> Void)?
 
+    /// The tunnel's status as macOS has it now (`.invalid` before there is
+    /// a configuration).
+    var status: NEVPNStatus { manager?.connection.status ?? .invalid }
+
+    /// Whether a tunnel is starting, up or recovering.
+    var isUp: Bool { [.connecting, .connected, .reasserting].contains(status) }
+
+    /// The share link the VPN configuration carries: which saved connection
+    /// the tunnel is. Set the moment a connect begins, before it is saved.
+    var configuredURL: String? { Self.url(of: manager) }
+
+    private static func url(of m: NETunnelProviderManager?) -> String? {
+        (m?.protocolConfiguration as? NETunnelProviderProtocol)?.providerConfiguration?["url"] as? String
+    }
+
 #if SPORA_DIRECT
     private let activator = ExtensionActivator()
     /// `true`: macOS waits for the user to allow the system extension (the
@@ -53,9 +68,7 @@ final class TunnelManager {
         } catch {
             SporaLog.w("TunnelManager", "extension not replaced", error)
         }
-        guard running, let saved,
-              let url = (saved.protocolConfiguration as? NETunnelProviderProtocol)?
-                .providerConfiguration?["url"] as? String else { return }
+        guard running, let saved, let url = Self.url(of: saved) else { return }
         do {
             try saved.connection.startVPNTunnel(options: ["url": url as NSObject])
         } catch {
@@ -79,9 +92,7 @@ final class TunnelManager {
         guard let managers = try? await NETunnelProviderManager.loadAllFromPreferences(),
               let m = managers.first else { return nil }
         adopt(m)
-        let url = (m.protocolConfiguration as? NETunnelProviderProtocol)?
-            .providerConfiguration?["url"] as? String
-        return (m.connection.status, url)
+        return (m.connection.status, Self.url(of: m))
     }
 
     /// Save the config (first time → the OS VPN-approval dialog) and start the
@@ -143,6 +154,21 @@ final class TunnelManager {
             forName: .NEVPNStatusDidChange, object: m.connection, queue: .main
         ) { [weak self] _ in
             self?.onStatus?(m.connection.status)
+        }
+    }
+}
+
+extension NEVPNStatus {
+    /// The status by name, for the log.
+    var logName: String {
+        switch self {
+        case .invalid: return "invalid"
+        case .disconnected: return "disconnected"
+        case .connecting: return "connecting"
+        case .connected: return "connected"
+        case .reasserting: return "reasserting"
+        case .disconnecting: return "disconnecting"
+        @unknown default: return "unknown(\(rawValue))"
         }
     }
 }
