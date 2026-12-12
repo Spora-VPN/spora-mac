@@ -77,8 +77,13 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   takes (CI archives the app and checks). The store also wants `LSApplicationCategoryType`
   (both Info.plists) and the privacy manifest `App/Resources/PrivacyInfo.xcprivacy`, the
   reasons for the APIs Apple asks about (file timestamps, disk space, user defaults): a new
-  use of one (the core's too) adds its reason there. What the app collects, its export
-  compliance and its listing are entered in App Store Connect.
+  use of one (the core's too) adds its reason there. What the app collects and its listing
+  are entered in App Store Connect. Export compliance is answered in both Info.plists
+  (`ITSAppUsesNonExemptEncryption` false): the core encrypts with standard algorithms (TLS
+  1.3 over QUIC, Noise, ECDSA P-256) that are not Apple's, which needs no documents while the
+  app is not on the App Store in France, and it is not. Offering it there first takes
+  France's encryption declaration, uploaded in App Store Connect, then `true` with the code
+  Apple issues for it (`ITSEncryptionExportComplianceCode`).
 - **Direct download build** (ADR-002): the `SporaDirect` target is the same app with
   `SPORA_DIRECT` set, embedding the tunnel as a system extension (`SporaTunnelSysExt`: the
   `Tunnel/` sources plus `TunnelSystemExtension/`, its own SporaKit copy, bundle named after
