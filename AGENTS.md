@@ -16,7 +16,8 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `connect-connecting|connected|failed|disconnected`, `reset`; `err=` takes `SHARE_LINK_LOST`,
   `NO_RELAYS`, …). macOS extras (full list in `DebugController.swift`): `settings?page=`,
   `relays?spora=&own=&tokens=` (in memory), `make-failed?err=`, `sheet?name=`, `feedback`,
-  `telemetry-required`, `close-window` (the app left in the menu bar), and real actions:
+  `telemetry-required`, `privacy-notice?do=forget|accept`, `close-window` (the app left in
+  the menu bar), and real actions:
   `create-share`, `toggle`, `make-new-link`, `delete`, `export-report`, `telemetry?on=`,
   `updates?do=check|accept` (the direct build's Sparkle).
 - `xcodebuild … -scheme Spora test` runs `SporaKitTests` (relay-address checks, error mapping,
@@ -197,6 +198,15 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   tokens sent as `RelayCredential.static`, never in the URL), stored in the Keychain. Telemetry:
   the upload switch; the force notice (`TelemetryRequiredSheet`) has one owner,
   `AppController`. Pages poll the service every 2 s while open.
+- **The privacy notice** (`PrivacyNotice.swift`): what Spora collects and what for, which
+  App Review wants on screen before a VPN app is used. It comes up at the first launch, and
+  every share, connect or link waits on it (`AppController.afterPrivacyNotice`, which runs
+  the action after CONTINUE) until it has been seen (`spora.privacyNotice.seen` in the
+  defaults, the notice's `version`: raise it when the notice changes materially, and everyone
+  sees it once more). Settings › Privacy shows it again with the policy; Help › Privacy Policy
+  opens `spora.to/<lang>/privacy/` in the app's language. It restates spora.to's privacy
+  policy, the source of truth (spora-web): change them together, and never promise here more
+  than the policy does.
 - **Feedback** (sidebar, Help menu, the force notice): `exportBugReport` zip into
   `~/Library/Caches/to.spora.apple/reports` (the container's, in a signed build; pruned after
   a day), handed to the share picker with support@spora.to prefilled for Mail. No Spora server involved.

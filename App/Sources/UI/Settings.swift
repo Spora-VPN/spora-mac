@@ -7,13 +7,14 @@ import SporaDesign
 /// sidebar's SETTINGS (⌘,) opens the list, OPEN SETTINGS under a share
 /// error opens Relays alone, so back returns there.
 enum SettingsPage: Equatable {
-    case list, relays, telemetry
+    case list, relays, telemetry, privacy
 
     var titleKey: String {
         switch self {
         case .list: return "settings_title_page"
         case .relays: return "settings_relays_label"
         case .telemetry: return "settings_telemetry_label"
+        case .privacy: return "settings_privacy_label"
         }
     }
 
@@ -22,6 +23,7 @@ enum SettingsPage: Equatable {
         case .list: return "settings_title"
         case .relays: return "settings_relays_header"
         case .telemetry: return "settings_telemetry_header"
+        case .privacy: return "settings_privacy_header"
         }
     }
 }
@@ -60,6 +62,7 @@ struct SettingsPane: View {
                     case .list: SettingsList()
                     case .relays: RelaySettingsPage()
                     case .telemetry: TelemetrySettingsPage()
+                    case .privacy: PrivacySettingsPage()
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -98,6 +101,9 @@ private struct SettingsList: View {
             }
             SectionRow(icon: .pulse, title: L("settings_telemetry_label"), summary: telemetrySummary) {
                 controller.pushSettings(.telemetry)
+            }
+            SectionRow(icon: .document, title: L("settings_privacy_label"), summary: L("settings_privacy_summary")) {
+                controller.pushSettings(.privacy)
             }
         }
     }

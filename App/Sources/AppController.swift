@@ -81,6 +81,8 @@ final class AppController: ObservableObject {
         case telemetryRequired
         /// The direct build's first connect: allow the system extension.
         case approveExtension
+        /// What Spora collects, before the first share or connect.
+        case privacyNotice
 
         var id: String {
             switch self {
@@ -90,6 +92,7 @@ final class AppController: ObservableObject {
             case .feedback: return "feedback"
             case .telemetryRequired: return "telemetry-required"
             case .approveExtension: return "approve-extension"
+            case .privacyNotice: return "privacy-notice"
             }
         }
     }
@@ -147,7 +150,9 @@ final class AppController: ObservableObject {
             refreshSharingNotification()
         default:
             guard let conn = model.shares.first(where: { $0.id == id }) else { return }
-            startShareSession(conn, onStarted: { [weak self] in self?.refreshSharingNotification() })
+            afterPrivacyNotice { [weak self] in
+                self?.startShareSession(conn, onStarted: { [weak self] in self?.refreshSharingNotification() })
+            }
         }
     }
 
@@ -226,6 +231,10 @@ final class AppController: ObservableObject {
             tunnel.disconnect() // NEVPNStatus observer drives .disconnected
         default:
             guard let use = model.uses.first(where: { $0.id == id }) else { return }
+            guard PrivacyNotice.seen else {
+                afterPrivacyNotice { [weak self] in self?.toggleUse(id) }
+                return
+            }
             connectingUseId = id
             model.connectConnecting(id) // optimistic; the status observer confirms
             tunnelStarts += 1
@@ -378,7 +387,7 @@ final class AppController: ObservableObject {
     /// made) into the reason, with the way to fix it.
     func beginCreateShare() {
         settingsPages = []
-        make(replacing: nil)
+        afterPrivacyNotice { [weak self] in self?.make(replacing: nil) }
     }
 
     /// The share was made under a device identity this Mac no longer has:
@@ -388,7 +397,7 @@ final class AppController: ObservableObject {
         guard model.shares.contains(where: { $0.id == id }) else { return }
         settingsPages = []
         model.selectedId = id
-        make(replacing: id)
+        afterPrivacyNotice { [weak self] in self?.make(replacing: id) }
     }
 
     /// The create flow is giving a saved share a new link (not a new share).
@@ -471,7 +480,7 @@ final class AppController: ObservableObject {
 
     func beginConnect() {
         settingsPages = []
-        sheet = .saveConnection(prefillURL: nil)
+        afterPrivacyNotice { [weak self] in self?.sheet = .saveConnection(prefillURL: nil) }
     }
 
     /// Save (and connect) a use connection from the sheet.
@@ -502,7 +511,12 @@ final class AppController: ObservableObject {
         lastDeepLink = (shareURL, Date())
         // The link opens on its connection, not behind the settings
         settingsPages = []
+        afterPrivacyNotice { [weak self] in self?.openShareLink(shareURL) }
+    }
 
+    /// A share link, once the privacy notice has been seen: connect the
+    /// saved connection it is, or offer to save it.
+    private func openShareLink(_ shareURL: String) {
         if let existing = model.uses.first(where: { $0.url == shareURL }) {
             model.selectedId = existing.id
             if model.useActiveId == existing.id, model.useConnected || model.useConnecting {
@@ -601,6 +615,50 @@ final class AppController: ObservableObject {
     func dismissTelemetryRequired(contactSupport: Bool) {
         service.acknowledgeNotice()
         sheet = contactSupport ? .feedback : nil
+    }
+
+    // MARK: - The privacy notice
+
+    /// What the user set out to do when the notice came up: done once they
+    /// go past it. The latest wish replaces an earlier one.
+    private var afterNotice: (() -> Void)?
+
+    /// Run `action` (a share, a connect, a link) once the user has seen what
+    /// Spora collects: now if they have, else after the notice. A toggle in
+    /// the menu bar may find the window closed, so it is opened first.
+    func afterPrivacyNotice(_ action: @escaping () -> Void) {
+        if PrivacyNotice.seen {
+            action()
+            return
+        }
+        afterNotice = action
+        NSApp.activate(ignoringOtherApps: true)
+        openMainWindow?()
+        sheet = .privacyNotice
+    }
+
+    /// The notice is owed at the first launch too, where nothing waits on
+    /// it: offered when no other sheet is up.
+    func offerPrivacyNotice() {
+        guard !PrivacyNotice.seen, sheet == nil else { return }
+        sheet = .privacyNotice
+    }
+
+    /// CONTINUE: the notice is seen, and what waited on it goes on.
+    func acknowledgePrivacyNotice() {
+        PrivacyNotice.markSeen()
+        SporaLog.i(Self.tag, "privacy notice seen (version \(PrivacyNotice.version))")
+        sheet = nil
+        let action = afterNotice
+        afterNotice = nil
+        action?()
+    }
+
+    /// The harness: as on a first run, the notice is owed again.
+    func forgetPrivacyNotice() {
+        PrivacyNotice.forget()
+        afterNotice = nil
+        offerPrivacyNotice()
     }
 
     // MARK: - Actions

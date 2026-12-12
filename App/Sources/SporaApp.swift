@@ -98,7 +98,8 @@ struct MenuBarItemLabel: View {
 }
 
 /// Settings… (⌘,) opens the settings in the window, as the design's menu
-/// has it; Send Feedback… sits in Help.
+/// has it; Send Feedback… and the privacy policy (in the browser) sit in
+/// Help.
 struct SporaCommands: Commands {
     let controller: AppController
     @Environment(\.openWindow) private var openWindow
@@ -115,6 +116,9 @@ struct SporaCommands: Commands {
             Button(L("menu_feedback")) {
                 openMain()
                 controller.openFeedback()
+            }
+            Button(L("menu_privacy_policy")) {
+                PrivacyNotice.openPolicy()
             }
         }
     }

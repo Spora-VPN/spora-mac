@@ -20,6 +20,7 @@ public struct SporaIcon: View {
         case feedback        // speech bubble — send feedback
         case relays          // two ends reaching each other through a node
         case pulse           // pulse trace — telemetry
+        case document        // a page with a folded corner — the privacy policy
     }
 
     private let glyph: Glyph
@@ -70,6 +71,9 @@ public struct SporaIcon: View {
                 + "M21.5 17A2 2 0 1 1 17.5 17A2 2 0 1 1 21.5 17"
                 + "M6.3 14.7L9.9 10.2M17.7 14.7L14.1 10.2"
         case .pulse: return "M3 12H7.5L10 6l4 12 2.5-6H21"
+        case .document:
+            return "M14 3H7.5A1.5 1.5 0 0 0 6 4.5V19.5A1.5 1.5 0 0 0 7.5 21H16.5A1.5 1.5 0 0 0 18 19.5V7Z"
+                + "M14 3V7H18M9.5 12.5H14.5M9.5 16H14.5"
         case .copy: return ""
         }
     }

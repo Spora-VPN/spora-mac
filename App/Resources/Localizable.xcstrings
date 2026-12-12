@@ -4255,6 +4255,466 @@
           }
         }
       }
+    },
+    "privacy_notice_header": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BEFORE YOU START"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРЕЖДЕ ЧЕМ НАЧАТЬ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПЕРШ ЧЫМ ПАЧАЦЬ"
+          }
+        }
+      }
+    },
+    "privacy_notice_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Spora collects"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Что собирает Spora"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Што збірае Spora"
+          }
+        }
+      }
+    },
+    "privacy_registration_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device registration."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Регистрация устройства."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рэгістрацыя прылады."
+          }
+        }
+      }
+    },
+    "privacy_registration_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora's relays are on by default. To use them, this Mac registers with Spora, sending a random device ID, a fingerprint of its key, the platform and the app version. You can turn them off in Settings › Relays."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ретрансляторы Spora включены по умолчанию. Чтобы ими пользоваться, этот Mac регистрируется в Spora и передаёт случайный ID устройства, отпечаток своего ключа, платформу и версию приложения. Выключить их можно в разделе «Настройки › Ретрансляторы»."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рэтранслятары Spora ўключаны па змаўчанні. Каб імі карыстацца, гэты Mac рэгіструецца ў Spora і перадае выпадковы ID прылады, адбітак свайго ключа, платформу і версію праграмы. Выключыць іх можна ў раздзеле «Налады › Рэтранслятары»."
+          }
+        }
+      }
+    },
+    "privacy_relay_logs_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Relay logs."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Журналы ретрансляторов."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Журналы рэтранслятараў."
+          }
+        }
+      }
+    },
+    "privacy_relay_logs_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When you use Spora's relays, they log both devices' IP addresses, when, and how much data passed. We keep these logs for 90 days, to run the relays and handle abuse reports. Never the contents: the relays don't have the keys."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Когда вы пользуетесь ретрансляторами Spora, они записывают IP-адреса обоих устройств, время и объём переданных данных. Мы храним эти журналы 90 дней, чтобы обслуживать ретрансляторы и разбирать жалобы на злоупотребления. Содержимое трафика туда не попадает: у ретрансляторов нет ключей."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Калі вы карыстаецеся рэтранслятарамі Spora, яны запісваюць IP-адрасы абедзвюх прылад, час і колькі даных прайшло. Мы захоўваем гэтыя журналы 90 дзён, каб абслугоўваць рэтранслятары і разбіраць скаргі на злоўжыванні. Змесціва трафіку туды не трапляе: у рэтранслятараў няма ключоў."
+          }
+        }
+      }
+    },
+    "privacy_telemetry_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telemetry."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Телеметрия."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тэлеметрыя."
+          }
+        }
+      }
+    },
+    "privacy_telemetry_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off by default; you can turn it on in Settings › Telemetry. It sends us connection records, the app's log and crash reports, which contain IP addresses, so we can see where networks block Spora and fix problems. An account can require it, for example for a promotion; Spora tells you if yours does."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "По умолчанию выключена; включить её можно в разделе «Настройки › Телеметрия». Она отправляет нам записи о подключениях, журнал приложения и отчёты о сбоях, в которых есть IP-адреса: так мы видим, где сети блокируют Spora, и исправляем ошибки. Аккаунт может требовать телеметрию, например для акции; если ваш требует, Spora вам об этом скажет."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Па змаўчанні выключана; уключыць яе можна ў раздзеле «Налады › Тэлеметрыя». Яна адпраўляе нам запісы пра падключэнні, журнал праграмы і звесткі пра збоі, у якіх ёсць IP-адрасы: так мы бачым, дзе сеткі блакуюць Spora, і выпраўляем памылкі. Акаўнт можа патрабаваць тэлеметрыю, напрыклад для акцыі; калі ваш патрабуе, Spora вам пра гэта скажа."
+          }
+        }
+      }
+    },
+    "privacy_local_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this Mac."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На этом Mac."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На гэтым Mac."
+          }
+        }
+      }
+    },
+    "privacy_local_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you share your connection, this Mac keeps a log of which addresses the connections through it reach, for 90 days. That log never leaves this Mac. Whoever you connect through keeps the same kind of log of your connections on their device."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если вы делитесь интернетом, этот Mac 90 дней хранит журнал того, к каким адресам обращаются соединения через него. Этот журнал никогда не покидает Mac. Тот, через кого подключаетесь вы, хранит такой же журнал ваших соединений на своём устройстве."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Калі вы дзеліцеся інтэрнэтам, гэты Mac 90 дзён захоўвае журнал таго, на якія адрасы ідуць злучэнні праз яго. Гэты журнал ніколі не пакідае Mac. Той, праз каго падключаецеся вы, захоўвае такі ж журнал вашых злучэнняў на сваёй прыладзе."
+          }
+        }
+      }
+    },
+    "privacy_never_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What we never collect."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Что мы никогда не собираем."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Чаго мы ніколі не збіраем."
+          }
+        }
+      }
+    },
+    "privacy_never_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The contents of your traffic, and the sites you visit. The one exception: when you connect through one of Spora's own VPN servers, its log of the addresses your connections reach comes to us."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Содержимое вашего трафика и сайты, которые вы посещаете. Единственное исключение: когда вы подключаетесь через один из собственных VPN-серверов Spora, его журнал адресов, к которым обращаются ваши соединения, попадает к нам."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Змесціва вашага трафіку і сайты, якія вы наведваеце. Адзінае выключэнне: калі вы падключаецеся праз адзін з уласных VPN-сервераў Spora, яго журнал адрасоў, куды ідуць вашы злучэнні, трапляе да нас."
+          }
+        }
+      }
+    },
+    "privacy_notice_continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONTINUE"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРОДОЛЖИТЬ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРАЦЯГНУЦЬ"
+          }
+        }
+      }
+    },
+    "privacy_policy_read": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "READ THE PRIVACY POLICY"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПАЛІТЫКА ПРЫВАТНАСЦІ"
+          }
+        }
+      }
+    },
+    "privacy_policy_label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Политика конфиденциальности"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Палітыка прыватнасці"
+          }
+        }
+      }
+    },
+    "privacy_policy_hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens in your browser"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Откроется в браузере"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Адкрыецца ў браўзеры"
+          }
+        }
+      }
+    },
+    "settings_privacy_label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Конфиденциальность"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Прыватнасць"
+          }
+        }
+      }
+    },
+    "settings_privacy_header": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRIVACY"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "КОНФИДЕНЦИАЛЬНОСТЬ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРЫВАТНАСЦЬ"
+          }
+        }
+      }
+    },
+    "settings_privacy_summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What Spora collects, and the privacy policy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Что собирает Spora, политика конфиденциальности"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Што збірае Spora, палітыка прыватнасці"
+          }
+        }
+      }
+    },
+    "menu_privacy_policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy Policy"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Политика конфиденциальности"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Палітыка прыватнасці"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

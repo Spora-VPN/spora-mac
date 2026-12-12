@@ -15,7 +15,10 @@ import SporaKit
 ///   spora-debug://connect-connecting|connected|failed|disconnected?id=<id>[&err=]
 ///   spora-debug://select?id=<id>   ·   reset   ·   shot?name=<n>   ·   quit
 ///   spora-debug://close-window  (the window closed, the app left in the menu bar)
-///   spora-debug://settings?page=list|relays|telemetry   ·   settings-close
+///   spora-debug://settings?page=list|relays|telemetry|privacy   ·   settings-close
+///   spora-debug://privacy-notice[?do=forget|accept]  (alone: as a share or connect asks for
+///     it, shown only while it is owed; forget: owed again, as on a first run, and shown if
+///     no other sheet is up; accept: its CONTINUE)
 ///   spora-debug://relays?spora=1|0&own=<host:port>[,…]&tokens=1,0,…  (in memory)
 ///   spora-debug://make-failed?err=NO_RELAYS   ·   make-new-link?id=   ·   delete[?id=]   ·   toggle[?id=]
 ///   spora-debug://feedback   ·   telemetry-required   ·   export-report   ·   telemetry?on=1|0
@@ -91,6 +94,7 @@ enum DebugController {
             switch q["page"] {
             case "relays": controller.settingsPages = [.list, .relays]
             case "telemetry": controller.settingsPages = [.list, .telemetry]
+            case "privacy": controller.settingsPages = [.list, .privacy]
             default: controller.openSettings()
             }
         case "settings-close": controller.settingsPages = []
@@ -117,6 +121,12 @@ enum DebugController {
         case "telemetry": // the real upload switch
             Task { _ = await controller.service.setUploadEnabled(q["on"] == "1") }
         case "telemetry-required": controller.showTelemetryRequired()
+        case "privacy-notice":
+            switch q["do"] {
+            case "forget": controller.forgetPrivacyNotice()
+            case "accept": controller.acknowledgePrivacyNotice()
+            default: controller.afterPrivacyNotice {}
+            }
         case "sheet":
             let index = Int(q["index"] ?? "0") ?? 0
             switch q["name"] {

@@ -26,13 +26,18 @@ struct ContentView: View {
                 .environmentObject(controller)
                 .environmentObject(service)
         }
+        // What Spora collects, at the first launch: before anything else
+        // the window would show, and again if another sheet took its place
+        .onAppear { controller.offerPrivacyNotice() }
         // The force notice is owed once when the account's flag arrives; it
         // waits for whatever sheet is open
         .onChange(of: noticeDue) { due in
             if due { controller.offerTelemetryNotice() }
         }
         .onChange(of: controller.sheet == nil) { idle in
-            if idle && noticeDue { controller.offerTelemetryNotice() }
+            guard idle else { return }
+            controller.offerPrivacyNotice()
+            if noticeDue { controller.offerTelemetryNotice() }
         }
     }
 
@@ -65,6 +70,8 @@ struct ContentView: View {
             TelemetryRequiredSheet()
         case .approveExtension:
             ApproveExtensionSheet()
+        case .privacyNotice:
+            PrivacyNoticeSheet()
         }
     }
 }
