@@ -695,21 +695,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All traffic from this Mac goes through %@."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "All traffic from this iPhone goes through %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "All traffic from this Mac goes through %@."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Весь трафик этого Mac идёт через %@."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Весь трафик этого iPhone идёт через %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Весь трафик этого Mac идёт через %@."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Увесь трафік гэтага Mac ідзе праз %@."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Увесь трафік гэтага iPhone ідзе праз %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Увесь трафік гэтага Mac ідзе праз %@."
+                }
+              }
+            }
           }
         }
       }
@@ -3892,21 +3928,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every link needs at least one relay: it is how the people you share with first reach your Mac. Once they are connected, Spora tries to switch to a direct path."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every link needs at least one relay: it is how the people you share with first reach your iPhone. Once they are connected, Spora tries to switch to a direct path."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Every link needs at least one relay: it is how the people you share with first reach your Mac. Once they are connected, Spora tries to switch to a direct path."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Каждой ссылке нужен хотя бы один ретранслятор: через него те, с кем вы делитесь, впервые находят ваш Mac. После подключения Spora пробует перейти на прямое соединение."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Каждой ссылке нужен хотя бы один ретранслятор: через него те, с кем вы делитесь, впервые находят ваш iPhone. После подключения Spora пробует перейти на прямое соединение."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Каждой ссылке нужен хотя бы один ретранслятор: через него те, с кем вы делитесь, впервые находят ваш Mac. После подключения Spora пробует перейти на прямое соединение."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Кожнай спасылцы патрэбны хаця б адзін рэтранслятар: праз яго тыя, з кім вы дзеліцеся, упершыню знаходзяць ваш Mac. Пасля падключэння Spora спрабуе перайсці на прамое злучэнне."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Кожнай спасылцы патрэбны хаця б адзін рэтранслятар: праз яго тыя, з кім вы дзеліцеся, упершыню знаходзяць ваш iPhone. Пасля падключэння Spora спрабуе перайсці на прамое злучэнне."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Кожнай спасылцы патрэбны хаця б адзін рэтранслятар: праз яго тыя, з кім вы дзеліцеся, упершыню знаходзяць ваш Mac. Пасля падключэння Spora спрабуе перайсці на прамое злучэнне."
+                }
+              }
+            }
           }
         }
       }
@@ -3915,21 +3987,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spora runs them for free. What passes through them stays encrypted end to end; they see the addresses involved and how much data moves. To use them, this Mac registers with Spora."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora runs them for free. What passes through them stays encrypted end to end; they see the addresses involved and how much data moves. To use them, this iPhone registers with Spora."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora runs them for free. What passes through them stays encrypted end to end; they see the addresses involved and how much data moves. To use them, this Mac registers with Spora."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spora предоставляет их бесплатно. Всё, что через них проходит, защищено сквозным шифрованием; они видят адреса участников и объём передаваемых данных. Чтобы ими пользоваться, этот Mac регистрируется в Spora."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora предоставляет их бесплатно. Всё, что через них проходит, защищено сквозным шифрованием; они видят адреса участников и объём передаваемых данных. Чтобы ими пользоваться, этот iPhone регистрируется в Spora."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora предоставляет их бесплатно. Всё, что через них проходит, защищено сквозным шифрованием; они видят адреса участников и объём передаваемых данных. Чтобы ими пользоваться, этот Mac регистрируется в Spora."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spora дае іх бясплатна. Усё, што праз іх праходзіць, абаронена скразным шыфраваннем; яны бачаць адрасы ўдзельнікаў і аб'ём перададзеных даных. Каб імі карыстацца, гэты Mac рэгіструецца ў Spora."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora дае іх бясплатна. Усё, што праз іх праходзіць, абаронена скразным шыфраваннем; яны бачаць адрасы ўдзельнікаў і аб'ём перададзеных даных. Каб імі карыстацца, гэты iPhone рэгіструецца ў Spora."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora дае іх бясплатна. Усё, што праз іх праходзіць, абаронена скразным шыфраваннем; яны бачаць адрасы ўдзельнікаў і аб'ём перададзеных даных. Каб імі карыстацца, гэты Mac рэгіструецца ў Spora."
+                }
+              }
+            }
           }
         }
       }
@@ -3938,21 +4046,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spora keeps a record of each connection, an app log and crash reports on this Mac. With telemetry on, they are sent to us automatically, over whatever network you are on. They contain network addresses: yours as the internet sees it, and those of the devices and servers Spora connects with. We also see the address each upload comes from."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora keeps a record of each connection, an app log and crash reports on this iPhone. With telemetry on, they are sent to us automatically, over whatever network you are on. They contain network addresses: yours as the internet sees it, and those of the devices and servers Spora connects with. We also see the address each upload comes from."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora keeps a record of each connection, an app log and crash reports on this Mac. With telemetry on, they are sent to us automatically, over whatever network you are on. They contain network addresses: yours as the internet sees it, and those of the devices and servers Spora connects with. We also see the address each upload comes from."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spora хранит на этом Mac записи о каждом подключении, журнал приложения и отчёты о сбоях. Если включить телеметрию, они будут автоматически отправляться нам через любую сеть, к которой вы подключены. В них есть сетевые адреса: ваш адрес, каким его видит интернет, и адреса устройств и серверов, с которыми соединяется Spora. Кроме того, мы видим адрес, с которого приходит каждая отправка."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora хранит на этом iPhone записи о каждом подключении, журнал приложения и отчёты о сбоях. Если включить телеметрию, они будут автоматически отправляться нам через любую сеть, к которой вы подключены. В них есть сетевые адреса: ваш адрес, каким его видит интернет, и адреса устройств и серверов, с которыми соединяется Spora. Кроме того, мы видим адрес, с которого приходит каждая отправка."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora хранит на этом Mac записи о каждом подключении, журнал приложения и отчёты о сбоях. Если включить телеметрию, они будут автоматически отправляться нам через любую сеть, к которой вы подключены. В них есть сетевые адреса: ваш адрес, каким его видит интернет, и адреса устройств и серверов, с которыми соединяется Spora. Кроме того, мы видим адрес, с которого приходит каждая отправка."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spora захоўвае на гэтым Mac запісы пра кожнае падключэнне, журнал праграмы і звесткі пра збоі. Калі ўключыць тэлеметрыю, яны будуць аўтаматычна адпраўляцца нам праз любую сетку, да якой вы падключаныя. У іх ёсць сеткавыя адрасы: ваш адрас, якім яго бачыць інтэрнэт, і адрасы прылад і сервераў, з якімі злучаецца Spora. Акрамя таго, мы бачым адрас, з якога прыходзіць кожная адпраўка."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora захоўвае на гэтым iPhone запісы пра кожнае падключэнне, журнал праграмы і звесткі пра збоі. Калі ўключыць тэлеметрыю, яны будуць аўтаматычна адпраўляцца нам праз любую сетку, да якой вы падключаныя. У іх ёсць сеткавыя адрасы: ваш адрас, якім яго бачыць інтэрнэт, і адрасы прылад і сервераў, з якімі злучаецца Spora. Акрамя таго, мы бачым адрас, з якога прыходзіць кожная адпраўка."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora захоўвае на гэтым Mac запісы пра кожнае падключэнне, журнал праграмы і звесткі пра збоі. Калі ўключыць тэлеметрыю, яны будуць аўтаматычна адпраўляцца нам праз любую сетку, да якой вы падключаныя. У іх ёсць сеткавыя адрасы: ваш адрас, якім яго бачыць інтэрнэт, і адрасы прылад і сервераў, з якімі злучаецца Spora. Акрамя таго, мы бачым адрас, з якога прыходзіць кожная адпраўка."
+                }
+              }
+            }
           }
         }
       }
@@ -3961,21 +4105,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This link no longer works: Spora's data on this Mac was reset. Make a new link and send it again."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This link no longer works: Spora's data on this iPhone was reset. Make a new link and send it again."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This link no longer works: Spora's data on this Mac was reset. Make a new link and send it again."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Эта ссылка больше не работает: данные Spora на этом Mac были сброшены. Создайте новую ссылку и отправьте её снова."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Эта ссылка больше не работает: данные Spora на этом iPhone были сброшены. Создайте новую ссылку и отправьте её снова."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Эта ссылка больше не работает: данные Spora на этом Mac были сброшены. Создайте новую ссылку и отправьте её снова."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Гэтая спасылка больш не працуе: даныя Spora на гэтым Mac былі скінутыя. Стварыце новую спасылку і адпраўце яе зноў."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Гэтая спасылка больш не працуе: даныя Spora на гэтым iPhone былі скінутыя. Стварыце новую спасылку і адпраўце яе зноў."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Гэтая спасылка больш не працуе: даныя Spora на гэтым Mac былі скінутыя. Стварыце новую спасылку і адпраўце яе зноў."
+                }
+              }
+            }
           }
         }
       }
@@ -4490,21 +4670,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Spora's relays are on by default. To use them, this Mac registers with Spora, sending a random device ID, a fingerprint of its key, the platform and the app version. You can turn them off in Settings › Relays."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora's relays are on by default. To use them, this iPhone registers with Spora, sending a random device ID, a fingerprint of its key, the platform and the app version. You can turn them off in Settings › Relays."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora's relays are on by default. To use them, this Mac registers with Spora, sending a random device ID, a fingerprint of its key, the platform and the app version. You can turn them off in Settings › Relays."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ретрансляторы Spora включены по умолчанию. Чтобы ими пользоваться, этот Mac регистрируется в Spora и передаёт случайный ID устройства, отпечаток своего ключа, платформу и версию приложения. Выключить их можно в разделе «Настройки › Ретрансляторы»."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ретрансляторы Spora включены по умолчанию. Чтобы ими пользоваться, этот iPhone регистрируется в Spora и передаёт случайный ID устройства, отпечаток своего ключа, платформу и версию приложения. Выключить их можно в разделе «Настройки › Ретрансляторы»."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Ретрансляторы Spora включены по умолчанию. Чтобы ими пользоваться, этот Mac регистрируется в Spora и передаёт случайный ID устройства, отпечаток своего ключа, платформу и версию приложения. Выключить их можно в разделе «Настройки › Ретрансляторы»."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Рэтранслятары Spora ўключаны па змаўчанні. Каб імі карыстацца, гэты Mac рэгіструецца ў Spora і перадае выпадковы ID прылады, адбітак свайго ключа, платформу і версію праграмы. Выключыць іх можна ў раздзеле «Налады › Рэтранслятары»."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Рэтранслятары Spora ўключаны па змаўчанні. Каб імі карыстацца, гэты iPhone рэгіструецца ў Spora і перадае выпадковы ID прылады, адбітак свайго ключа, платформу і версію праграмы. Выключыць іх можна ў раздзеле «Налады › Рэтранслятары»."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Рэтранслятары Spora ўключаны па змаўчанні. Каб імі карыстацца, гэты Mac рэгіструецца ў Spora і перадае выпадковы ID прылады, адбітак свайго ключа, платформу і версію праграмы. Выключыць іх можна ў раздзеле «Налады › Рэтранслятары»."
+                }
+              }
+            }
           }
         }
       }
@@ -4605,21 +4821,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On this Mac."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "On this iPhone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "On this Mac."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "На этом Mac."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "На этом iPhone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "На этом Mac."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "На гэтым Mac."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "На гэтым iPhone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "На гэтым Mac."
+                }
+              }
+            }
           }
         }
       }
@@ -4628,21 +4880,57 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If you share your connection, this Mac keeps a log of which addresses the connections through it reach, for 90 days. That log never leaves this Mac. Whoever you connect through keeps the same kind of log of your connections on their device."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "If you share your connection, this iPhone keeps a log of which addresses the connections through it reach, for 90 days. That log never leaves this iPhone. Whoever you connect through keeps the same kind of log of your connections on their device."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "If you share your connection, this Mac keeps a log of which addresses the connections through it reach, for 90 days. That log never leaves this Mac. Whoever you connect through keeps the same kind of log of your connections on their device."
+                }
+              }
+            }
           }
         },
         "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Если вы делитесь интернетом, этот Mac 90 дней хранит журнал того, к каким адресам обращаются соединения через него. Этот журнал никогда не покидает Mac. Тот, через кого подключаетесь вы, хранит такой же журнал ваших соединений на своём устройстве."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Если вы делитесь интернетом, этот iPhone 90 дней хранит журнал того, к каким адресам обращаются соединения через него. Этот журнал никогда не покидает iPhone. Тот, через кого подключаетесь вы, хранит такой же журнал ваших соединений на своём устройстве."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Если вы делитесь интернетом, этот Mac 90 дней хранит журнал того, к каким адресам обращаются соединения через него. Этот журнал никогда не покидает Mac. Тот, через кого подключаетесь вы, хранит такой же журнал ваших соединений на своём устройстве."
+                }
+              }
+            }
           }
         },
         "be": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Калі вы дзеліцеся інтэрнэтам, гэты Mac 90 дзён захоўвае журнал таго, на якія адрасы ідуць злучэнні праз яго. Гэты журнал ніколі не пакідае Mac. Той, праз каго падключаецеся вы, захоўвае такі ж журнал вашых злучэнняў на сваёй прыладзе."
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Калі вы дзеліцеся інтэрнэтам, гэты iPhone 90 дзён захоўвае журнал таго, на якія адрасы ідуць злучэнні праз яго. Гэты журнал ніколі не пакідае iPhone. Той, праз каго падключаецеся вы, захоўвае такі ж журнал вашых злучэнняў на сваёй прыладзе."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Калі вы дзеліцеся інтэрнэтам, гэты Mac 90 дзён захоўвае журнал таго, на якія адрасы ідуць злучэнні праз яго. Гэты журнал ніколі не пакідае Mac. Той, праз каго падключаецеся вы, захоўвае такі ж журнал вашых злучэнняў на сваёй прыладзе."
+                }
+              }
+            }
           }
         }
       }
@@ -4873,6 +5161,558 @@
           "stringUnit": {
             "state": "translated",
             "value": "Палітыка прыватнасці"
+          }
+        }
+      }
+    },
+    "nav_back": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BACK"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "НАЗАД"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "НАЗАД"
+          }
+        }
+      }
+    },
+    "label_details": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DETAILS"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПОДРОБНОСТИ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПАДРАБЯЗНАСЦІ"
+          }
+        }
+      }
+    },
+    "label_version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSION"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВЕРСИЯ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ВЕРСІЯ"
+          }
+        }
+      }
+    },
+    "send_link": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEND LINK"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ОТПРАВИТЬ ССЫЛКУ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "АДПРАВІЦЬ СПАСЫЛКУ"
+          }
+        }
+      }
+    },
+    "stop_sharing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "STOP SHARING"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ОСТАНОВИТЬ РАЗДАЧУ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "СПЫНІЦЬ РАЗДАЧУ"
+          }
+        }
+      }
+    },
+    "dim_screen": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DIM THE SCREEN"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРИГЛУШИТЬ ЭКРАН"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПРЫГЛУШЫЦЬ ЭКРАН"
+          }
+        }
+      }
+    },
+    "dim_wake": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TAP ANYWHERE TO WAKE"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "КОСНИТЕСЬ ЭКРАНА, ЧТОБЫ ВЕРНУТЬСЯ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ДАКРАНІЦЕСЯ ДА ЭКРАНА, КАБ ВЯРНУЦЦА"
+          }
+        }
+      }
+    },
+    "label_sharing_for": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHARING FOR"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "РАЗДАЧА ИДЁТ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "РАЗДАЧА ІДЗЕ"
+          }
+        }
+      }
+    },
+    "st_sharing_keep_open": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHARING — KEEP SPORA OPEN"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ДЕЛЮСЬ — НЕ ЗАКРЫВАЙТЕ SPORA"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ДЗЯЛЮСЯ — НЕ ЗАКРЫВАЙЦЕ SPORA"
+          }
+        }
+      }
+    },
+    "ios_card_share_subtitle": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Works while Spora is open on this iPhone."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Работает, пока Spora открыта на этом iPhone."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Працуе, пакуль Spora адкрытая на гэтым iPhone."
+          }
+        }
+      }
+    },
+    "ios_share_foreground_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing works while Spora is open"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздача идёт, пока Spora открыта"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздача ідзе, пакуль Spora адкрытая"
+          }
+        }
+      }
+    },
+    "ios_share_foreground_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On iPhone, sharing pauses when you switch apps or lock the screen. Start it when your friend is ready to connect."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone раздача встаёт на паузу, когда вы переходите в другое приложение или блокируете экран. Включайте её, когда друг готов подключиться."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На iPhone раздача становіцца на паўзу, калі вы пераходзіце ў іншую праграму або блакуеце экран. Уключайце яе, калі сябар гатовы падключыцца."
+          }
+        }
+      }
+    },
+    "ios_live_card_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep this screen open"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не закрывайте этот экран"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не закрывайце гэты экран"
+          }
+        }
+      }
+    },
+    "ios_live_card_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing pauses if you switch apps or lock your iPhone. The screen stays on by itself while you share. For a long session, plug in."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздача встанет на паузу, если перейти в другое приложение или заблокировать iPhone. Пока она идёт, экран не гаснет сам. Если делитесь надолго, подключите зарядку."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздача стане на паўзу, калі перайсці ў іншую праграму або заблакаваць iPhone. Пакуль яна ідзе, экран не гасне сам. Калі дзеліцеся надоўга, падключыце зарадку."
+          }
+        }
+      }
+    },
+    "ios_resumed_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SHARING RESUMED"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "РАЗДАЧА ВОЗОБНОВЛЕНА"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "РАЗДАЧА АДНОЎЛЕНА"
+          }
+        }
+      }
+    },
+    "ios_resumed_body": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It was paused for %@ while Spora was in the background."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока Spora была в фоне, раздача стояла на паузе: %@."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакуль Spora была ў фоне, раздача стаяла на паўзе: %@."
+          }
+        }
+      }
+    },
+    "notif_paused_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing paused"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздача на паузе"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раздача на паўзе"
+          }
+        }
+      }
+    },
+    "notif_paused_body_one": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ can't use your internet until you open Spora again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока вы снова не откроете Spora, %@ не сможет пользоваться вашим интернетом."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакуль вы зноў не адкрыеце Spora, %@ не зможа карыстацца вашым інтэрнэтам."
+          }
+        }
+      }
+    },
+    "notif_paused_body_many": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nobody can use your internet until you open Spora again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пока вы снова не откроете Spora, вашим интернетом никто не сможет пользоваться."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пакуль вы зноў не адкрыеце Spora, вашым інтэрнэтам ніхто не зможа карыстацца."
+          }
+        }
+      }
+    },
+    "vpn_guide_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Spora to add a VPN"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешите Spora добавить VPN"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дазвольце Spora дадаць VPN"
+          }
+        }
+      }
+    },
+    "vpn_guide_message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora connects through a VPN configuration, and iOS asks you to allow it once."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora подключается через конфигурацию VPN, и iOS один раз просит её разрешить."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora падключаецца праз канфігурацыю VPN, і iOS адзін раз просіць яе дазволіць."
+          }
+        }
+      }
+    },
+    "vpn_guide_step_allow": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS asks whether Spora may add VPN configurations. Tap Allow."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS спросит, можно ли Spora добавлять конфигурации VPN. Нажмите «Разрешить»."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS спытае, ці можна Spora дадаваць канфігурацыі VPN. Націсніце «Дазволіць»."
+          }
+        }
+      }
+    },
+    "vpn_guide_step_confirm": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm with your passcode, Face ID or Touch ID."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подтвердите код-паролем, Face ID или Touch ID."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Пацвердзіце код-паролем, Face ID або Touch ID."
+          }
+        }
+      }
+    },
+    "vpn_guide_step_connect": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora connects. While you are connected, iOS shows VPN in the status bar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora подключится. Пока вы подключены, iOS показывает значок VPN в строке состояния."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora падключыцца. Пакуль вы падключаныя, iOS паказвае значок VPN у радку стану."
           }
         }
       }

@@ -128,6 +128,13 @@ final class TunnelManager {
         manager?.connection.stopVPNTunnel()
     }
 
+    /// Whether the VPN configuration has been saved (the system's "add VPN
+    /// configurations" prompt has been answered with Allow).
+    func hasConfiguration() async -> Bool {
+        if manager != nil { return true }
+        return ((try? await NETunnelProviderManager.loadAllFromPreferences()) ?? []).isEmpty == false
+    }
+
     /// The running tunnel's activity strip, `bars` bars, oldest first, asked
     /// of the provider (`TunnelMessage`); nil when it has none to give: no
     /// tunnel up, or no answer within a second (an extension from before it

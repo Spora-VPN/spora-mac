@@ -297,6 +297,58 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   the main thread (`offMain`); `logLine`, `telemetryStatus`, `relayAccessStatus` and the blob
   accessors are cheap.
 
+## The iPhone app
+
+The same repo builds the iPhone app (`SporaIOS`, bundle id `to.spora.apple`, one App Store
+record with the Mac app). Design: the canvas "Spora iOS" (a Claude artifact; the workspace's
+AGENTS.md has the link), tabless: one home list (CONNECTIONS, then MY SHARES), pushed detail
+screens, native sheets. Not released; no signed build has been made, and nothing below has
+run on a device.
+
+- **Targets** (`project.yml`): `SporaDesignIOS` and `SporaKitIOS` are the two frameworks
+  built for iOS under their own module names (`PRODUCT_NAME`), `SporaIOS` the app,
+  `SporaTunnelIOS` the tunnel as an app extension (the `Tunnel/` sources). The app compiles
+  `App/Sources` minus what is the Mac's alone (the `excludes` list: the window, the sidebar,
+  the menu bar, the system extension, Sparkle, feedback) plus `iOS/Sources`. Shared files
+  switch on `#if os(macOS)` / `os(iOS)` where AppKit or UIKit shows; a new shared file that
+  needs AppKit goes on the excludes list instead.
+- **Build and run**: `../spora/build-ffi-apple.sh --ios` adds `rust-out/lib-ios` (device) and
+  `rust-out/lib-ios-sim` (arm64 simulator) to the Mac's library. `scripts/dev-ios.sh build |
+  run [locale] | shot [name] | state <cmd> [k=v…] | log | link <url>` drives one simulator
+  (`SPORA_SIM`, default "iPhone 17"); shots land in `artifacts/ios/`. States use dev.sh's
+  vocabulary plus `open id=` (a detail screen), `share-ready` (the link hand-off), `live`,
+  `dim`, `resumed seconds=`, `background on=1|0`, `sheet name=vpn|connect|…`
+  (`iOS/Sources/DebugController.swift`). The simulator asks before it opens a URL in an app,
+  so a state is not sent as a `spora-debug:` URL: the script writes it to a file the app was
+  given at launch and posts a Darwin notification. CI does not build the iPhone app yet.
+- **Never production**: an iPhone app is started by a tap, with no environment, so a debug
+  build without `SPORA_API` uses `http://127.0.0.1:9` (`ServiceController.apiBases`), not
+  the built-in API as on the Mac.
+- **Sharing runs in the foreground only** (`ForegroundSharing`): iOS suspends the app in the
+  background, and its shares with it. While a share runs the display stays on
+  (`isIdleTimerDisabled`) and the sharing screen (`SharingLiveScreen`) says to keep Spora
+  open; DIM THE SCREEN turns it dark and the brightness down. When the app leaves the screen
+  the shares run on for 20 seconds (a background task), then stop, with a notification that
+  sharing is paused; back in front they start again and the home screen says for how long
+  they were paused. Every screen that starts a share says this before the link is sent.
+- **Before the first connect** the app says that iOS is about to ask for a VPN configuration
+  (`VPNPermissionSheet`, from `AppController.toggleUse` while none is saved). Notifications
+  are asked for when the first share runs, never at launch.
+- **The tunnel** is `PacketTunnelProvider` with two iOS branches: no interface binding (iOS
+  keeps a provider's sockets off the tunnel) and the utun descriptor found without
+  `sockaddr_ctl`, which the iOS SDK does not declare. An iOS packet tunnel has about 50 MB
+  of memory; the core has not been measured in one. The simulator runs no packet tunnel:
+  connecting is tried on a device, which takes a team, the `group.to.spora.apple` app group
+  and the NetworkExtension entitlement on both App IDs.
+- **Storage**: the app group is `group.to.spora.apple` (`SPORA_APP_GROUP`; iOS groups are
+  registered and carry the prefix). `SecretStore` finds its Keychain access group from a
+  probe item, there being no call on iOS that reads the process's entitlements. The device
+  registers as platform `ios`.
+- **Strings** are the Mac's catalog; a line that names the Mac has an `iphone` device
+  variation. New iPhone-only keys start with `ios_` when they have no Mac meaning.
+- **Not there yet**: feedback with a bug report, a share link opening its connection's
+  screen, Dynamic Type (sizes are the design system's, fixed), iPad, CI, a release script.
+
 ## Rules
 
 - This repo is public. Internal notes, reviews and specs go in `.local/` (gitignored), never in

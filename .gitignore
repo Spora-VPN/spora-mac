@@ -4,6 +4,7 @@
 # Xcode / Swift
 build/
 build-direct/
+build-ios/
 build-release/
 build-store/
 build-dmg/

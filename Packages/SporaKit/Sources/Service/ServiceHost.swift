@@ -17,6 +17,15 @@ import Foundation
 /// service is what bundles and uploads them. (The direct build's system
 /// extension writes into root's, and the app fetches them from it:
 /// `DiagnosticsHandover`.)
+extension ServiceHost {
+    /// The platform the device registers as, and its reports name.
+    #if os(iOS)
+    static let platform = "ios"
+    #else
+    static let platform = "macos"
+    #endif
+}
+
 public final class ServiceHost: @unchecked Sendable {
     public static let shared = ServiceHost()
 
@@ -171,7 +180,7 @@ public final class ServiceHost: @unchecked Sendable {
                 stateDir: SporaPaths.stateDir.path,
                 recordDir: SporaPaths.recordDir.path,
                 logDir: SporaPaths.logDir.path,
-                platform: "macos",
+                platform: Self.platform,
                 appVersion: options.appVersion,
                 apiBases: options.apiBases,
                 // The device key, device token and relay token are sealed in

@@ -1,5 +1,9 @@
 import SwiftUI
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import SporaDesign
 
 /// What Spora collects and what it is for, said once before the user first
@@ -29,7 +33,11 @@ enum PrivacyNotice {
 
     /// Opens the policy in the browser.
     static func openPolicy() {
+#if os(macOS)
         NSWorkspace.shared.open(policyURL)
+#else
+        UIApplication.shared.open(policyURL)
+#endif
     }
 
     /// Each point: its name, then what it says.

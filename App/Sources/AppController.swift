@@ -1,5 +1,9 @@
 import SwiftUI
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import NetworkExtension
 import SporaKit
 
@@ -53,6 +57,11 @@ final class AppController: ObservableObject {
     /// Counts the statuses handled: an end, which waits for the provider's
     /// error first, is dropped when a newer status came meanwhile.
     private var tunnelStatusSeq = 0
+#if os(iOS)
+    /// The VPN configuration is saved, or the guide to iOS's prompt for it
+    /// has been shown in this run.
+    private var vpnConfigurationKnown = false
+#endif
 
     enum Flow: Equatable {
         case createShare(CreateStage)   // busy 3a → handoff 2c
@@ -83,8 +92,13 @@ final class AppController: ObservableObject {
         case approveExtension
         /// What Spora collects, before the first share or connect.
         case privacyNotice
+#if os(macOS)
         /// The direct build, opened from outside Applications: move it first.
         case moveToApplications(AppLocation)
+#else
+        /// iPhone, before the first connect: what iOS is about to ask.
+        case vpnPermission(useId: String)
+#endif
 
         var id: String {
             switch self {
@@ -95,7 +109,11 @@ final class AppController: ObservableObject {
             case .telemetryRequired: return "telemetry-required"
             case .approveExtension: return "approve-extension"
             case .privacyNotice: return "privacy-notice"
+#if os(macOS)
             case .moveToApplications: return "move-to-applications"
+#else
+            case .vpnPermission: return "vpn-permission"
+#endif
             }
         }
     }
@@ -174,6 +192,48 @@ final class AppController: ObservableObject {
         model.shareStopped(id)
     }
 
+#if os(iOS)
+    // MARK: - Sharing in the foreground only (iPhone)
+
+    /// iOS suspends the app in the background, and a share's sessions with
+    /// it: stop every share that runs or is starting, and name them, for
+    /// `resumeShares` when the app is back in front.
+    func pauseShares() -> [String] {
+        let ids = model.shares.map(\.id).filter {
+            model.activeShares[$0] != nil || model.startingShares.contains($0)
+        }
+        for id in ids { stopShareSession(id) }
+        return ids
+    }
+
+    /// Start again the shares `pauseShares` stopped (those still saved).
+    func resumeShares(_ ids: [String]) {
+        for conn in model.shares where ids.contains(conn.id) {
+            guard model.activeShares[conn.id] == nil, !model.startingShares.contains(conn.id) else { continue }
+            startShareSession(conn)
+        }
+    }
+
+    /// The names of the shares that run, for the notification that they
+    /// were paused.
+    var runningShareNames: [String] {
+        model.shares.filter { model.activeShares[$0.id] != nil }.map(\.label)
+    }
+
+    /// The notification that sharing was paused (`ForegroundSharing`).
+    func notifySharingPaused(names: [String]) { notifications.sharingPaused(names: names) }
+    /// A share runs: iOS may now ask to allow notifications.
+    func askNotificationPermission() { notifications.askPermission() }
+    func clearSharingPaused() { notifications.clearSharingPaused() }
+
+    /// The VPN guide's CONTINUE: connect, and let iOS ask.
+    func continueVPNPermission(useId: String) {
+        vpnConfigurationKnown = true
+        sheet = nil
+        toggleUse(useId)
+    }
+#endif
+
     private func refreshSharingNotification() {
         let names = model.shares.filter { model.activeShares[$0.id] != nil }.map(\.label)
         notifications.updateSharing(names: names)
@@ -238,6 +298,22 @@ final class AppController: ObservableObject {
                 afterPrivacyNotice { [weak self] in self?.toggleUse(id) }
                 return
             }
+#if os(iOS)
+            // The first connect: iOS will ask to add a VPN configuration,
+            // and the app says so first (`VPNPermissionSheet`)
+            guard vpnConfigurationKnown else {
+                Task { [weak self] in
+                    guard let self else { return }
+                    if await self.tunnel.hasConfiguration() {
+                        self.vpnConfigurationKnown = true
+                        self.toggleUse(id)
+                    } else {
+                        self.sheet = .vpnPermission(useId: id)
+                    }
+                }
+                return
+            }
+#endif
             connectingUseId = id
             model.connectConnecting(id) // optimistic; the status observer confirms
             tunnelStarts += 1
@@ -293,8 +369,7 @@ final class AppController: ObservableObject {
     /// The approval guide, a sheet on the window: a connect from the menu
     /// bar may find the window closed, so it is opened first.
     func showApprovalGuide() {
-        NSApp.activate(ignoringOtherApps: true)
-        openMainWindow?()
+        bringToFront()
         sheet = .approveExtension
     }
 
@@ -306,9 +381,11 @@ final class AppController: ObservableObject {
             OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0))
             ? "com.apple.LoginItems-Settings.extension"
             : "com.apple.settings.PrivacySecurity.extension"
+#if os(macOS)
         if let url = URL(string: "x-apple.systempreferences:\(pane)") {
             NSWorkspace.shared.open(url)
         }
+#endif
     }
 
     /// The approval guide's CANCEL: stop waiting (the connect fails with
@@ -672,6 +749,7 @@ final class AppController: ObservableObject {
 #endif
     }
 
+#if os(macOS)
     /// QUIT AND SHOW IN FINDER: the app selected in Finder, which opens the
     /// disk image's window (the arrow to Applications) for a copy on one,
     /// then quit. A translocated copy has nothing to show.
@@ -696,6 +774,16 @@ final class AppController: ObservableObject {
             self?.terminateOnceSheetsAreGone(tries: tries - 1)
         }
     }
+#endif
+
+    /// The app and its window in front (a toggle in the menu bar may find
+    /// the window closed). On iPhone the app is in front whenever it acts.
+    private func bringToFront() {
+#if os(macOS)
+        NSApp.activate(ignoringOtherApps: true)
+        openMainWindow?()
+#endif
+    }
 
     // MARK: - The privacy notice
 
@@ -712,8 +800,7 @@ final class AppController: ObservableObject {
             return
         }
         afterNotice = action
-        NSApp.activate(ignoringOtherApps: true)
-        openMainWindow?()
+        bringToFront()
         sheet = .privacyNotice
     }
 
@@ -744,8 +831,12 @@ final class AppController: ObservableObject {
     // MARK: - Actions
 
     func copy(_ text: String) {
+#if os(macOS)
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(text, forType: .string)
+#else
+        UIPasteboard.general.string = text
+#endif
     }
 
     /// The action an error offers: a new link for a share under a lost

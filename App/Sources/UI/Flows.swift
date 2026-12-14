@@ -151,7 +151,11 @@ struct SaveConnectionSheet: View {
             .padding(.top, 24)
         }
         .padding(.horizontal, 24).padding(.vertical, 22)
+#if os(macOS)
         .frame(width: 400)
+#else
+        .frame(maxWidth: .infinity)
+#endif
         .background(SporaColor.surfaceCard)
     }
 

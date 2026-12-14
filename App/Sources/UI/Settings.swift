@@ -124,7 +124,7 @@ private struct SettingsList: View {
 }
 
 /// A section of the settings: its icon, name and state at a glance.
-private struct SectionRow: View {
+struct SectionRow: View {
     let icon: SporaIcon.Glyph
     let title: String
     let summary: String?
@@ -159,7 +159,7 @@ private struct SectionRow: View {
 /// Settings › Relays: which relays new links are made with. Spora's relays
 /// (on by default) and the user's own are independent; a link keeps the
 /// relays it was made with, so nothing here changes an existing link.
-private struct RelaySettingsPage: View {
+struct RelaySettingsPage: View {
     @EnvironmentObject var controller: AppController
     @EnvironmentObject var service: ServiceController
 
@@ -315,7 +315,7 @@ private struct AddRelayButton: View {
 /// Settings › Telemetry: the upload switch, what it sends and why. A refused
 /// switch-off (the account requires uploads) owes the user the force notice,
 /// which the controller shows.
-private struct TelemetrySettingsPage: View {
+struct TelemetrySettingsPage: View {
     @EnvironmentObject var controller: AppController
     @EnvironmentObject var service: ServiceController
     @State private var switching = false
@@ -537,7 +537,13 @@ struct SheetBody<Content: View>: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0, content: content)
             .padding(.horizontal, 24).padding(.vertical, 22)
+#if os(macOS)
             .frame(width: width, alignment: .leading)
+#else
+            // A sheet on iPhone takes the screen's width, and no more
+            // height than what it holds
+            .frame(maxWidth: .infinity, alignment: .leading)
+#endif
             .background(SporaColor.surfaceCard)
             .environment(\.colorScheme, .light)
     }

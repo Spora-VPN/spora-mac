@@ -170,7 +170,12 @@ final class ServiceController: ObservableObject {
     /// (`scripts/dev.sh run` pins it to an address that answers nothing);
     /// release builds always use the built-in production API.
     nonisolated static var apiBases: [String] {
-        #if DEBUG
+        #if DEBUG && os(iOS)
+        // An iPhone app is started by a tap, with no environment to pin:
+        // a debug build without SPORA_API gets the address that answers
+        // nothing, never production
+        return ServiceHost.apiBases(ProcessInfo.processInfo.environment["SPORA_API"] ?? "http://127.0.0.1:9")
+        #elseif DEBUG
         return ServiceHost.apiBases(ProcessInfo.processInfo.environment["SPORA_API"])
         #else
         return []

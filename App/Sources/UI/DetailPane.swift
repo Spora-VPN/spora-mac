@@ -261,15 +261,17 @@ struct ConnectionDetail: View {
 struct LiveActivityStrip: View {
     @EnvironmentObject var controller: AppController
     let selection: Selection
+    /// As many as fit the width: the Mac's pane by default, fewer on a phone.
+    var bars = 132
+    var color = SporaColor.successDot
 
-    private static let bars = 132
     @State private var levels: [UInt8] = []
 
     var body: some View {
-        ActivityStrip(levels: levels, bars: Self.bars, height: 26)
+        ActivityStrip(levels: levels, bars: bars, height: 26, color: color)
             .task(id: selection) {
                 while !Task.isCancelled {
-                    levels = await controller.activity(selection, bars: Self.bars) ?? []
+                    levels = await controller.activity(selection, bars: bars) ?? []
                     let into = Date().timeIntervalSince1970.truncatingRemainder(dividingBy: 1)
                     try? await Task.sleep(nanoseconds: UInt64((1.05 - into) * 1_000_000_000))
                 }

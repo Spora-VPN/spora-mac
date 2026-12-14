@@ -183,11 +183,18 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     /// The kernel index of the primary physical interface (e.g. en0), read from
     /// SystemConfiguration before the tunnel takes over routing.
     private static func primaryInterfaceIndex() -> UInt32? {
+#if os(iOS)
+        // iOS has no SCDynamicStore, and needs no binding: it keeps a
+        // provider's own sockets off the tunnel, and they follow the device
+        // from Wi-Fi to cellular by themselves
+        return nil
+#else
         guard let store = SCDynamicStoreCreate(nil, "to.spora.tunnel" as CFString, nil, nil),
               let dict = SCDynamicStoreCopyValue(store, "State:/Network/Global/IPv4" as CFString) as? [String: Any],
               let name = dict["PrimaryInterface"] as? String else { return nil }
         let idx = if_nametoindex(name)
         return idx == 0 ? nil : idx
+#endif
     }
 
     /// The utun socket fd backing `packetFlow`. Primary is the widely-used KVC
@@ -197,6 +204,20 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             if let n = value as? Int32 { return n }
             if let n = value as? NSNumber { return n.int32Value }
         }
+#if os(iOS)
+        // The iOS SDK does not declare sockaddr_ctl (32 bytes: sc_len,
+        // sc_family, ss_sysaddr, sc_id, sc_unit, reserved): read the peer
+        // name raw, and take the socket whose family is AF_SYSTEM
+        for fd in Int32(0)..<1024 {
+            var raw = [UInt8](repeating: 0, count: 32)
+            var len = socklen_t(raw.count)
+            let matched = raw.withUnsafeMutableBytes { buf -> Bool in
+                getpeername(fd, buf.baseAddress!.assumingMemoryBound(to: sockaddr.self), &len) == 0
+            }
+            if matched && Int32(raw[1]) == AF_SYSTEM { return fd }
+        }
+        return nil
+#else
         for fd in Int32(0)..<1024 {
             var addr = sockaddr_ctl()
             var len = socklen_t(MemoryLayout<sockaddr_ctl>.size)
@@ -206,6 +227,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             if matched && Int32(addr.sc_family) == AF_SYSTEM { return fd }
         }
         return nil
+#endif
     }
 
     private func mapError(_ error: Error) -> NSError {

@@ -26,12 +26,37 @@ struct DataProtectionKeychain: Keychain {
     /// has none (an unsigned or ad-hoc build): the Keychain would refuse its
     /// writes (errSecMissingEntitlement) while its reads find nothing
     /// (errSecItemNotFound, seen on macOS 26), so the entitlement is what tells.
+    ///
+    /// iOS has no call that reads the process's entitlements, and no build
+    /// without the group: an app's default access group is the first of its
+    /// `keychain-access-groups`, which one probe item's attributes name. A
+    /// build that may write no item (no entitlement at all) gets none.
     static let ofThisProcess: DataProtectionKeychain? = {
+#if os(iOS)
+        let probe: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: "to.spora.apple.access-group",
+            kSecAttrAccount as String: "probe",
+            kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
+            kSecReturnAttributes as String: true,
+        ]
+        var out: CFTypeRef?
+        var status = SecItemCopyMatching(probe as CFDictionary, &out)
+        if status == errSecItemNotFound {
+            status = SecItemAdd(probe as CFDictionary, &out)
+        }
+        guard status == errSecSuccess,
+              let group = (out as? [String: Any])?[kSecAttrAccessGroup as String] as? String,
+              !group.isEmpty
+        else { return nil }
+        return DataProtectionKeychain(accessGroup: group)
+#else
         guard let task = SecTaskCreateFromSelf(nil),
               let groups = SecTaskCopyValueForEntitlement(task, "keychain-access-groups" as CFString, nil) as? [String],
               let group = groups.first, !group.isEmpty
         else { return nil }
         return DataProtectionKeychain(accessGroup: group)
+#endif
     }()
 
     private func query(_ service: String, _ account: String) -> [String: Any] {

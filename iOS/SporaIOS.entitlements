@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Manage the packet tunnel via NETunnelProviderManager (connect/use side). -->
+	<key>com.apple.developer.networking.networkextension</key>
+	<array>
+		<string>packet-tunnel-provider</string>
+	</array>
+	<!-- Universal links: https://spora.to/s/<token> (as the Mac app's). -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:spora.to</string>
+	</array>
+	<!-- Shared with the tunnel extension: connection records and the
+	     diagnostic log live in the group container (SporaPaths). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>$(SPORA_APP_GROUP)</string>
+	</array>
+	<!-- SecretStore's items, in the access group the Mac app uses. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)to.spora.apple</string>
+	</array>
+</dict>
+</plist>

@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: to.spora.apple
   deploymentTarget:
     macOS: "13.0"
+    iOS: "16.0"
   createIntermediateGroups: true
   defaultConfig: Debug
 
@@ -222,6 +223,127 @@ targets:
       - sdk: NetworkExtension.framework
       - sdk: SystemConfiguration.framework
 
+  # ── iPhone ──────────────────────────────────────────────────────────────
+  # The iPhone app (scripts/dev-ios.sh): the same two frameworks built for
+  # iOS, the app's shared sources plus iOS/, and the tunnel as an app
+  # extension. The frameworks keep their module names (PRODUCT_NAME), so
+  # `import SporaKit` reads the same on both platforms. The Rust staticlib
+  # comes per SDK from ../spora/build-ffi-apple.sh --ios.
+  SporaDesignIOS:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Packages/SporaDesign/Sources
+    settings:
+      base:
+        PRODUCT_NAME: SporaDesign
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.SporaDesign
+        DEFINES_MODULE: "YES"
+        GENERATE_INFOPLIST_FILE: "YES"
+        SKIP_INSTALL: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+
+  SporaKitIOS:
+    type: framework
+    platform: iOS
+    sources:
+      - path: Packages/SporaKit/Sources
+      - path: rust-out/Sources/SporaFFI/spora_ffi.swift
+    settings:
+      base:
+        PRODUCT_NAME: SporaKit
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.SporaKit
+        DEFINES_MODULE: "YES"
+        GENERATE_INFOPLIST_FILE: "YES"
+        SKIP_INSTALL: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+        "LIBRARY_SEARCH_PATHS[sdk=iphoneos*]": $(SRCROOT)/rust-out/lib-ios
+        "LIBRARY_SEARCH_PATHS[sdk=iphonesimulator*]": $(SRCROOT)/rust-out/lib-ios-sim
+        OTHER_LDFLAGS: -lspora_ffi -lresolv
+    dependencies:
+      - sdk: Security.framework
+      - sdk: SystemConfiguration.framework
+      - sdk: Network.framework
+
+  SporaIOS:
+    type: application
+    platform: iOS
+    sources:
+      # What the iPhone app shares with the Mac app: the controller, the
+      # service, the tunnel manager and the views that are not Mac-shaped.
+      - path: App/Sources
+        excludes:
+          - "SporaApp.swift"
+          - "ContentView.swift"
+          - "Debug/DebugController.swift"
+          - "Service/BugReport.swift"
+          - "Tunnel/ExtensionActivator.swift"
+          - "Tunnel/ExtensionVersion.swift"
+          - "UI/ApproveExtension.swift"
+          - "UI/Feedback.swift"
+          - "UI/MenuBarPopover.swift"
+          - "UI/MoveToApplications.swift"
+          - "UI/Sidebar.swift"
+          - "Update"
+      - path: iOS
+        excludes:
+          - "*Info.plist"
+          - "*.entitlements"
+          - "Tunnel"
+      - path: App/Resources/Localizable.xcstrings
+      - path: App/Resources/PrivacyInfo.xcprivacy
+      # The logo images; its AppIcon is the Mac's (the iPhone's is
+      # AppIconIOS, in iOS/Resources)
+      - path: App/Resources/Assets.xcassets
+      - path: App/Resources/Fonts
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: Spora
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple
+        INFOPLIST_FILE: iOS/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGN_ENTITLEMENTS: iOS/SporaIOS.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconIOS
+        TARGETED_DEVICE_FAMILY: "1"
+        # iOS app groups are registered, with the group. prefix
+        SPORA_APP_GROUP: group.to.spora.apple
+    dependencies:
+      - target: SporaKitIOS
+        embed: true
+      - target: SporaDesignIOS
+        embed: true
+      - target: SporaTunnelIOS
+        embed: true   # into PlugIns
+
+  SporaTunnelIOS:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Tunnel
+        excludes:
+          - "Info.plist"
+          - "*.entitlements"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: to.spora.apple.tunnel
+        INFOPLIST_FILE: Tunnel/Info.plist
+        GENERATE_INFOPLIST_FILE: "NO"
+        CODE_SIGN_ENTITLEMENTS: iOS/Tunnel/SporaTunnelIOS.entitlements
+        TARGETED_DEVICE_FAMILY: "1"
+        SPORA_APP_GROUP: group.to.spora.apple
+        # SporaKit from the host app's Frameworks
+        # (Spora.app/PlugIns/SporaTunnelIOS.appex).
+        LD_RUNPATH_SEARCH_PATHS:
+          - $(inherited)
+          - "@executable_path/../../Frameworks"
+    dependencies:
+      - target: SporaKitIOS
+        embed: false
+        link: true
+      - sdk: NetworkExtension.framework
+
 targetTemplates:
   # What both app builds share: everything but the tunnel's packaging, its
   # entitlements and the hardened runtime.
@@ -277,5 +399,12 @@ schemes:
     build:
       targets:
         SporaDirect: all
+    run:
+      config: Debug
+  # The iPhone app (scripts/dev-ios.sh).
+  SporaIOS:
+    build:
+      targets:
+        SporaIOS: all
     run:
       config: Debug
