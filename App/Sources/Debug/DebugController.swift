@@ -24,6 +24,8 @@ import SporaKit
 ///   spora-debug://feedback   ·   telemetry-required   ·   export-report   ·   telemetry?on=1|0
 ///   spora-debug://sheet?name=relay-add|relay-edit|relay-remove&index=<i>
 ///   spora-debug://sheet?name=approve-extension[&closed=1]  (closed: the window is closed first)
+///   spora-debug://move-to-applications[?where=disk|elsewhere|translocated]  (the sheet;
+///     do=quit: its QUIT AND SHOW IN FINDER, for where the app really runs)
 ///   spora-debug://updates?do=check|accept  (the direct build: Check for Updates…, then
 ///     press the default button of Sparkle's window: Install Update, Install and Relaunch)
 @MainActor
@@ -126,6 +128,13 @@ enum DebugController {
             case "forget": controller.forgetPrivacyNotice()
             case "accept": controller.acknowledgePrivacyNotice()
             default: controller.afterPrivacyNotice {}
+            }
+        case "move-to-applications":
+            switch (q["do"], q["where"]) {
+            case ("quit", _): controller.quitToMove(AppLocation.current)
+            case (_, "translocated"): controller.sheet = .moveToApplications(.translocated)
+            case (_, "elsewhere"): controller.sheet = .moveToApplications(.elsewhere)
+            default: controller.sheet = .moveToApplications(.diskImage)
             }
         case "sheet":
             let index = Int(q["index"] ?? "0") ?? 0

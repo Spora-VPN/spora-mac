@@ -26,16 +26,21 @@ struct ContentView: View {
                 .environmentObject(controller)
                 .environmentObject(service)
         }
-        // What Spora collects, at the first launch: before anything else
-        // the window would show, and again if another sheet took its place
-        .onAppear { controller.offerPrivacyNotice() }
+        // Opened from the disk image (the direct build): move it first.
+        // Then what Spora collects, at the first launch: before anything
+        // else the window would show, and again if another sheet took its
+        // place
+        .onAppear {
+            controller.offerMoveToApplications()
+            controller.offerPrivacyNotice()
+        }
         // The force notice is owed once when the account's flag arrives; it
         // waits for whatever sheet is open
         .onChange(of: noticeDue) { due in
             if due { controller.offerTelemetryNotice() }
         }
         .onChange(of: controller.sheet == nil) { idle in
-            guard idle else { return }
+            guard idle, !controller.quitting else { return }
             controller.offerPrivacyNotice()
             if noticeDue { controller.offerTelemetryNotice() }
         }
@@ -72,6 +77,8 @@ struct ContentView: View {
             ApproveExtensionSheet()
         case .privacyNotice:
             PrivacyNoticeSheet()
+        case .moveToApplications(let location):
+            MoveToApplicationsSheet(location: location)
         }
     }
 }

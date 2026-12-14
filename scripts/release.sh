@@ -29,8 +29,9 @@
 #      way to install an update), SecretStore's Keychain access group
 #      (<team>.to.spora.apple).
 #   4. Notarizes and staples the app (keychain profile SPORA_NOTARY_PROFILE,
-#      default spora-notary), puts it in a DMG beside a link to /Applications,
-#      signs the DMG, notarizes and staples it too.
+#      default spora-notary), puts it in a DMG beside a link to /Applications
+#      (scripts/make-dmg.sh: a Finder window that says to drag one onto the
+#      other), signs the DMG, notarizes and staples it too.
 #   5. Signs the DMG for Sparkle (sign_update, the EdDSA key in the login
 #      keychain), writes its appcast entry, and adds it to dist/appcast.xml
 #      (the appcast as last published: keep it, or download the published one
@@ -324,13 +325,8 @@ rm -f "$OUT/notarize.zip"
 xcrun stapler staple "$APP"
 spctl --assess --type execute -v "$APP"
 
-STAGE=$(mktemp -d)
-trap 'rm -rf "$STAGE"' EXIT
-mkdir "$STAGE/Spora"
-ditto "$APP" "$STAGE/Spora/Spora.app"
-ln -s /Applications "$STAGE/Spora/Applications"
 DMG="$OUT/$DMG_NAME"
-hdiutil create -volname Spora -srcfolder "$STAGE/Spora" -fs HFS+ -format UDZO -ov "$DMG" >/dev/null
+scripts/make-dmg.sh "$APP" "$DMG" || die "could not make the DMG"
 codesign --sign "$IDENTITY" --timestamp "$DMG"
 notarize "$DMG" || die "Apple did not accept the DMG"
 xcrun stapler staple "$DMG"

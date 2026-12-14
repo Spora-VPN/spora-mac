@@ -1,0 +1,9 @@
+{
+  "_": "The disk image's Finder window, in points: read by background.swift (what it draws around the icons) and settings.py (where Finder puts them). window is the content under the title bar; icon positions are the icons' centres, from its top left. Finder takes the window's size with the title bar in it, 32 points on macOS 26 (28 before): settings.py adds title_bar, and the background runs that much further down in its plain colour, so a shorter title bar shows more of it, never Finder's white.",
+  "window": [600, 320],
+  "title_bar": 32,
+  "icon_size": 128,
+  "text_size": 13,
+  "app": [160, 120],
+  "applications": [440, 120]
+}

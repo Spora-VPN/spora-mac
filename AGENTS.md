@@ -16,10 +16,11 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `connect-connecting|connected|failed|disconnected`, `reset`; `err=` takes `SHARE_LINK_LOST`,
   `NO_RELAYS`, …). macOS extras (full list in `DebugController.swift`): `settings?page=`,
   `relays?spora=&own=&tokens=` (in memory), `make-failed?err=`, `sheet?name=`, `feedback`,
-  `telemetry-required`, `privacy-notice?do=forget|accept`, `close-window` (the app left in
+  `telemetry-required`, `privacy-notice?do=forget|accept`,
+  `move-to-applications?where=disk|elsewhere|translocated`, `close-window` (the app left in
   the menu bar), and real actions:
   `create-share`, `toggle`, `make-new-link`, `delete`, `export-report`, `telemetry?on=`,
-  `updates?do=check|accept` (the direct build's Sparkle).
+  `updates?do=check|accept` (the direct build's Sparkle), `move-to-applications?do=quit`.
 - `xcodebuild … -scheme Spora test` runs `SporaKitTests` (relay-address checks, error mapping,
   `SPORA_API` parsing, the store migration, `SecretStore`'s file fallback, the diagnostics
   hand-over).
@@ -130,15 +131,42 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   core's release library and a universal Release `SporaDirect` signed as `dev.sh --direct
   build` signs (and checks the sandbox on it and its extension, Sparkle's installer launcher
   and its Keychain access group), notarizes and staples the app, then
-  a DMG (the app beside a link to /Applications), signed, notarized and stapled, signs that
+  a DMG (`scripts/make-dmg.sh`, below), signed, notarized and stapled, signs that
   for Sparkle, adds its entry to
   `dist/appcast.xml` (keep the published appcast there, or download it from the feed
   first), and offers the `v<version>` tag. It publishes nothing: publishing is its own step,
   on spora.to (spora-web's AGENTS.md has how), `Spora-<version>.dmg` first, then
   `appcast.xml`, which names the DMG relative to itself and is refused while a DMG it names
   is not there. Ask before publishing.
+- **The DMG** (`scripts/make-dmg.sh <Spora.app> <out.dmg> [<preview dir>]`): the app beside a
+  link to /Applications in a Finder window that says what to do (an arrow from one to the
+  other, a caption in English: Finder shows the one background whatever the Mac's language,
+  and the app says it again in the user's, below), the app's icon on the volume, lzma
+  (`ULMO`: 0.2.0's app took 30 MB, not zlib's 47). Finder keeps a window's layout in the
+  volume's `.DS_Store`; dmgbuild writes it without Finder, so it runs over SSH. It is pinned
+  by hash (`scripts/dmg/requirements.txt`; 1.6.5 is the newest that runs on macOS's own
+  Python 3.9) and installed into `build-dmg/venv`. `scripts/dmg/layout.json` holds the window
+  and the icons' places, read by both `settings.py` (dmgbuild's) and `background.swift`
+  (draws the background at 1x and 2x in IBM Plex, the caption in it). Finder's window bounds
+  take the title bar in (32 points on macOS 26), so the window is that much taller than the
+  content and the background runs on in its plain colour. Never hide the app's extension
+  (`SetFile -a E`): it leaves Finder info on the bundle, which `codesign --strict` refuses. A
+  preview dir gets `preview@2x.png`, the window as Finder draws it: the lab Mac with its lid
+  closed has no display, its Finder windows stall in their opening animation and nothing can
+  be captured.
+- **Opened from outside /Applications** (the direct build): macOS activates the system
+  extension only for an app in /Applications, so a copy run from anywhere else (most often
+  the disk image, never dragged out of it) shares but cannot connect. At launch, before the
+  privacy notice, the app says so in the user's language (`AppLocation`,
+  `MoveToApplicationsSheet`): QUIT AND SHOW IN FINDER selects the app in Finder (on the disk
+  image, that opens its window with the arrow) and quits; NOT NOW keeps it running. A copy
+  Gatekeeper translocated gets QUIT SPORA alone (where its original sits takes private API);
+  apps on a signed disk image are not translocated. AppKit refuses to quit while a sheet is
+  up, so the notice goes first and the app quits once it has. To try it, mount a DMG from a
+  signed build and run `/Volumes/Spora/Spora.app/Contents/MacOS/Spora` with `SPORA_API`
+  pinned; a debug build run from its build folder shows the other wording.
 - **Testing an update** (Debug builds, the lab Mac): build and notarize version N and N+1;
-  make N+1's DMG (`hdiutil`, `codesign`, `sign_update`) and an appcast item; serve them
+  make N+1's DMG (`scripts/make-dmg.sh`, `codesign`, `sign_update`) and an appcast item; serve them
   on the Mac's loopback (from the Mac itself, or from the dev machine with `ssh -R`: a LAN
   address meets macOS's Local Network privacy, error -1009) and point the app there, in its
   container's defaults (`defaults write

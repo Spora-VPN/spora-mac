@@ -83,6 +83,8 @@ final class AppController: ObservableObject {
         case approveExtension
         /// What Spora collects, before the first share or connect.
         case privacyNotice
+        /// The direct build, opened from outside Applications: move it first.
+        case moveToApplications(AppLocation)
 
         var id: String {
             switch self {
@@ -93,6 +95,7 @@ final class AppController: ObservableObject {
             case .telemetryRequired: return "telemetry-required"
             case .approveExtension: return "approve-extension"
             case .privacyNotice: return "privacy-notice"
+            case .moveToApplications: return "move-to-applications"
             }
         }
     }
@@ -615,6 +618,53 @@ final class AppController: ObservableObject {
     func dismissTelemetryRequired(contactSupport: Bool) {
         service.acknowledgeNotice()
         sheet = contactSupport ? .feedback : nil
+    }
+
+    // MARK: - Opened from outside Applications
+
+    /// Offered once a launch.
+    private var moveNoticeOffered = false
+    /// QUIT AND SHOW IN FINDER was pressed: no other sheet is offered while
+    /// the notice goes.
+    private(set) var quitting = false
+
+    /// At launch, before the privacy notice: the direct build, run from
+    /// anywhere but Applications (most often the disk image), can never
+    /// connect there, so it says so before anything else (`AppLocation`).
+    func offerMoveToApplications() {
+#if SPORA_DIRECT
+        guard !moveNoticeOffered else { return }
+        moveNoticeOffered = true
+        let location = AppLocation.current
+        guard location != .applications else { return }
+        SporaLog.w(Self.tag, "running outside /Applications (\(location.logName))")
+        if sheet == nil { sheet = .moveToApplications(location) }
+#endif
+    }
+
+    /// QUIT AND SHOW IN FINDER: the app selected in Finder, which opens the
+    /// disk image's window (the arrow to Applications) for a copy on one,
+    /// then quit. A translocated copy has nothing to show.
+    func quitToMove(_ location: AppLocation) {
+        SporaLog.i(Self.tag, "quitting to be moved to /Applications")
+        if location != .translocated {
+            NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
+        }
+        quitting = true
+        sheet = nil
+        terminateOnceSheetsAreGone()
+    }
+
+    /// AppKit refuses to quit while a sheet is up on a window: the notice's
+    /// goes first, and the app quits once it has (in a few tenths of a second).
+    private func terminateOnceSheetsAreGone(tries: Int = 30) {
+        guard tries > 0, NSApp.windows.contains(where: { $0.attachedSheet != nil }) else {
+            NSApp.terminate(nil)
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+            self?.terminateOnceSheetsAreGone(tries: tries - 1)
+        }
     }
 
     // MARK: - The privacy notice

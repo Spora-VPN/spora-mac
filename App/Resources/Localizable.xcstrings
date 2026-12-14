@@ -4256,6 +4256,167 @@
         }
       }
     },
+    "move_app_header": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ONE MORE STEP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЕЩЁ ОДИН ШАГ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЯШЧЭ АДЗІН КРОК"
+          }
+        }
+      }
+    },
+    "move_app_title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Spora to Applications"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Переместите Spora в папку «Программы»"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перамясціце Spora ў папку праграм"
+          }
+        }
+      }
+    },
+    "move_app_disk_image": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora is running from the disk image, but macOS lets it connect only from the Applications folder. Quit Spora, drag it onto Applications in the disk image's window, and open it from there."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас Spora работает прямо с образа диска, а подключаться macOS позволяет только из папки «Программы». Закройте Spora, в окне образа диска перетащите Spora на папку Applications и запускайте из «Программ»."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цяпер Spora працуе проста з вобраза дыска, а падключацца macOS дазваляе толькі з папкі праграм. Закрыйце Spora, у акне вобраза дыска перацягніце Spora на папку Applications і запускайце адтуль."
+          }
+        }
+      }
+    },
+    "move_app_elsewhere": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora is running from outside the Applications folder, but macOS lets it connect only from inside it. Quit Spora, move it into Applications, and open it from there."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сейчас Spora работает не из папки «Программы», а подключаться macOS позволяет только оттуда. Закройте Spora, переместите Spora в «Программы» и запускайте оттуда."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Цяпер Spora працуе не з папкі праграм, а падключацца macOS дазваляе толькі адтуль. Закрыйце Spora, перамясціце Spora ў папку праграм і запускайце адтуль."
+          }
+        }
+      }
+    },
+    "move_app_show": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QUIT AND SHOW IN FINDER"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЗАКРЫТЬ И ПОКАЗАТЬ В FINDER"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЗАКРЫЦЬ І ПАКАЗАЦЬ У FINDER"
+          }
+        }
+      }
+    },
+    "move_app_quit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QUIT SPORA"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЗАКРЫТЬ SPORA"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ЗАКРЫЦЬ SPORA"
+          }
+        }
+      }
+    },
+    "not_now": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOT NOW"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "НЕ СЕЙЧАС"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "НЕ ЗАРАЗ"
+          }
+        }
+      }
+    },
     "privacy_notice_header": {
       "extractionState": "manual",
       "localizations": {
