@@ -47,6 +47,10 @@ struct SettingsScreen: View {
                            summary: L("settings_privacy_summary")) {
                     controller.pushSettings(.privacy)
                 }
+                SectionRow(icon: .feedback, title: L("settings_feedback_label"),
+                           summary: L("settings_feedback_summary")) {
+                    controller.openFeedback()
+                }
             }
             DataField(label: L("label_version"), value: ServiceController.appVersion)
                 .padding(.top, 28)

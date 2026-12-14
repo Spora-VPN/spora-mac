@@ -276,7 +276,6 @@ targets:
           - "SporaApp.swift"
           - "ContentView.swift"
           - "Debug/DebugController.swift"
-          - "Service/BugReport.swift"
           - "Tunnel/ExtensionActivator.swift"
           - "Tunnel/ExtensionVersion.swift"
           - "UI/ApproveExtension.swift"

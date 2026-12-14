@@ -5716,6 +5716,75 @@
           }
         }
       }
+    },
+    "settings_feedback_label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Обратная связь"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Зваротная сувязь"
+          }
+        }
+      }
+    },
+    "settings_feedback_summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tell us what went wrong or what could be better"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Расскажите, что пошло не так или что улучшить"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Раскажыце, што пайшло не так або што палепшыць"
+          }
+        }
+      }
+    },
+    "feedback_send_other": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SEND WITH ANOTHER APP"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ОТПРАВИТЬ ЧЕРЕЗ ДРУГОЕ ПРИЛОЖЕНИЕ"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "АДПРАВІЦЬ ПРАЗ ІНШУЮ ПРАГРАМУ"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

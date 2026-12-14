@@ -45,6 +45,9 @@ struct SporaIOSApp: App {
                 .environmentObject(controller)
                 .environmentObject(sharing)
                 .environmentObject(navigator)
+                // Text follows the system's size up to the first
+                // accessibility step; the layouts are not made for more
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 .environment(\.colorScheme, .light)
                 .preferredColorScheme(.light)
                 .onOpenURL { url in
@@ -72,6 +75,10 @@ struct SporaIOSApp: App {
                 .onAppear {
                     controller.offerPrivacyNotice()
                     controller.resumeFirstConnect()
+                    controller.onOpenConnection = { [weak navigator, weak sharing] id in
+                        sharing?.liveShown = false
+                        navigator?.path = [.use(id)]
+                    }
                     #if DEBUG
                     DebugController.listen(model: model, controller: controller, sharing: sharing, navigator: navigator)
                     #endif

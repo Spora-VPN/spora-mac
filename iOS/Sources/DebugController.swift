@@ -91,8 +91,13 @@ enum DebugController {
             case "relay-edit": controller.sheet = .relayEditor(index: index)
             case "relay-remove": controller.sheet = .removeRelay(index: index)
             case "telemetry-required": controller.showTelemetryRequired()
+            case "feedback": controller.openFeedback()
             default: controller.sheet = nil
             }
+        // A real report, written where feedback writes it; the log says
+        // what went in
+        case "export-report":
+            Task { _ = await BugReport.prepare(note: q["note"]) }
         case "privacy-notice":
             switch q["do"] {
             case "forget": controller.forgetPrivacyNotice()

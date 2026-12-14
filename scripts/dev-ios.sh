@@ -99,6 +99,10 @@ cmd_run() {
   echo "running on $SIM ($id), locale $locale"
 }
 
+# The simulator's text size (Dynamic Type): large is the default; up to
+# accessibility-medium is what the app follows.
+cmd_text_size() { xcrun simctl ui "$(device)" content_size "${1:-large}"; }
+
 cmd_quit() { xcrun simctl terminate "$(device)" "$BUNDLE_ID" >/dev/null 2>&1 || true; }
 
 cmd_shot() {
@@ -128,6 +132,7 @@ case "${1:-}" in
   device-build) shift; cmd_device_build "$@" ;;
   device-run) shift; cmd_device_run "$@" ;;
   quit) cmd_quit ;;
+  text-size) shift; cmd_text_size "$@" ;;
   shot) shift; cmd_shot "$@" ;;
   state) shift; cmd_state "$@" ;;
   log) cmd_log ;;

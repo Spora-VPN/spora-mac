@@ -96,7 +96,8 @@ struct SheetContent: View {
             case .telemetryRequired: TelemetryRequiredSheet()
             case .privacyNotice: PrivacyNoticeSheet()
             case .vpnPermission(let useId): VPNPermissionSheet(useId: useId)
-            case .feedback, .approveExtension: EmptyView() // not on iPhone
+            case .feedback: FeedbackSheet()
+            case .approveExtension: EmptyView() // the Mac's system extension
             }
         }
         // What Spora collects is read before anything else happens

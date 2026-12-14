@@ -30,11 +30,22 @@ public enum SporaFont {
     }
 
     public static func sans(_ size: CGFloat, _ weight: Weight = .regular) -> Font {
-        .custom(sansName(weight), fixedSize: size)
+        face(sansName(weight), size)
     }
 
     public static func mono(_ size: CGFloat, _ weight: Weight = .regular) -> Font {
-        .custom(monoName(weight), fixedSize: size)
+        face(monoName(weight), size)
+    }
+
+    /// The sizes are the design's, fixed on the Mac. On iPhone they are the
+    /// sizes at the system's default text size and follow its setting
+    /// (Dynamic Type), all by the one ratio the body text takes.
+    private static func face(_ name: String, _ size: CGFloat) -> Font {
+#if os(iOS)
+        .custom(name, size: size, relativeTo: .body)
+#else
+        .custom(name, fixedSize: size)
+#endif
     }
 }
 

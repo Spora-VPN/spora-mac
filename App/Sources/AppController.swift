@@ -613,6 +613,10 @@ final class AppController: ObservableObject {
     /// the `spora://s/…` custom scheme). Android dispatch parity: known+active →
     /// no-op; known → switch/connect; unknown → prefilled save sheet. Repeated
     /// open-URL events for the same link are deduped.
+    /// A link opened a connection the app has saved: the iPhone app shows
+    /// its screen (the Mac's window follows `selectedId`).
+    var onOpenConnection: ((String) -> Void)?
+
     func handleDeepLink(_ url: URL) {
         guard let shareURL = Self.canonicalShareURL(from: url), Self.isValidShareURL(shareURL) else { return }
         if let last = lastDeepLink, last.url == shareURL, Date().timeIntervalSince(last.at) < 3 { return }
@@ -627,6 +631,7 @@ final class AppController: ObservableObject {
     private func openShareLink(_ shareURL: String) {
         if let existing = model.uses.first(where: { $0.url == shareURL }) {
             model.selectedId = existing.id
+            onOpenConnection?(existing.id)
             if model.useActiveId == existing.id, model.useConnected || model.useConnecting {
                 return // already connected/connecting to this exact link
             }

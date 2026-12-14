@@ -1,8 +1,10 @@
+#if os(macOS)
 import AppKit
+#endif
 import SwiftUI
 import SporaKit
 
-/// Bug reports (Android parity: `BugReport`): the core bundles this Mac's
+/// Bug reports (Android parity: `BugReport`): the core bundles this device's
 /// recent connection records, diagnostic log and crash files into a zip, and
 /// the user sends it through whatever app they choose (Mail, Messages, …).
 /// No Spora server is involved, so reporting works exactly when spora.to is
@@ -56,9 +58,15 @@ enum BugReport {
     static func platformInfo() -> [String: String] {
         let os = ProcessInfo.processInfo.operatingSystemVersion
         let info = Bundle.main.infoDictionary ?? [:]
+#if os(macOS)
+        let (model, system) = (sysctlString("hw.model"), "macos")
+#else
+        // On iOS the model is the machine name (iPhone14,5)
+        let (model, system) = (sysctlString("hw.machine"), "ios")
+#endif
         return [
-            "model": sysctlString("hw.model") ?? "unknown",
-            "macos": "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
+            "model": model ?? "unknown",
+            system: "\(os.majorVersion).\(os.minorVersion).\(os.patchVersion)",
             "arch": sysctlString("hw.machine") ?? "unknown",
             "app_version": ServiceController.appVersion,
             "app_build": info["CFBundleVersion"] as? String ?? "unknown",
@@ -74,6 +82,7 @@ enum BugReport {
     }
 }
 
+#if os(macOS)
 /// Opens the system share picker for a message to support, the report
 /// attached when there is one. Mail is the intent (its compose window gets
 /// the support address and the subject), but any app may take it (a
@@ -124,3 +133,4 @@ struct PickerAnchor: NSViewRepresentable {
     }
     func updateNSView(_ nsView: NSView, context: Context) {}
 }
+#endif

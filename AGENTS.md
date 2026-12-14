@@ -309,7 +309,7 @@ in the background and the tunnel's memory have not been tried there.
   built for iOS under their own module names (`PRODUCT_NAME`), `SporaIOS` the app,
   `SporaTunnelIOS` the tunnel as an app extension (the `Tunnel/` sources). The app compiles
   `App/Sources` minus what is the Mac's alone (the `excludes` list: the window, the sidebar,
-  the menu bar, the system extension, Sparkle, feedback) plus `iOS/Sources`. Shared files
+  the menu bar, the system extension, Sparkle, the Mac's feedback sheet) plus `iOS/Sources`. Shared files
   switch on `#if os(macOS)` / `os(iOS)` where AppKit or UIKit shows; a new shared file that
   needs AppKit goes on the excludes list instead.
 - **Build and run**: `../spora/build-ffi-apple.sh --ios` adds `rust-out/lib-ios` (device) and
@@ -317,7 +317,7 @@ in the background and the tunnel's memory have not been tried there.
   run [locale] | shot [name] | state <cmd> [k=v…] | log | link <url>` drives one simulator
   (`SPORA_SIM`, default "iPhone 17"); shots land in `artifacts/ios/`. States use dev.sh's
   vocabulary plus `open id=` (a detail screen), `share-ready` (the link hand-off), `live`,
-  `dim`, `resumed seconds=`, `background on=1|0`, `sheet name=vpn|connect|…`
+  `dim`, `resumed seconds=`, `background on=1|0`, `sheet name=vpn|connect|feedback|…`
   (`iOS/Sources/DebugController.swift`). The simulator asks before it opens a URL in an app,
   so a state is not sent as a `spora-debug:` URL: the script writes it to a file the app was
   given at launch and posts a Darwin notification. CI does not build the iPhone app yet.
@@ -355,8 +355,19 @@ in the background and the tunnel's memory have not been tried there.
   registers as platform `ios`.
 - **Strings** are the Mac's catalog; a line that names the Mac has an `iphone` device
   variation. New iPhone-only keys start with `ios_` when they have no Mac meaning.
-- **Not there yet**: feedback with a bug report, a share link opening its connection's
-  screen, Dynamic Type (sizes are the design system's, fixed), iPad, CI, a release script.
+- **Feedback** (Settings › Feedback, the force notice): `iOS/Sources/FeedbackSheet.swift`
+  over the shared `BugReport`. With a mail account on the phone SEND opens Mail's compose
+  sheet, addressed to support with the report attached; without one, or by SEND WITH ANOTHER
+  APP, the share sheet, and then the hand-off with the address. `state export-report` writes
+  a report without the sheet.
+- **A share link** that is a saved connection opens that connection's screen
+  (`AppController.onOpenConnection`), then connects as on the Mac.
+- **Text size**: on iPhone `SporaFont`'s sizes are the sizes at the system's default text
+  size and follow its setting (`Font.custom(_:size:relativeTo: .body)`; fixed on the Mac),
+  up to the first accessibility size (`dynamicTypeSize` on the root view): the layouts were
+  looked at there and not beyond. Toggles, icons and the activity strip do not scale.
+  `dev-ios.sh text-size <size>` sets the simulator's.
+- **Not there yet**: iPad, CI, a release script.
 
 ## Rules
 
