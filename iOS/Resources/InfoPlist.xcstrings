@@ -1,0 +1,29 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "NSLocalNetworkUsageDescription": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora reaches relays and devices on your own network when a link points to one."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora обращается к ретрансляторам и устройствам в вашей сети, когда ссылка ведёт к одному из них."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora звяртаецца да рэтранслятараў і прылад у вашай сетцы, калі спасылка вядзе да адной з іх."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

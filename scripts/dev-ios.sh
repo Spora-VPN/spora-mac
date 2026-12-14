@@ -60,6 +60,33 @@ cmd_build() {
     build "$@" | tail -1
 }
 
+# A phone: a signed Debug build (DEVELOPMENT_TEAM in the environment, never
+# in the repo), installed and started on SPORA_DEVICE (devicectl's
+# identifier; the one connected phone when unset). Run it in the Mac's GUI
+# session: signing needs the login keychain.
+DEVICE_DERIVED="build-ios-device"
+DEVICE_APP="$ROOT/$DEVICE_DERIVED/Build/Products/$CONFIG-iphoneos/Spora.app"
+phone() {
+  [ -n "${SPORA_DEVICE:-}" ] && { echo "$SPORA_DEVICE"; return; }
+  xcrun devicectl list devices 2>/dev/null | awk '/available|connected/ && !/simulated/ {for(i=1;i<=NF;i++) if ($i ~ /^[0-9A-F-]{20,}$/) {print $i; exit}}'
+}
+cmd_device_build() {
+  : "${DEVELOPMENT_TEAM:?set DEVELOPMENT_TEAM to the team ID}"
+  command -v xcodegen >/dev/null && xcodegen generate >/dev/null
+  xcodebuild -project "$PROJECT" -scheme "$SCHEME" -configuration "$CONFIG" \
+    -derivedDataPath "$DEVICE_DERIVED" -destination "generic/platform=iOS" \
+    -allowProvisioningUpdates -allowProvisioningDeviceRegistration \
+    DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM" CODE_SIGN_STYLE=Automatic \
+    build "$@" | tail -1
+}
+cmd_device_run() {
+  local id; id="$(phone)"; [ -n "$id" ] || { echo "no phone connected" >&2; exit 1; }
+  [ -d "$DEVICE_APP" ] || cmd_device_build
+  xcrun devicectl device install app --device "$id" "$DEVICE_APP" | tail -1
+  xcrun devicectl device process launch --device "$id" --terminate-existing \
+    --environment-variables "{\"SPORA_API\": \"${SPORA_API:-http://127.0.0.1:9}\"}" "$BUNDLE_ID" | tail -1
+}
+
 cmd_run() {
   local locale="${1:-en}" id
   [ -d "$APP" ] || cmd_build
@@ -98,6 +125,8 @@ cmd_link() { xcrun simctl openurl "$(device)" "${1:?link <url>}"; }
 case "${1:-}" in
   build) shift; cmd_build "$@" ;;
   run) shift; cmd_run "$@" ;;
+  device-build) shift; cmd_device_build "$@" ;;
+  device-run) shift; cmd_device_run "$@" ;;
   quit) cmd_quit ;;
   shot) shift; cmd_shot "$@" ;;
   state) shift; cmd_state "$@" ;;

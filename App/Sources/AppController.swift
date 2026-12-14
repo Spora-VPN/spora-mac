@@ -230,7 +230,29 @@ final class AppController: ObservableObject {
     func continueVPNPermission(useId: String) {
         vpnConfigurationKnown = true
         sheet = nil
+        // iOS answers the "add VPN configurations" prompt in Settings and
+        // ends this process once the configuration is in: the connect is
+        // picked up by the app it starts again (`resumeFirstConnect`)
+        UserDefaults.standard.set([useId, Date().timeIntervalSince1970] as [Any], forKey: Self.firstConnectKey)
         toggleUse(useId)
+    }
+
+    private static let firstConnectKey = "spora.firstConnect.pending"
+
+    /// At launch: the connect that was waiting on iOS's VPN prompt when the
+    /// app was ended, if the prompt was allowed and it was minutes ago.
+    func resumeFirstConnect() {
+        guard let pending = UserDefaults.standard.array(forKey: Self.firstConnectKey),
+              let id = pending.first as? String, let at = pending.last as? Double else { return }
+        UserDefaults.standard.removeObject(forKey: Self.firstConnectKey)
+        guard Date().timeIntervalSince1970 - at < 120, model.uses.contains(where: { $0.id == id }) else { return }
+        Task { [weak self] in
+            guard let self, await self.tunnel.hasConfiguration(), !self.tunnel.isUp,
+                  self.model.useState(id) == .inactive else { return }
+            SporaLog.i(Self.tag, "connect resumed after the VPN prompt")
+            self.vpnConfigurationKnown = true
+            self.toggleUse(id)
+        }
     }
 #endif
 
@@ -322,11 +344,17 @@ final class AppController: ObservableObject {
                 do {
                     try await self.tunnel.connect(url: use.url)
                     self.tunnelStarts -= 1
+#if os(iOS)
+                    UserDefaults.standard.removeObject(forKey: Self.firstConnectKey)
+#endif
                     // An end passed over while starting, a tunnel that was up
                     // already (macOS skips the start): the status says which
                     self.handleTunnelStatus(self.tunnel.status)
                 } catch {
                     self.tunnelStarts -= 1
+#if os(iOS)
+                    UserDefaults.standard.removeObject(forKey: Self.firstConnectKey)
+#endif
                     SporaLog.w(Self.tag, "tunnel not started", error)
                     self.model.connectFailed(Self.tunnelStartError(error), id: id)
                     self.connectingUseId = nil

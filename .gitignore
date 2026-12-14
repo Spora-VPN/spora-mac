@@ -5,6 +5,7 @@
 build/
 build-direct/
 build-ios/
+build-ios-device/
 build-release/
 build-store/
 build-dmg/

@@ -71,6 +71,7 @@ struct SporaIOSApp: App {
                 }
                 .onAppear {
                     controller.offerPrivacyNotice()
+                    controller.resumeFirstConnect()
                     #if DEBUG
                     DebugController.listen(model: model, controller: controller, sharing: sharing, navigator: navigator)
                     #endif

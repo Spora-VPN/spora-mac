@@ -302,8 +302,8 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
 The same repo builds the iPhone app (`SporaIOS`, bundle id `to.spora.apple`, one App Store
 record with the Mac app). Design: the canvas "Spora iOS" (a Claude artifact; the workspace's
 AGENTS.md has the link), tabless: one home list (CONNECTIONS, then MY SHARES), pushed detail
-screens, native sheets. Not released; no signed build has been made, and nothing below has
-run on a device.
+screens, native sheets. Not released. On a phone it has connected through a relay on the LAN; sharing, a pause
+in the background and the tunnel's memory have not been tried there.
 
 - **Targets** (`project.yml`): `SporaDesignIOS` and `SporaKitIOS` are the two frameworks
   built for iOS under their own module names (`PRODUCT_NAME`), `SporaIOS` the app,
@@ -332,8 +332,17 @@ run on a device.
   sharing is paused; back in front they start again and the home screen says for how long
   they were paused. Every screen that starts a share says this before the link is sent.
 - **Before the first connect** the app says that iOS is about to ask for a VPN configuration
-  (`VPNPermissionSheet`, from `AppController.toggleUse` while none is saved). Notifications
+  (`VPNPermissionSheet`, from `AppController.toggleUse` while none is saved). iOS 27 answers
+  that prompt in Settings and, once the configuration is in, ends the app's process and
+  starts another: the connect is noted in the defaults before it is made and picked up at
+  launch (`resumeFirstConnect`; two minutes, cleared when a connect returns). Notifications
   are asked for when the first share runs, never at launch.
+- **On a phone**: `DEVELOPMENT_TEAM=<team ID> scripts/dev-ios.sh device-build`, then
+  `device-run` (`SPORA_DEVICE`, else the one connected phone), in the Mac's GUI session, the
+  phone unlocked with Developer Mode on. The first build registers the phone with the team;
+  both App IDs need the app group assigned, not just the capability. The app's log comes
+  off the phone with `sudo log collect --device-udid <id> --last 10m` and `log show` on the
+  archive (subsystem `to.spora`); devicectl cannot read the app group container.
 - **The tunnel** is `PacketTunnelProvider` with two iOS branches: no interface binding (iOS
   keeps a provider's sockets off the tunnel) and the utun descriptor found without
   `sockaddr_ctl`, which the iOS SDK does not declare. An iOS packet tunnel has about 50 MB
