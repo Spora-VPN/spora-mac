@@ -16,6 +16,13 @@
 #   scripts/dmg/layout.json       the window's size and the icons' places
 #   scripts/dmg/background.swift  the background around them, 1x and 2x
 #   scripts/dmg/settings.py       dmgbuild's settings, from both
+#   scripts/dmg/build.py          runs dmgbuild without the background's
+#                                 bookmark, which macOS 26's Finder refuses,
+#                                 and checks the image it made
+#
+# Only Finder shows whether the window came out right: the files can all be
+# in place and the window still plain white. Open the image on a Mac and
+# look before releasing it.
 #
 # With a preview dir, it also leaves the background there with
 # preview@2x.png, the window drawn as Finder shows it.
@@ -49,6 +56,6 @@ xcrun swift scripts/dmg/background.swift scripts/dmg/layout.json "$WORK" ${PREVI
 if [ -n "$PREVIEW" ]; then mkdir -p "$PREVIEW" && cp "$WORK"/*.png "$PREVIEW/"; fi
 
 rm -f "$DMG"
-"$VENV/bin/dmgbuild" -s scripts/dmg/settings.py -D app="$APP" -D layout=scripts/dmg/layout.json \
-  -D background="$WORK/background.png" Spora "$DMG" || die "dmgbuild failed"
+"$VENV/bin/python" scripts/dmg/build.py "$APP" scripts/dmg/layout.json "$WORK/background.png" "$DMG" \
+  || die "dmgbuild failed"
 [ -f "$DMG" ] || die "dmgbuild made no $DMG"

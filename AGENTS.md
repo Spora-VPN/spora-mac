@@ -149,11 +149,19 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   and the icons' places, read by both `settings.py` (dmgbuild's) and `background.swift`
   (draws the background at 1x and 2x in IBM Plex, the caption in it). Finder's window bounds
   take the title bar in (32 points on macOS 26), so the window is that much taller than the
-  content and the background runs on in its plain colour. Never hide the app's extension
-  (`SetFile -a E`): it leaves Finder info on the bundle, which `codesign --strict` refuses. A
-  preview dir gets `preview@2x.png`, the window as Finder draws it: the lab Mac with its lid
-  closed has no display, its Finder windows stall in their opening animation and nothing can
-  be captured.
+  content and the background runs on in its plain colour. `scripts/dmg/build.py` runs
+  dmgbuild without the background's bookmark (`pBBk`), then checks the image for the alias
+  (`icvp`'s `backgroundImageAlias`) and against a bookmark: Finder on macOS 26 draws nothing
+  from the bookmark dmgbuild makes, and while there is one it ignores the alias as well, so
+  0.2.3's window came up plain white (a bookmark Finder writes itself works only beside its
+  `pBB0`). Never hide the app's extension (`SetFile -a E`): it leaves Finder info on the
+  bundle, which `codesign --strict` refuses. A preview dir gets `preview@2x.png`, the window
+  as it should look, drawn by `background.swift`, not by Finder: it says nothing of what
+  Finder makes of the `.DS_Store`. Only Finder does: before a release, open the image on a
+  Mac (`open <dmg>` in the GUI session) and look at the window (`screencapture -l <window
+  id>`; over SSH that takes the Screen Recording permission for
+  `/usr/libexec/sshd-keygen-wrapper`). The Mac needs a display: with its lid closed and none
+  attached, Finder's windows stall in their opening animation and nothing can be captured.
 - **Opened from outside /Applications** (the direct build): macOS activates the system
   extension only for an app in /Applications, so a copy run from anywhere else (most often
   the disk image, never dragged out of it) shares but cannot connect. At launch, before the

@@ -1,5 +1,5 @@
 # dmgbuild's settings for the direct download's disk image: run by
-# scripts/make-dmg.sh, which defines app (the app to put in it), layout
+# scripts/dmg/build.py, which defines app (the app to put in it), layout
 # (layout.json) and background (background.png, its @2x beside it).
 import json
 import os.path
