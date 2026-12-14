@@ -128,6 +128,25 @@ final class TunnelManager {
         manager?.connection.stopVPNTunnel()
     }
 
+    /// The running tunnel's activity strip, `bars` bars, oldest first, asked
+    /// of the provider (`TunnelMessage`); nil when it has none to give: no
+    /// tunnel up, or no answer within a second (an extension from before it
+    /// answered, a provider busy starting).
+    func activity(bars: Int) async -> [UInt8]? {
+        guard isUp, let session = manager?.connection as? NETunnelProviderSession else { return nil }
+        let request = TunnelMessage.activityRequest(bars: bars)
+        return await withCheckedContinuation { (cont: CheckedContinuation<[UInt8]?, Never>) in
+            let once = ResumeOnce(cont)
+            do {
+                try session.sendProviderMessage(request) { data in once.resume(data.map { [UInt8]($0) }) }
+            } catch {
+                once.resume(nil)
+                return
+            }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1) { once.resume(nil) }
+        }
+    }
+
     /// The `sporaError` message key the provider reported on its last failure.
     func lastErrorKey() async -> String? {
         guard let conn = manager?.connection else { return nil }
@@ -170,5 +189,22 @@ extension NEVPNStatus {
         case .disconnecting: return "disconnecting"
         @unknown default: return "unknown(\(rawValue))"
         }
+    }
+}
+
+/// Resumes a continuation once, whichever comes first: the provider's
+/// answer or the timeout.
+private final class ResumeOnce: @unchecked Sendable {
+    private let lock = NSLock()
+    private var cont: CheckedContinuation<[UInt8]?, Never>?
+
+    init(_ cont: CheckedContinuation<[UInt8]?, Never>) { self.cont = cont }
+
+    func resume(_ value: [UInt8]?) {
+        lock.lock()
+        let c = cont
+        cont = nil
+        lock.unlock()
+        c?.resume(returning: value)
     }
 }

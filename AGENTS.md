@@ -16,14 +16,15 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `connect-connecting|connected|failed|disconnected`, `reset`; `err=` takes `SHARE_LINK_LOST`,
   `NO_RELAYS`, …). macOS extras (full list in `DebugController.swift`): `settings?page=`,
   `relays?spora=&own=&tokens=` (in memory), `make-failed?err=`, `sheet?name=`, `feedback`,
-  `telemetry-required`, `privacy-notice?do=forget|accept`,
+  `telemetry-required`, `privacy-notice?do=forget|accept`, `traffic?kind=browse|download|idle|off`
+  (made-up traffic for every activity strip, as Android's `traffic`),
   `move-to-applications?where=disk|elsewhere|translocated`, `close-window` (the app left in
   the menu bar), and real actions:
   `create-share`, `toggle`, `make-new-link`, `delete`, `export-report`, `telemetry?on=`,
   `updates?do=check|accept` (the direct build's Sparkle), `move-to-applications?do=quit`.
 - `xcodebuild … -scheme Spora test` runs `SporaKitTests` (relay-address checks, error mapping,
   `SPORA_API` parsing, the store migration, `SecretStore`'s file fallback, the diagnostics
-  hand-over).
+  hand-over, the tunnel's messages).
 - Rust FFI: `../spora/build-ffi-apple.sh` builds the staticlib + Swift bindings into
   `rust-out/` here (gitignored: rebuild it after pulling the core). Rust changes are made in
   `../spora` (its own repo — commit separately).
@@ -272,6 +273,12 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   core's flow lines (a share's client destinations) reach the unified log only from a debug
   build of the core (`build-ffi-apple.sh --debug`); a release build keeps them out, and the
   diagnostic file never takes them. Ship only a release build of the core.
+- **The activity strip** (the detail pane of a live share or connection): the core's
+  `trafficActivity(handle, bars)`, read once a second while it is on screen (`LiveActivityStrip`,
+  `AppController.activity`): one byte a bar, 0 an idle second (a dot), 1–3 the bar's height,
+  the mapping the core's. A share's run is the app's, so the app reads it; a connection runs in
+  the tunnel, so the app asks the provider (`TunnelManager.activity`, a provider message,
+  `TunnelMessage`; answered in `handleAppMessage`). Cheap, no I/O.
 - `NetworkReporter` (NWPathMonitor, utun excluded) tells the core the underlying network, in
   each process that runs tunnels: the app (shares) and the tunnel extension.
 - The tunnel extension: `initLogging` into the shared log, `connectUtun(recordDir:)`, and the
@@ -302,7 +309,8 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   never localized. Guillemets « » around connection names in prose. No emoji.
 - Design system invariants: light theme only; no shadows on cards; no gradients/blur;
   squared toggle; underline inputs; shape-coded status (● active ○ pending ◆ error, dashed =
-  waiting-on-a-person); orange = act only, never errors; barcode is the only data-viz.
+  waiting-on-a-person); orange = act only, never errors; the activity strip (the design's
+  barcode) is the only data-viz.
 - Status arrows: ↑ share, ↓ use. Dual role shows both lines, no collapse.
 - Errors: enum-mapped to localized strings (raw Rust messages are debug text); attributed to a
   connection at failure time; survive service teardown.

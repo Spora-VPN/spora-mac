@@ -102,6 +102,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         completionHandler()
     }
 
+    /// The app's questions (`TunnelMessage`): the activity strip's bars,
+    /// read from the core (cheap: no I/O).
+    override func handleAppMessage(_ messageData: Data, completionHandler: ((Data?) -> Void)?) {
+        guard let h = handle, let bars = TunnelMessage.activityBars(messageData) else {
+            completionHandler?(nil); return
+        }
+        completionHandler?(try? trafficActivity(handle: h, bars: bars))
+    }
+
     // Keepalive follows machine sleep/wake (mirrors Android screen on/off).
     override func sleep(completionHandler: @escaping () -> Void) {
         if let h = handle { try? setKeepalive(handle: h, intervalSecs: 0) }

@@ -98,7 +98,7 @@ struct ConnectionDetail: View {
                 .padding(.top, 12)
             }
             if isActive {
-                Barcode(seed: Fmt.seed(selection.id), bars: 132, height: 26).padding(.top, 16)
+                LiveActivityStrip(selection: selection).padding(.top, 16)
             }
 
             infoCard.padding(.top, 22)
@@ -255,6 +255,27 @@ struct ConnectionDetail: View {
 }
 
 // MARK: - Small detail components
+
+/// The selected live share or connection's activity strip, read once a
+/// second (just after a second turns over) while it is on screen.
+struct LiveActivityStrip: View {
+    @EnvironmentObject var controller: AppController
+    let selection: Selection
+
+    private static let bars = 132
+    @State private var levels: [UInt8] = []
+
+    var body: some View {
+        ActivityStrip(levels: levels, bars: Self.bars, height: 26)
+            .task(id: selection) {
+                while !Task.isCancelled {
+                    levels = await controller.activity(selection, bars: Self.bars) ?? []
+                    let into = Date().timeIntervalSince1970.truncatingRemainder(dividingBy: 1)
+                    try? await Task.sleep(nanoseconds: UInt64((1.05 - into) * 1_000_000_000))
+                }
+            }
+    }
+}
 
 /// Status header with an optional ticking session clock (HH:MM:SS).
 struct DetailStatus: View {

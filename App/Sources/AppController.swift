@@ -577,6 +577,36 @@ final class AppController: ObservableObject {
         return "https://\(t)"
     }
 
+    // MARK: - Activity strip
+
+    #if DEBUG
+    /// Made-up traffic for the debug harness's injected states (bytes in a
+    /// Unix second of a connection id), which have no run behind them;
+    /// mapped by the core like real traffic. Nil: real traffic.
+    var demoTraffic: ((String, Int64) -> UInt64)?
+    #endif
+
+    /// The activity strip of a live share or connection: its last `bars`
+    /// bars, oldest first (spora-core's `traffic_activity`). A share is read
+    /// here, where it runs; a connection is asked of the tunnel provider.
+    /// Nil when there is no run to read.
+    func activity(_ selection: Selection, bars: Int) async -> [UInt8]? {
+        #if DEBUG
+        if let demo = demoTraffic {
+            let now = Int64(Date().timeIntervalSince1970)
+            let seconds = (1...max(bars, 1)).reversed().map { demo(selection.id, now - Int64($0)) }
+            return [UInt8](activityLevels(perSecond: seconds))
+        }
+        #endif
+        switch selection.role {
+        case .share:
+            guard let handle = model.activeShares[selection.id]?.handle else { return nil }
+            return (try? trafficActivity(handle: handle, bars: UInt32(bars))).map { [UInt8]($0) }
+        case .use:
+            return await tunnel.activity(bars: bars)
+        }
+    }
+
     // MARK: - Navigation
 
     /// Show a connection's detail (closing the settings).

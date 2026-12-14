@@ -32,7 +32,8 @@ enum Fmt {
         return mediumDate.string(from: date)
     }
 
-    /// A stable barcode seed derived from a connection id.
+    /// A stable 32-bit hash of a string (FNV-1a), e.g. for an id derived
+    /// from a link.
     static func seed(_ id: String) -> UInt32 {
         var h: UInt32 = 2166136261
         for b in id.utf8 { h = (h ^ UInt32(b)) &* 16777619 }
