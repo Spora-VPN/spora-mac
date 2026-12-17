@@ -34,13 +34,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private let lock = NSLock()
     private var handle: Int32?
     /// The start whose tunnel this provider serves, from `startTunnel` until
-    /// `stopTunnel`. `connect_utun` cannot be interrupted: it blocks through
-    /// the whole relay dial (several seconds when a relay address answers
-    /// nothing), so a stop can come while it is still dialing. The dial's
-    /// result then finds this no longer its start and ends the tunnel it made.
-    /// Nothing else would: kept, it runs for as long as the process does and
-    /// holds the share, which serves one session at a time, against every
-    /// later connect, the two pushing each other off every few seconds.
+    /// `stopTunnel`. `connect_utun` blocks through the whole relay dial
+    /// (several seconds when a relay address answers nothing), so a stop can
+    /// come while it is still dialing. The stop cancels the dial (the
+    /// attempt's `canceller`); a dial that came back with a tunnel all the
+    /// same (the cancel came as it finished) finds this no longer its start
+    /// and ends the tunnel it made. Nothing else would: kept, it runs for as
+    /// long as the process does and holds the share, which serves one session
+    /// at a time, against every later connect, the two pushing each other off
+    /// every few seconds.
     private var current: StartAttempt?
     private var mtuCallback: TunnelMtuCallback?
     private var eventCallback: TunnelEventCallback?
@@ -98,7 +100,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                 do {
                     let h = try connectUtun(url: url, tunFd: dupFd, protector: protector,
                                             mtuCallback: mtuCb, eventCallback: eventCb,
-                                            recordDir: SporaPaths.recordDir.path)
+                                            recordDir: SporaPaths.recordDir.path,
+                                            canceller: attempt.canceller)
                     let mine = self.locked { () -> Bool in
                         guard self.current === attempt else { return false }
                         self.handle = h
@@ -115,6 +118,12 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                     try? setKeepalive(handle: h, intervalSecs: 20) // screen-on default
                     tlog("connected, handle=\(h)")
                     completionHandler(nil)
+                } catch ConnectError.Cancelled {
+                    // Stopped while dialing. On every error, this one too,
+                    // the core has left dupFd to us.
+                    Darwin.close(dupFd)
+                    tlog("dial cancelled: the tunnel was stopped")
+                    completionHandler(TunnelError.stopped)
                 } catch {
                     Darwin.close(dupFd)
                     tlog("connect_utun failed: \(error)")
@@ -126,14 +135,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     override func stopTunnel(with reason: NEProviderStopReason, completionHandler: @escaping () -> Void) {
         tlog("stopTunnel reason=\(reason.rawValue)")
-        // A dial still in progress is told by `current`: its tunnel is ended
-        // when it comes back (see `current`).
-        let h = locked { () -> Int32? in
-            let h = handle
+        // A dial still in progress stops where it is; one that comes back
+        // with a tunnel all the same is told by `current` and ends it.
+        let (h, attempt) = locked { () -> (Int32?, StartAttempt?) in
+            let taken = (handle, current)
             handle = nil
             current = nil
-            return h
+            return taken
         }
+        attempt?.canceller.cancel()
         if let h { try? disconnect(handle: h) }
         mtuCallback = nil
         eventCallback = nil
@@ -298,7 +308,10 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 enum TunnelError: Error { case missingURL, noUtunFD, dupFailed, stopped }
 
 /// One `startTunnel`, told apart by identity (see `PacketTunnelProvider.current`).
-final class StartAttempt: Sendable {}
+/// `canceller` stops its relay dial when the start is stopped while dialing.
+final class StartAttempt: Sendable {
+    let canceller = ConnectCanceller()
+}
 
 /// Binds each provider-created socket to the physical interface (`IP_BOUND_IF`)
 /// so its packets bypass the tunnel — the relay dial and direct-upgrade sockets

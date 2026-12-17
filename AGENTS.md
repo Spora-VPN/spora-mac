@@ -281,8 +281,13 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   `TunnelMessage`; answered in `handleAppMessage`). Cheap, no I/O.
 - `NetworkReporter` (NWPathMonitor, utun excluded) tells the core the underlying network, in
   each process that runs tunnels: the app (shares) and the tunnel extension.
-- The tunnel extension: `initLogging` into the shared log, `connectUtun(recordDir:)`, and the
-  sharer's DNS forwarder (`dnsForwarderAddress()`) as the tunnel's resolver.
+- The tunnel extension: `initLogging` into the shared log, `connectUtun(recordDir:canceller:)`,
+  and the sharer's DNS forwarder (`dnsForwarderAddress()`) as the tunnel's resolver.
+  `connectUtun` blocks through the relay dial; each start (`StartAttempt`) carries a
+  `ConnectCanceller` that `stopTunnel` cancels, and a dial that returns a handle after the stop
+  all the same is disconnected at once, never adopted (`current`). The dup'd utun descriptor
+  is the core's only once a handle comes back: on every error, a cancel included, the provider
+  closes it.
 - **The tunnel's status in the app** (`AppController.handleTunnelStatus`): the app follows
   `NEVPNStatus`, and logs every status it gets. A tunnel coming up (`connecting`, `connected`)
   is the saved connection whose link the VPN configuration carries, whatever was reported
