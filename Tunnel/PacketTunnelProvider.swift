@@ -28,7 +28,20 @@ private let networkReporter = NetworkReporter()
 /// interface (`IP_BOUND_IF`) — otherwise the relay dial loops back into the
 /// tunnel it is establishing (ADR D2, corrected during bring-up).
 final class PacketTunnelProvider: NEPacketTunnelProvider {
+    /// The running tunnel's handle and the start it belongs to, under `lock`:
+    /// `connect_utun` returns on a dispatch thread while NE calls stop, sleep,
+    /// wake and app messages on its own.
+    private let lock = NSLock()
     private var handle: Int32?
+    /// The start whose tunnel this provider serves, from `startTunnel` until
+    /// `stopTunnel`. `connect_utun` cannot be interrupted: it blocks through
+    /// the whole relay dial (several seconds when a relay address answers
+    /// nothing), so a stop can come while it is still dialing. The dial's
+    /// result then finds this no longer its start and ends the tunnel it made.
+    /// Nothing else would: kept, it runs for as long as the process does and
+    /// holds the share, which serves one session at a time, against every
+    /// later connect, the two pushing each other off every few seconds.
+    private var current: StartAttempt?
     private var mtuCallback: TunnelMtuCallback?
     private var eventCallback: TunnelEventCallback?
     private var protector: TunnelProtector?
@@ -45,6 +58,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         guard let url = resolveURL(options: options), !url.isEmpty else {
             completionHandler(TunnelError.missingURL); return
         }
+        let attempt = StartAttempt()
+        locked { current = attempt }
 
         // Capture the physical interface NOW — before the tunnel becomes the
         // primary interface — so the protector can bind relay sockets to it.
@@ -62,11 +77,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                 tlog("could not locate utun fd")
                 completionHandler(TunnelError.noUtunFD); return
             }
+            guard self.isCurrent(attempt) else {
+                tlog("stopped before the dial began")
+                completionHandler(TunnelError.stopped); return
+            }
             let dupFd = dup(fd)
             guard dupFd >= 0 else { completionHandler(TunnelError.dupFailed); return }
 
-            let mtuCb = TunnelMtuCallback(provider: self)
-            let eventCb = TunnelEventCallback(provider: self)
+            let mtuCb = TunnelMtuCallback(provider: self, attempt: attempt)
+            let eventCb = TunnelEventCallback(provider: self, attempt: attempt)
             let protector = physIfIndex.map { TunnelProtector(ifIndex: $0) }
             self.mtuCallback = mtuCb
             self.eventCallback = eventCb
@@ -80,7 +99,19 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                     let h = try connectUtun(url: url, tunFd: dupFd, protector: protector,
                                             mtuCallback: mtuCb, eventCallback: eventCb,
                                             recordDir: SporaPaths.recordDir.path)
-                    self.handle = h
+                    let mine = self.locked { () -> Bool in
+                        guard self.current === attempt else { return false }
+                        self.handle = h
+                        return true
+                    }
+                    guard mine else {
+                        // Stopped while dialing: no session will ever stop
+                        // this tunnel, so end it now (it owns dupFd).
+                        tlog("connected, handle=\(h), after the tunnel was stopped: disconnecting")
+                        try? disconnect(handle: h)
+                        completionHandler(TunnelError.stopped)
+                        return
+                    }
                     try? setKeepalive(handle: h, intervalSecs: 20) // screen-on default
                     tlog("connected, handle=\(h)")
                     completionHandler(nil)
@@ -95,8 +126,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     override func stopTunnel(with reason: NEProviderStopReason, completionHandler: @escaping () -> Void) {
         tlog("stopTunnel reason=\(reason.rawValue)")
-        if let h = handle { try? disconnect(handle: h) }
-        handle = nil
+        // A dial still in progress is told by `current`: its tunnel is ended
+        // when it comes back (see `current`).
+        let h = locked { () -> Int32? in
+            let h = handle
+            handle = nil
+            current = nil
+            return h
+        }
+        if let h { try? disconnect(handle: h) }
         mtuCallback = nil
         eventCallback = nil
         completionHandler()
@@ -105,7 +143,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     /// The app's questions (`TunnelMessage`): the activity strip's bars,
     /// read from the core (cheap: no I/O).
     override func handleAppMessage(_ messageData: Data, completionHandler: ((Data?) -> Void)?) {
-        guard let h = handle, let bars = TunnelMessage.activityBars(messageData) else {
+        guard let h = locked({ handle }), let bars = TunnelMessage.activityBars(messageData) else {
             completionHandler?(nil); return
         }
         completionHandler?(try? trafficActivity(handle: h, bars: bars))
@@ -113,15 +151,27 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
 
     // Keepalive follows machine sleep/wake (mirrors Android screen on/off).
     override func sleep(completionHandler: @escaping () -> Void) {
-        if let h = handle { try? setKeepalive(handle: h, intervalSecs: 0) }
+        if let h = locked({ handle }) { try? setKeepalive(handle: h, intervalSecs: 0) }
         completionHandler()
     }
 
     override func wake() {
-        if let h = handle { try? setKeepalive(handle: h, intervalSecs: 20) }
+        if let h = locked({ handle }) { try? setKeepalive(handle: h, intervalSecs: 20) }
+    }
+
+    /// Whether `attempt` is still the start this provider serves: the core's
+    /// callbacks for a stopped start's dial do nothing.
+    func isCurrent(_ attempt: StartAttempt) -> Bool {
+        locked { current === attempt }
     }
 
     // MARK: - Helpers
+
+    private func locked<T>(_ body: () throws -> T) rethrows -> T {
+        lock.lock()
+        defer { lock.unlock() }
+        return try body()
+    }
 
     private func resolveURL(options: [String: NSObject]?) -> String? {
         if let u = options?["url"] as? String { return u }
@@ -245,7 +295,10 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     }
 }
 
-enum TunnelError: Error { case missingURL, noUtunFD, dupFailed }
+enum TunnelError: Error { case missingURL, noUtunFD, dupFailed, stopped }
+
+/// One `startTunnel`, told apart by identity (see `PacketTunnelProvider.current`).
+final class StartAttempt: Sendable {}
 
 /// Binds each provider-created socket to the physical interface (`IP_BOUND_IF`)
 /// so its packets bypass the tunnel — the relay dial and direct-upgrade sockets
@@ -268,10 +321,15 @@ final class TunnelProtector: SocketProtectorCallback, @unchecked Sendable {
 /// direct upgrade); re-apply it for better throughput.
 final class TunnelMtuCallback: MtuCallback, @unchecked Sendable {
     private weak var provider: PacketTunnelProvider?
-    init(provider: PacketTunnelProvider) { self.provider = provider }
+    private let attempt: StartAttempt
+    init(provider: PacketTunnelProvider, attempt: StartAttempt) {
+        self.provider = provider
+        self.attempt = attempt
+    }
     func onMtu(mtu: Int32) {
         tlog("MTU discovered: \(mtu)")
-        provider?.applyMTU(mtu)
+        guard let provider, provider.isCurrent(attempt) else { return }
+        provider.applyMTU(mtu)
     }
 }
 
@@ -279,12 +337,17 @@ final class TunnelMtuCallback: MtuCallback, @unchecked Sendable {
 /// session ended → tear the tunnel down (app sees disconnected).
 final class TunnelEventCallback: EventCallback, @unchecked Sendable {
     private weak var provider: PacketTunnelProvider?
-    init(provider: PacketTunnelProvider) { self.provider = provider }
+    private let attempt: StartAttempt
+    init(provider: PacketTunnelProvider, attempt: StartAttempt) {
+        self.provider = provider
+        self.attempt = attempt
+    }
     func onEvent(event: SporaEvent) {
+        guard let provider, provider.isCurrent(attempt) else { return }
         switch event {
-        case .reconnecting: provider?.setReasserting(true)
-        case .reconnected: provider?.setReasserting(false)
-        case .sessionEnded: provider?.endSession()
+        case .reconnecting: provider.setReasserting(true)
+        case .reconnected: provider.setReasserting(false)
+        case .sessionEnded: provider.endSession()
         default: break // relay established, direct upgrade, conn-log degraded
         }
     }
