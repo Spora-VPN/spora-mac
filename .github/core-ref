@@ -3,4 +3,4 @@
 # ../spora/build-ffi-apple.sh, so ci.yml checks the core repo out as a sibling
 # at exactly this ref. Bump it when the app needs newer core APIs (push the
 # core commit first).
-d95740615f7d297144b7c890c036c42a83d8225c
+a1ce78a186cc5e22aacbb73692f5269b34e499e6
