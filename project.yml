@@ -308,6 +308,9 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"
         # iOS app groups are registered, with the group. prefix
         SPORA_APP_GROUP: group.to.spora.apple
+        # scripts/release.sh --ios signs it by hand for the App Store: the
+        # profile's name comes from the environment, never the repo.
+        PROVISIONING_PROFILE_SPECIFIER: $(SPORA_PROFILE_APP)
     dependencies:
       - target: SporaKitIOS
         embed: true
@@ -332,6 +335,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: iOS/Tunnel/SporaTunnelIOS.entitlements
         TARGETED_DEVICE_FAMILY: "1"
         SPORA_APP_GROUP: group.to.spora.apple
+        PROVISIONING_PROFILE_SPECIFIER: $(SPORA_PROFILE_TUNNEL)
         # SporaKit from the host app's Frameworks
         # (Spora.app/PlugIns/SporaTunnelIOS.appex).
         LD_RUNPATH_SEARCH_PATHS:

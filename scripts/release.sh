@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
-# Build a release of the direct download (Developer ID, ADR-002), or with
-# --app-store the Mac App Store's package: spora-mac's release ceremony, the
-# counterpart of spora-win's and spora-android's scripts/release.sh.
+# Build a release of the direct download (Developer ID, ADR-002), with
+# --app-store the Mac App Store's package, or with --ios the iPhone app's for
+# the App Store: spora-mac's release ceremony, the counterpart of spora-win's
+# and spora-android's scripts/release.sh.
 #
-#   DEVELOPMENT_TEAM=<team ID> scripts/release.sh [--app-store]
+#   DEVELOPMENT_TEAM=<team ID> scripts/release.sh [--app-store | --ios]
 #
 # Run it on the build Mac, in a git checkout with the core's checkout beside
 # it (../spora), inside the logged-in user's session: signing, notarytool and
@@ -59,16 +60,35 @@
 # The build number is the same as the direct download's for the same commit;
 # App Store Connect takes a build number once per version.
 #
+# With --ios (the SporaIOS scheme: the iPhone app and its packet tunnel),
+# steps 1, 2 and 6 as above, and instead of 3 to 5:
+#   3. Builds the core's release libraries, the iPhone's among them
+#      (build-ffi-apple.sh --ios), then archives SporaIOS in Release for a
+#      device, signed with the team's Apple Distribution certificate and the
+#      iOS App Store profiles named by SPORA_IOS_PROFILE_APP /
+#      SPORA_IOS_PROFILE_TUNNEL (defaults "Spora iOS App Store", "Spora iOS
+#      Tunnel App Store").
+#   4. Checks the archived app: its version, arm64, Apple Distribution's
+#      signature, the packet tunnel in PlugIns, the privacy manifest, the
+#      export-compliance answer, and the entitlements both need (the packet
+#      tunnel, the app group, no debugger; the app's Keychain access group).
+#   5. Exports dist/ios/<version>/Spora.ipa for App Store Connect; the
+#      archive stays beside it.
+# The iPhone and the Mac have a build number each per version in App Store
+# Connect, so both take the commit count.
+#
 # It uploads nothing. The upload to App Store Connect is its own step (the
 # command is printed at the end), then TestFlight, then review. Ask first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
 STORE=0
+IOS=0
 case "${1:-}" in
   --app-store) STORE=1 ;;
+  --ios) IOS=1 ;;
   "") ;;
-  *) echo "usage: DEVELOPMENT_TEAM=<team ID> scripts/release.sh [--app-store]" >&2; exit 2 ;;
+  *) echo "usage: DEVELOPMENT_TEAM=<team ID> scripts/release.sh [--app-store | --ios]" >&2; exit 2 ;;
 esac
 
 CORE_DIR=../spora
@@ -76,6 +96,7 @@ DERIVED=build-release
 DIST=dist
 APPCAST="$DIST/appcast.xml"
 if [ "$STORE" = 1 ]; then DERIVED=build-store; fi
+if [ "$IOS" = 1 ]; then DERIVED=build-ios-store; fi
 
 die() { echo "error: $*" >&2; exit 1; }
 confirm() { local a; read -rp "$1 [y/N] " a; [[ $a == [yY] || $a == yes || $a == YES ]]; }
@@ -91,6 +112,10 @@ if [ "$STORE" = 1 ]; then
     || die "no Apple Distribution certificate of team $TEAM in the keychain"
   security find-identity -v | grep -q "\"3rd Party Mac Developer Installer: .*($TEAM)\"" \
     || die "no Mac Installer Distribution certificate (3rd Party Mac Developer Installer) of team $TEAM in the keychain"
+fi
+if [ "$IOS" = 1 ]; then
+  security find-identity -v -p codesigning | grep -q "\"Apple Distribution: .*($TEAM)\"" \
+    || die "no Apple Distribution certificate of team $TEAM in the keychain"
 fi
 
 # --- 1. exactly what is committed, against exactly the pinned core
@@ -130,7 +155,7 @@ if TAG_SHA=$(git rev-parse -q --verify "refs/tags/$TAG^{commit}"); then
     || die "$TAG already tags another commit ($(git rev-parse --short "$TAG_SHA")): bump MARKETING_VERSION"
   echo "note: $TAG already tags HEAD: this rebuilds that release"
 fi
-if [ "$STORE" = 1 ]; then
+if [ "$STORE" = 1 ] || [ "$IOS" = 1 ]; then
   : # App Store Connect refuses a build number it already has for the version
 elif [ -f "$APPCAST" ]; then
   LATEST=$(sed -n 's#.*<sparkle:version>\([0-9]*\)</sparkle:version>.*#\1#p' "$APPCAST" | sort -n | tail -1)
@@ -142,12 +167,16 @@ elif [ -f "$APPCAST" ]; then
 else
   echo "note: no $APPCAST yet: starting a new appcast (download the published one from the feed first if there is one)"
 fi
-if [ "$STORE" = 1 ]; then CHANNEL="App Store release"; else CHANNEL="release"; fi
+if [ "$STORE" = 1 ]; then CHANNEL="App Store release"
+elif [ "$IOS" = 1 ]; then CHANNEL="iPhone App Store release"
+else CHANNEL="release"; fi
 confirm "Build $CHANNEL $VERSION (build $BUILD)?" || { echo "aborted"; exit 1; }
 mkdir -p "$DIST"
 
 # --- 3. the core's release build, then the app
-SPORA_MAC_OUT="$PWD/rust-out" "$CORE_DIR/build-ffi-apple.sh"
+FFI_ARGS=()
+if [ "$IOS" = 1 ]; then FFI_ARGS=(--ios); fi
+SPORA_MAC_OUT="$PWD/rust-out" "$CORE_DIR/build-ffi-apple.sh" ${FFI_ARGS[@]+"${FFI_ARGS[@]}"}
 xcodegen generate >/dev/null
 plist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Contents/Info.plist"; }
 # SecretStore's Keychain access group (App/*.entitlements): an app signed
@@ -187,6 +216,103 @@ $artifact sha256 $sha256"
     echo "tagged $TAG: push it with git push origin $TAG"
   fi
 }
+
+if [ "$IOS" = 1 ]; then
+  OUT="$DIST/ios/$VERSION"
+  rm -rf "$OUT"; mkdir -p "$OUT"
+  ARCHIVE="$OUT/Spora.xcarchive"
+  PROFILE_APP="${SPORA_IOS_PROFILE_APP:-Spora iOS App Store}"
+  PROFILE_TUNNEL="${SPORA_IOS_PROFILE_TUNNEL:-Spora iOS Tunnel App Store}"
+  xcodebuild -project Spora.xcodeproj -scheme SporaIOS -configuration Release \
+    -destination 'generic/platform=iOS' \
+    -derivedDataPath "$DERIVED" -archivePath "$ARCHIVE" \
+    DEVELOPMENT_TEAM="$TEAM" CODE_SIGN_STYLE=Manual \
+    CODE_SIGN_IDENTITY="Apple Distribution" CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO \
+    SPORA_PROFILE_APP="$PROFILE_APP" SPORA_PROFILE_TUNNEL="$PROFILE_TUNNEL" \
+    MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
+    archive > "$OUT/xcodebuild.log" 2>&1 || { tail -30 "$OUT/xcodebuild.log" >&2; die "the archive failed ($OUT/xcodebuild.log)"; }
+
+  # --- 4. what App Review gets
+  [ "$(/usr/libexec/PlistBuddy -c 'Print :ApplicationProperties:ApplicationPath' "$ARCHIVE/Info.plist" 2>/dev/null)" = Applications/Spora.app ] \
+    || die "$ARCHIVE is not an app's archive (a framework installed beside the app makes a generic one)"
+  APP="$ARCHIVE/Products/Applications/Spora.app"
+  APPEX="$APP/PlugIns/SporaTunnelIOS.appex"
+  iplist() { /usr/libexec/PlistBuddy -c "Print :$2" "$1/Info.plist"; }
+  [ -d "$APPEX" ] || die "no tunnel extension in the app"
+  for b in "$APP" "$APPEX"; do
+    [ "$(iplist "$b" CFBundleShortVersionString)" = "$VERSION" ] && [ "$(iplist "$b" CFBundleVersion)" = "$BUILD" ] \
+      || die "$b is not $VERSION ($BUILD)"
+  done
+  [ "$(iplist "$APPEX" NSExtension:NSExtensionPointIdentifier)" = com.apple.networkextension.packet-tunnel ] \
+    || die "the extension is not a packet tunnel"
+  [ -f "$APP/PrivacyInfo.xcprivacy" ] || die "the app has no privacy manifest"
+  # Export compliance, answered in the Info.plist (AGENTS.md, App Store build)
+  [ "$(iplist "$APP" ITSAppUsesNonExemptEncryption)" = false ] \
+    || die "the app does not answer ITSAppUsesNonExemptEncryption"
+  lipo "$APP/Spora" -verify_arch arm64 || die "the app has no arm64"
+  codesign --verify --deep --strict "$APP" || die "the app's signature does not verify"
+  IDENTITY=$(codesign -dvv "$APP" 2>&1 | sed -n 's/^Authority=\(Apple Distribution: .*\)$/\1/p' | head -1)
+  [ -n "$IDENTITY" ] || die "the app is not signed with Apple Distribution"
+  ent=$(mktemp)
+  for b in "$APP" "$APPEX"; do
+    codesign -d --entitlements - --xml "$b" > "$ent" 2>/dev/null || die "no entitlements on $b"
+    [ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.developer.networking.networkextension:0' "$ent" 2>/dev/null)" = packet-tunnel-provider ] \
+      || die "$b lacks the packet tunnel entitlement"
+    [ "$(/usr/libexec/PlistBuddy -c 'Print :com.apple.security.application-groups:0' "$ent" 2>/dev/null)" = group.to.spora.apple ] \
+      || die "$b is not in the app group group.to.spora.apple"
+    [ "$(/usr/libexec/PlistBuddy -c 'Print :get-task-allow' "$ent" 2>/dev/null)" != true ] \
+      || die "$b allows a debugger (get-task-allow)"
+  done
+  rm -f "$ent"
+  check_keychain_group "$APP"
+  echo "signed: $IDENTITY"
+
+  # --- 5. the package for App Store Connect
+  cat > "$OUT/ExportOptions.plist" <<PLIST
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>method</key><string>app-store-connect</string>
+  <key>destination</key><string>export</string>
+  <key>teamID</key><string>$TEAM</string>
+  <key>signingStyle</key><string>manual</string>
+  <key>signingCertificate</key><string>Apple Distribution</string>
+  <key>provisioningProfiles</key>
+  <dict>
+    <key>to.spora.apple</key><string>$PROFILE_APP</string>
+    <key>to.spora.apple.tunnel</key><string>$PROFILE_TUNNEL</string>
+  </dict>
+  <key>manageAppVersionAndBuildNumber</key><false/>
+  <key>uploadSymbols</key><true/>
+</dict>
+</plist>
+PLIST
+  xcodebuild -exportArchive -archivePath "$ARCHIVE" -exportPath "$OUT" \
+    -exportOptionsPlist "$OUT/ExportOptions.plist" > "$OUT/export.log" 2>&1 \
+    || { tail -30 "$OUT/export.log" >&2; die "the export failed ($OUT/export.log)"; }
+  IPA="$OUT/Spora.ipa"
+  [ -f "$IPA" ] || die "the export made no $IPA"
+  unzip -l "$IPA" | grep -q 'Payload/Spora.app/PlugIns/SporaTunnelIOS.appex/SporaTunnelIOS$' \
+    || die "$IPA has no tunnel extension"
+  SHA256=$(shasum -a 256 "$IPA" | cut -d' ' -f1)
+
+  echo
+  echo "built:   $IPA"
+  echo "sha256:  $SHA256"
+  echo "archive: $ARCHIVE"
+
+  # --- 6. the tag
+  offer_tag "$SHA256" "ipa (App Store, iPhone): Spora.ipa"
+
+  echo
+  echo "next: upload $IPA to App Store Connect (ask first). The app's record needs its"
+  echo "      iOS platform first (an iOS version on it), then"
+  echo "        xcrun altool --upload-package $IPA -t ios --api-key <key ID> --api-issuer <issuer ID>"
+  echo "      (the key's AuthKey_<key ID>.p8 in ~/.appstoreconnect/private_keys/), then install"
+  echo "      it from TestFlight on a test iPhone (connect, share) before submitting it for review."
+  exit 0
+fi
 
 if [ "$STORE" = 1 ]; then
   OUT="$DIST/app-store/$VERSION"

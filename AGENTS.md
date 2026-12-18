@@ -393,7 +393,19 @@ the app, and a bug report goes out through Mail and through the share sheet.
   up to the first accessibility size (`dynamicTypeSize` on the root view): the layouts were
   looked at there and not beyond. Toggles, icons and the activity strip do not scale.
   `dev-ios.sh text-size <size>` sets the simulator's.
-- **Not there yet**: iPad, a release script.
+- **Release** (`scripts/release.sh --ios`, on the build Mac in its GUI session, as
+  `--app-store`): the same preflight, version, build number and tag as the Mac's releases;
+  it archives `SporaIOS` in Release for a device, signed with Apple Distribution and the
+  iOS App Store profiles named by `SPORA_IOS_PROFILE_APP` / `SPORA_IOS_PROFILE_TUNNEL`
+  (defaults "Spora iOS App Store", "Spora iOS Tunnel App Store"; the two targets take them
+  through `PROVISIONING_PROFILE_SPECIFIER`), checks it (version, arm64, the signature, the
+  packet tunnel, the privacy manifest, `ITSAppUsesNonExemptEncryption`, the entitlements)
+  and exports `dist/ios/<version>/Spora.ipa`. It uploads nothing. The App Store record is
+  the Mac's (universal purchase) and needs its iOS platform (an iOS version) before the
+  first upload; then `xcrun altool --upload-package <ipa> -t ios` with the API key, then
+  TestFlight. The icon (`AppIconIOS`, one 1024 image) must have no alpha channel: App
+  Store Connect refuses one that has.
+- **Not there yet**: iPad.
 
 ## Rules
 
