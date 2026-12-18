@@ -29,7 +29,8 @@ download from spora.to (`.local/docs/adr-002-distribution.md`).
   `rust-out/` here (gitignored: rebuild it after pulling the core). Rust changes are made in
   `../spora` (its own repo — commit separately).
 - Core pin: `.github/core-ref` names the core commit CI builds against (sibling checkout,
-  `.github/workflows/ci.yml`: unsigned Debug + Release builds and `SporaKitTests`). A local
+  `.github/workflows/ci.yml`: unsigned Debug + Release builds and `SporaKitTests`, and in
+  a job of its own the iPhone app's, below). A local
   build uses whatever `../spora` has checked out, so it can pass on core changes CI does not
   have yet. Bump the pin to a pushed core commit in the change that needs it.
 - Bundle ids: `to.spora.apple` (the app) and `to.spora.apple.tunnel` (the tunnel, in both
@@ -310,8 +311,9 @@ AGENTS.md has the link), tabless: one home list (CONNECTIONS, then MY SHARES), p
 screens, native sheets. Not released. On a phone (an iPhone 13, iOS 27) it has shared and connected
 through Spora's relays, and a share paused with the screen locked started again on return. Through
 the tunnel, downloading about 85 MB at some 30 Mbit/s took its footprint to 4.4 MiB at the peak, of
-the 50 MiB its limit allows; a share's app peaked at 42 MiB, with 2 GB left. An upload through the
-tunnel has not been measured.
+the 50 MiB its limit allows; a share's app peaked at 42 MiB, with 2 GB left. A speed test's upload
+went through the tunnel without trouble (its memory not read). A share link from another app opens
+the app, and a bug report goes out through Mail and through the share sheet.
 
 - **Targets** (`project.yml`): `SporaDesignIOS` and `SporaKitIOS` are the two frameworks
   built for iOS under their own module names (`PRODUCT_NAME`), `SporaIOS` the app,
@@ -328,7 +330,12 @@ tunnel has not been measured.
   `dim`, `resumed seconds=`, `background on=1|0`, `sheet name=vpn|connect|feedback|…`
   (`iOS/Sources/DebugController.swift`). The simulator asks before it opens a URL in an app,
   so a state is not sent as a `spora-debug:` URL: the script writes it to a file the app was
-  given at launch and posts a Darwin notification. CI does not build the iPhone app yet.
+  given at launch and posts a Darwin notification.
+- **CI** (`ci.yml`, job `ios`): the core's iPhone and simulator libraries, then `SporaIOS`
+  unsigned, Debug for the simulator (arm64 only: the core's simulator library has no Intel
+  slice, and a generic simulator destination builds both) and Release for a device, and
+  checks that the device build carries the packet tunnel and the privacy manifest. Nothing
+  runs: the simulator has no packet tunnel, and a test target for the iPhone does not exist.
 - **Never production**: an iPhone app is started by a tap, with no environment, so a debug
   build without `SPORA_API` uses `http://127.0.0.1:9` (`ServiceController.apiBases`), not
   the built-in API as on the Mac.
@@ -386,7 +393,7 @@ tunnel has not been measured.
   up to the first accessibility size (`dynamicTypeSize` on the root view): the layouts were
   looked at there and not beyond. Toggles, icons and the activity strip do not scale.
   `dev-ios.sh text-size <size>` sets the simulator's.
-- **Not there yet**: iPad, CI, a release script.
+- **Not there yet**: iPad, a release script.
 
 ## Rules
 

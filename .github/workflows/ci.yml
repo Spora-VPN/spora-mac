@@ -132,3 +132,76 @@ jobs:
         run: >
           xcodebuild -project Spora.xcodeproj -scheme Spora
           -derivedDataPath build CODE_SIGNING_ALLOWED=NO test
+
+  # The iPhone app (SporaIOS) and its packet tunnel, unsigned: Debug for the
+  # simulator, the build scripts/dev-ios.sh runs (with the state harness),
+  # and Release for a device, the build that ships. Beside the Mac's job, on
+  # a runner of its own: the core is built for the iPhone and its simulator
+  # here.
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: spora-mac
+          persist-credentials: false
+
+      - name: Read pinned core ref
+        id: core
+        run: echo "ref=$(grep -v '^#' spora-mac/.github/core-ref | head -1)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        with:
+          repository: Spora-VPN/spora
+          ref: ${{ steps.core.outputs.ref }}
+          path: spora
+          persist-credentials: false
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin,aarch64-apple-ios,aarch64-apple-ios-sim
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: spora
+          cache-on-failure: true
+
+      # The Mac's library and the bindings too: the bindings are generated
+      # from the host's library.
+      - name: Build the core (iPhone and simulator libraries + Swift bindings)
+        working-directory: spora
+        run: ./build-ffi-apple.sh --debug --ios
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate the Xcode project
+        working-directory: spora-mac
+        run: xcodegen generate
+
+      # arm64 alone: the core's simulator library has no Intel slice, and a
+      # generic simulator destination builds both.
+      - name: Build (Debug, simulator)
+        working-directory: spora-mac
+        run: >
+          xcodebuild -project Spora.xcodeproj -scheme SporaIOS -configuration Debug
+          -destination 'generic/platform=iOS Simulator' ARCHS=arm64
+          -derivedDataPath build-ios CODE_SIGNING_ALLOWED=NO build
+
+      - name: Build (Release, device)
+        working-directory: spora-mac
+        run: >
+          xcodebuild -project Spora.xcodeproj -scheme SporaIOS -configuration Release
+          -destination 'generic/platform=iOS'
+          -derivedDataPath build-ios CODE_SIGNING_ALLOWED=NO build
+
+      # What App Review looks for in the bundle: the tunnel as an app
+      # extension, and the privacy manifest.
+      - name: The device build carries the tunnel and the privacy manifest
+        working-directory: spora-mac
+        run: |
+          app=build-ios/Build/Products/Release-iphoneos/Spora.app
+          test -x "$app/PlugIns/SporaTunnelIOS.appex/SporaTunnelIOS"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$app/PlugIns/SporaTunnelIOS.appex/Info.plist")" = com.apple.networkextension.packet-tunnel
+          test -f "$app/PrivacyInfo.xcprivacy"
