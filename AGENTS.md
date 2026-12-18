@@ -308,7 +308,7 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
 The same repo builds the iPhone app (`SporaIOS`, bundle id `to.spora.apple`, one App Store
 record with the Mac app). Design: the canvas "Spora iOS" (a Claude artifact; the workspace's
 AGENTS.md has the link), tabless: one home list (CONNECTIONS, then MY SHARES), pushed detail
-screens, native sheets. Not released. On a phone (an iPhone 13, iOS 27) it has shared and connected
+screens, native sheets. On TestFlight for internal testers since 0.2.6, not in the App Store. On a phone (an iPhone 13, iOS 27) it has shared and connected
 through Spora's relays, and a share paused with the screen locked started again on return. Through
 the tunnel, downloading about 85 MB at some 30 Mbit/s took its footprint to 4.4 MiB at the peak, of
 the 50 MiB its limit allows; a share's app peaked at 42 MiB, with 2 GB left. A speed test's upload
