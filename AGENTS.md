@@ -307,8 +307,11 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
 The same repo builds the iPhone app (`SporaIOS`, bundle id `to.spora.apple`, one App Store
 record with the Mac app). Design: the canvas "Spora iOS" (a Claude artifact; the workspace's
 AGENTS.md has the link), tabless: one home list (CONNECTIONS, then MY SHARES), pushed detail
-screens, native sheets. Not released. On a phone it has connected through a relay on the LAN; sharing, a pause
-in the background and the tunnel's memory have not been tried there.
+screens, native sheets. Not released. On a phone (an iPhone 13, iOS 27) it has shared and connected
+through Spora's relays, and a share paused with the screen locked started again on return. Through
+the tunnel, downloading about 85 MB at some 30 Mbit/s took its footprint to 4.4 MiB at the peak, of
+the 50 MiB its limit allows; a share's app peaked at 42 MiB, with 2 GB left. An upload through the
+tunnel has not been measured.
 
 - **Targets** (`project.yml`): `SporaDesignIOS` and `SporaKitIOS` are the two frameworks
   built for iOS under their own module names (`PRODUCT_NAME`), `SporaIOS` the app,
@@ -335,12 +338,21 @@ in the background and the tunnel's memory have not been tried there.
   open; DIM THE SCREEN turns it dark and the brightness down. When the app leaves the screen
   the shares run on for 20 seconds (a background task), then stop, with a notification that
   sharing is paused; back in front they start again and the home screen says for how long
-  they were paused. Every screen that starts a share says this before the link is sent.
+  they were paused. The paused shares are kept in the defaults too, so an app iOS ended
+  while it was suspended starts them at its next launch (`ForegroundSharing.launched`).
+  Every screen that starts a share says this before the link is sent.
+- **Nothing may hold a file lock in the app group** while the app is suspended: iOS ends it
+  (`0xdead10cc` in the phone's log, `suspended with locked system files`, and a crash
+  report). The core's diagnostic log held one for each process's life up to 0.3.7, so the
+  app was ended every time it left the screen; the core takes none on iOS after it. SQLite in
+  the group would do the same: the connection logs and the service state stay in the
+  app's own container.
 - **Before the first connect** the app says that iOS is about to ask for a VPN configuration
   (`VPNPermissionSheet`, from `AppController.toggleUse` while none is saved). iOS 27 answers
-  that prompt in Settings and, once the configuration is in, ends the app's process and
-  starts another: the connect is noted in the defaults before it is made and picked up at
-  launch (`resumeFirstConnect`; two minutes, cleared when a connect returns). Notifications
+  that prompt in Settings, so the app leaves the screen and may be ended there (with core
+  0.3.7 and earlier it always was, for the lock above): the connect is noted in the
+  defaults before it is made and picked up at launch (`resumeFirstConnect`; two minutes,
+  cleared when a connect returns). Notifications
   are asked for when the first share runs, never at launch.
 - **On a phone**: `DEVELOPMENT_TEAM=<team ID> scripts/dev-ios.sh device-build`, then
   `device-run` (`SPORA_DEVICE`, else the one connected phone), in the Mac's GUI session, the
@@ -351,9 +363,11 @@ in the background and the tunnel's memory have not been tried there.
 - **The tunnel** is `PacketTunnelProvider` with two iOS branches: no interface binding (iOS
   keeps a provider's sockets off the tunnel) and the utun descriptor found without
   `sockaddr_ctl`, which the iOS SDK does not declare. An iOS packet tunnel has about 50 MB
-  of memory; the core has not been measured in one. The simulator runs no packet tunnel:
-  connecting is tried on a device, which takes a team, the `group.to.spora.apple` app group
-  and the NetworkExtension entitlement on both App IDs.
+  of memory: `MemoryWatch` logs the tunnel's footprint, its peak (the kernel's) and what is
+  left under the limit, from start to stop, and the app's while it shares (`memory:` lines
+  in the phone's log). The simulator runs no packet tunnel: connecting is tried on a
+  device, which takes a team, the `group.to.spora.apple` app group and the
+  NetworkExtension entitlement on both App IDs.
 - **Storage**: the app group is `group.to.spora.apple` (`SPORA_APP_GROUP`; iOS groups are
   registered and carry the prefix). `SecretStore` finds its Keychain access group from a
   probe item, there being no call on iOS that reads the process's entitlements. The device

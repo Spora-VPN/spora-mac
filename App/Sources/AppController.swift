@@ -230,9 +230,11 @@ final class AppController: ObservableObject {
     func continueVPNPermission(useId: String) {
         vpnConfigurationKnown = true
         sheet = nil
-        // iOS answers the "add VPN configurations" prompt in Settings and
-        // ends this process once the configuration is in: the connect is
-        // picked up by the app it starts again (`resumeFirstConnect`)
+        // iOS answers the "add VPN configurations" prompt in Settings, so the
+        // app leaves the screen and may be ended while it is suspended there
+        // (for memory; up to core 0.3.7, every time, for a file lock): the
+        // connect is then picked up by the app it starts again
+        // (`resumeFirstConnect`)
         UserDefaults.standard.set([useId, Date().timeIntervalSince1970] as [Any], forKey: Self.firstConnectKey)
         toggleUse(useId)
     }

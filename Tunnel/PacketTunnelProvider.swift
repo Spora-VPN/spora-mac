@@ -51,11 +51,15 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private let tunnelAddress = "10.11.0.2"
     private var currentMTU = 1280            // starts conservative; raised by PMTUD
     private var relayHosts: [String] = []    // excluded-route hosts, kept for re-apply
+    /// The process's memory in the log, start to stop: an iOS packet tunnel
+    /// is ended past about 50 MB.
+    private let memory = MemoryWatch(tag: "PacketTunnel")
 
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         SporaKit.initLogging()
         networkReporter.start()
         tlog("startTunnel")
+        memory.start()
 
         guard let url = resolveURL(options: options), !url.isEmpty else {
             completionHandler(TunnelError.missingURL); return
@@ -147,6 +151,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         if let h { try? disconnect(handle: h) }
         mtuCallback = nil
         eventCallback = nil
+        memory.stop()
         completionHandler()
     }
 

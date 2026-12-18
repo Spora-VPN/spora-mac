@@ -75,6 +75,7 @@ struct SporaIOSApp: App {
                 .onAppear {
                     controller.offerPrivacyNotice()
                     controller.resumeFirstConnect()
+                    sharing.launched()
                     controller.onOpenConnection = { [weak navigator, weak sharing] id in
                         sharing?.liveShown = false
                         navigator?.path = [.use(id)]

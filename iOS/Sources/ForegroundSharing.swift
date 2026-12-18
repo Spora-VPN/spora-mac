@@ -17,6 +17,10 @@ final class ForegroundSharing: ObservableObject {
     private static let grace: TimeInterval = 20
     /// A pause shorter than this is not worth a notice on return.
     private static let noticeFloor: TimeInterval = 5
+    /// The shares a pause stopped and when, in the defaults too: iOS may
+    /// end the suspended app (for memory), and the notice says that opening
+    /// Spora starts them again. Taken at the next launch, cleared on return.
+    private static let pausedKey = "spora.sharing.paused"
 
     /// The full-screen sharing screen is up.
     @Published var liveShown = false
@@ -35,6 +39,8 @@ final class ForegroundSharing: ObservableObject {
     private var backgroundTask: UIBackgroundTaskIdentifier = .invalid
     private var graceTimer: DispatchWorkItem?
     private var brightnessBeforeDim: CGFloat?
+    /// The app's memory in the log while a share runs.
+    private let memory = MemoryWatch(tag: ForegroundSharing.tag)
 
     init(controller: AppController) {
         self.controller = controller
@@ -64,9 +70,11 @@ final class ForegroundSharing: ObservableObject {
         }
         if now && !wasSharing {
             if keepLiveClosedOnce { keepLiveClosedOnce = false } else { liveShown = true }
+            memory.start()
         } else if !now {
             setDimmed(false)
             liveShown = false
+            if wasSharing { memory.stop() }
         }
         wasSharing = now
     }
@@ -121,12 +129,21 @@ final class ForegroundSharing: ObservableObject {
         graceTimer = nil
         if isSharing {
             let names = controller.runningShareNames
+            let at = Date()
             paused = controller.pauseShares()
-            pausedAt = Date()
+            pausedAt = at
+            UserDefaults.standard.set(["at": at.timeIntervalSince1970, "ids": paused] as [String: Any],
+                                      forKey: Self.pausedKey)
             SporaLog.i(Self.tag, "paused \(paused.count) shares")
             controller.notifySharingPaused(names: names)
         }
         endBackgroundTask()
+    }
+
+    /// At launch: the shares an earlier process paused, if iOS ended it
+    /// before the app came back.
+    func launched() {
+        returned()
     }
 
     private func returned() {
@@ -134,6 +151,13 @@ final class ForegroundSharing: ObservableObject {
         graceTimer = nil
         endBackgroundTask()
         controller.clearSharingPaused()
+        if paused.isEmpty, let kept = UserDefaults.standard.dictionary(forKey: Self.pausedKey),
+           let at = kept["at"] as? Double, let ids = kept["ids"] as? [String] {
+            paused = ids
+            pausedAt = Date(timeIntervalSince1970: at)
+            SporaLog.i(Self.tag, "a pause of an earlier process: \(paused.count) shares")
+        }
+        UserDefaults.standard.removeObject(forKey: Self.pausedKey)
         guard !paused.isEmpty else { return }
         let ids = paused
         let away = pausedAt.map { Date().timeIntervalSince($0) } ?? 0
