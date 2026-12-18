@@ -293,7 +293,9 @@ PLIST
     || { tail -30 "$OUT/export.log" >&2; die "the export failed ($OUT/export.log)"; }
   IPA="$OUT/Spora.ipa"
   [ -f "$IPA" ] || die "the export made no $IPA"
-  unzip -l "$IPA" | grep -q 'Payload/Spora.app/PlugIns/SporaTunnelIOS.appex/SporaTunnelIOS$' \
+  # Not grep -q: it stops at the first match, and pipefail takes unzip's
+  # broken pipe for a failure.
+  unzip -Z1 "$IPA" | grep -x 'Payload/Spora.app/PlugIns/SporaTunnelIOS.appex/SporaTunnelIOS' >/dev/null \
     || die "$IPA has no tunnel extension"
   SHA256=$(shasum -a 256 "$IPA" | cut -d' ' -f1)
 
