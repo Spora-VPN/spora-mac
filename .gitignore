@@ -8,6 +8,7 @@ build-ios/
 build-ios-device/
 build-release/
 build-store/
+build-ios-store/
 build-dmg/
 # scripts/release.sh's output: DMGs and the appcast as last published, the App
 # Store's packages and archives (dist/app-store/)
