@@ -1578,6 +1578,52 @@
         }
       }
     },
+    "error_app_outdated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This link needs a newer version of Spora. Update the app and try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для этой ссылки нужна более новая версия Spora. Обновите приложение и попробуйте ещё раз."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Для гэтай спасылкі патрэбна навейшая версія Spora. Абнавіце праграму і паспрабуйце яшчэ раз."
+          }
+        }
+      }
+    },
+    "error_sharer_outdated": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The device that shares this connection has an older version of Spora. Ask whoever sent you the link to update Spora there."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На устройстве, которое делится этим подключением, старая версия Spora. Попросите того, кто прислал ссылку, обновить там Spora."
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На прыладзе, якая дзеліцца гэтым падключэннем, старая версія Spora. Папрасіце таго, хто прыслаў спасылку, абнавіць там Spora."
+          }
+        }
+      }
+    },
     "error_share_failed": {
       "extractionState": "manual",
       "localizations": {

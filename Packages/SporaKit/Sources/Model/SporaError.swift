@@ -8,6 +8,13 @@ import Foundation
 public enum SporaError: Error, Equatable, Sendable, Codable, CaseIterable {
     case invalidUrl
     case connectFailed
+    /// The link asks for a newer Spora than this one: this app needs an
+    /// update.
+    case appOutdated
+    /// The sharer answered and runs an older Spora than the link lets it:
+    /// the app on the sharing device needs an update, and trying again does
+    /// not help.
+    case sharerOutdated
     case shareFailed
     /// The service that holds the device identity is not up.
     case shareUnavailable
@@ -35,6 +42,8 @@ public enum SporaError: Error, Equatable, Sendable, Codable, CaseIterable {
         switch self {
         case .invalidUrl: return "error_invalid_url"
         case .connectFailed: return "error_connect_failed"
+        case .appOutdated: return "error_app_outdated"
+        case .sharerOutdated: return "error_sharer_outdated"
         case .shareFailed: return "error_share_failed"
         case .shareUnavailable: return "error_share_unavailable"
         case .shareLinkLost: return "error_share_link_lost"
@@ -63,6 +72,8 @@ public enum SporaError: Error, Equatable, Sendable, Codable, CaseIterable {
         switch token?.uppercased() {
         case "INVALID_URL": self = .invalidUrl
         case "CONNECT_FAILED": self = .connectFailed
+        case "APP_OUTDATED": self = .appOutdated
+        case "SHARER_OUTDATED": self = .sharerOutdated
         case "SHARE_FAILED": self = .shareFailed
         case "SHARE_UNAVAILABLE": self = .shareUnavailable
         case "SHARE_LINK_LOST": self = .shareLinkLost
@@ -78,7 +89,8 @@ public enum SporaError: Error, Equatable, Sendable, Codable, CaseIterable {
     }
 
     /// Map a raw FFI error into the user vocabulary (Android `toUserError`).
-    /// `ConnectError.InvalidUrl` → invalid link; other connect errors →
+    /// `ConnectError.InvalidUrl` → invalid link; a link from a newer Spora →
+    /// update this app; an outdated sharer → update there; other connect errors →
     /// couldn't-connect; a share under a lost identity → make a new link; the
     /// service down → unavailable; no relay advice → no Spora relays; other
     /// share errors → couldn't-start-sharing.
@@ -86,6 +98,10 @@ public enum SporaError: Error, Equatable, Sendable, Codable, CaseIterable {
         switch error {
         case ConnectError.InvalidUrl:
             return .invalidUrl
+        case ConnectError.AppOutdated:
+            return .appOutdated
+        case ConnectError.SharerOutdated:
+            return .sharerOutdated
         case is ConnectError:
             return .connectFailed
         case ShareError.IdentityMismatch:

@@ -71,6 +71,8 @@ final class ServiceTests: XCTestCase {
         XCTAssertEqual(SporaError.from(ShareError.NoRelayAdvice), .noSporaRelays)
         XCTAssertEqual(SporaError.from(ShareError.Generic("x")), .shareFailed)
         XCTAssertEqual(SporaError.from(ConnectError.InvalidUrl), .invalidUrl)
+        XCTAssertEqual(SporaError.from(ConnectError.AppOutdated), .appOutdated)
+        XCTAssertEqual(SporaError.from(ConnectError.SharerOutdated), .sharerOutdated)
         XCTAssertEqual(SporaError.from(ConnectError.Generic("x")), .connectFailed)
         for e in SporaError.allCases {
             XCTAssertEqual(SporaError(messageKey: e.messageKey), e)

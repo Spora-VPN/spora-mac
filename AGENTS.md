@@ -288,7 +288,11 @@ relays and the diagnostics; the app wires it up. Android's AGENTS.md ("Relays an
   `ConnectCanceller` that `stopTunnel` cancels, and a dial that returns a handle after the stop
   all the same is disconnected at once, never adopted (`current`). The dup'd utun descriptor
   is the core's only once a handle comes back: on every error, a cancel included, the provider
-  closes it.
+  closes it. Two failures that only a newer Spora settles have cases of their own
+  (`SporaError.from`, by the core's error type, never its text): `ConnectError.AppOutdated` →
+  `.appOutdated` (the link was made by a newer Spora than this app: update the app) and
+  `ConnectError.SharerOutdated` → `.sharerOutdated` (the sharing device runs an older one:
+  ask them to update). The state harness takes them as `err=APP_OUTDATED|SHARER_OUTDATED`.
 - **The tunnel's status in the app** (`AppController.handleTunnelStatus`): the app follows
   `NEVPNStatus`, and logs every status it gets. A tunnel coming up (`connecting`, `connected`)
   is the saved connection whose link the VPN configuration carries, whatever was reported
