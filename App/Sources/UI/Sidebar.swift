@@ -199,7 +199,7 @@ struct AggregateStatusBlock: View {
         switch up {
         case let .sharing(names):
             let text = names.count <= 2
-                ? Lf("st_sharing_names", names.map(upper).joined(separator: ", "))
+                ? Lf("st_sharing_names", listed(names.map(upper)))
                 : Lf("st_sharing_count", names.count)
             StatusLine(dot: .active, text: "↑ " + text, color: SporaColor.successText)
         case .starting:

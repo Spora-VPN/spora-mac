@@ -62,7 +62,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
         guard !names.isEmpty else {
             center.removeDeliveredNotifications(withIdentifiers: [ID.sharing]); return
         }
-        let c = content(L("notif_sharing_title"), Lf("notif_sharing_body", names.map { "«\($0)»" }.joined(separator: ", ")))
+        let c = content(L("notif_sharing_title"), Lf("notif_sharing_body", listed(names, inQuotes: true)))
         c.categoryIdentifier = Category.sharing
         post(ID.sharing, c)
 #endif
@@ -73,7 +73,7 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
     /// until it is opened again. Tapping it opens the app, which resumes.
     func sharingPaused(names: [String]) {
         let body = names.count == 1
-            ? Lf("notif_paused_body_one", "«\(names[0])»")
+            ? Lf("notif_paused_body_one", quoted(names[0]))
             : L("notif_paused_body_many")
         post(ID.paused, content(L("notif_paused_title"), body))
     }
@@ -85,11 +85,11 @@ final class NotificationManager: NSObject, UNUserNotificationCenterDelegate {
 #endif
 
     func connected(name: String) {
-        post(ID.connected, content(L("notif_connected_title"), Lf("notif_connected_body", "«\(name)»")))
+        post(ID.connected, content(L("notif_connected_title"), Lf("notif_connected_body", quoted(name))))
     }
 
     func connectionLost(useId: String, name: String) {
-        let c = content(L("notif_lost_title"), Lf("notif_lost_body", "«\(name)»"))
+        let c = content(L("notif_lost_title"), Lf("notif_lost_body", quoted(name)))
         c.categoryIdentifier = Category.connectError
         c.userInfo = ["useId": useId]
         post(ID.lost(useId), c) // stable id → persists, replaces a prior one

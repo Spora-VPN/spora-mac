@@ -45,7 +45,7 @@ public struct StatusLine: View {
                 Text(text).sporaType(.status).foregroundStyle(color)
                     .lineLimit(1).truncationMode(.tail)
             } else {
-                Text(text).font(SporaFont.sans(11.5)).lineSpacing(1.5).foregroundStyle(color)
+                Text(text).font(SporaFont.sans(11.5)).lineSpacing(SporaScript.lineSpacing(1.5, size: 11.5)).foregroundStyle(color)
                     .fixedSize(horizontal: false, vertical: true)
             }
             if let meta {

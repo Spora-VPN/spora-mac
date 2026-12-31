@@ -418,9 +418,19 @@ the app, and a bug report goes out through Mail and through the share sheet.
   design docs (`.local/docs/`: the ADRs) and the designs (`.local/design/`: the canvas, the
   `_ds/` design-system sync, the logo and icon sources) live there too; a fresh clone has
   none of them. The app's own copies (`App/Resources/Assets.xcassets`) stay in git.
-- Every user-facing string via String Catalogs, locales en/ru/be, updated together.
+- Every user-facing string via String Catalogs, locales en/ru/be/es/ar, updated together.
   Micro-labels/statuses/buttons are ALREADY-UPPERCASE in source. `SPORA` literal is hardcoded,
-  never localized. Guillemets « » around connection names in prose. No emoji.
+  never localized. Guillemets « » around connection names in prose (`quoted`). No emoji. Words of
+  the system (System Settings, Network Extensions, Allow) are the ones macOS and iOS show in
+  that language, from their own string tables.
+- Arabic is right to left and in IBM Plex Sans Arabic (`SporaScript`, `SporaFont`; Plex Mono has
+  no Arabic and stays for data). Its letters join, so letter-spacing goes through
+  `SporaScript.tracking`, and words in the mono face (labels, statuses, dates) through
+  `SporaFont.label`, never `.mono`. Links, addresses, IDs and versions get `leftToRightValue()`
+  (`InputField`: `mono` or `leftToRight`); names inside a sentence `quoted`, `isolated` or
+  `listed`; a label that leads somewhere `onward`. `SporaIcon` mirrors the arrows and chevrons,
+  the activity strip never mirrors. On the Mac, `LayoutDirection` turns the window right to left
+  when only the app, not the system, is in Arabic.
 - Design system invariants: light theme only; no shadows on cards; no gradients/blur;
   squared toggle; underline inputs; shape-coded status (● active ○ pending ◆ error, dashed =
   waiting-on-a-person); orange = act only, never errors; the activity strip (the design's

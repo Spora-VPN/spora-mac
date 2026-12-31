@@ -12,7 +12,7 @@ FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 Bundled third-party components
 
-- IBM Plex Sans and IBM Plex Mono, by IBM Corp., under the SIL Open Font
+- IBM Plex Sans, IBM Plex Sans Arabic and IBM Plex Mono, by IBM Corp., under the SIL Open Font
   License 1.1 (App/Resources/Fonts/OFL.txt), copied into the app's
   Resources/Fonts together with that license.
 - The Spora core (https://github.com/Spora-VPN/spora, GPL-3.0), linked into

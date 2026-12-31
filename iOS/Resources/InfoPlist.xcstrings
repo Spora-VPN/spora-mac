@@ -21,6 +21,18 @@
             "state": "translated",
             "value": "Spora звяртаецца да рэтранслятараў і прылад у вашай сетцы, калі спасылка вядзе да адной з іх."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora se comunica con repetidores y dispositivos de tu propia red cuando un enlace apunta a uno de ellos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتصل Spora بالمُرحِّلات والأجهزة الموجودة على شبكتك عندما يشير رابط إلى أحدها."
+          }
         }
       }
     }

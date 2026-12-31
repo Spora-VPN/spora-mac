@@ -37,7 +37,7 @@ struct EmptyState: View {
             Spacer()
             SporaLogoIcon(height: 46).opacity(0.9)
             Text(L("empty_title"))
-                .font(SporaFont.sans(22, .semibold)).tracking(-0.3)
+                .font(SporaFont.sans(22, .semibold)).tracking(SporaScript.tracking(-0.3))
                 .foregroundStyle(SporaColor.textPrimary)
                 .multilineTextAlignment(.center)
                 .padding(.top, 18)
@@ -114,7 +114,7 @@ struct ConnectionDetail: View {
 
     private var breadcrumb: String {
         let section = role == .share ? L("section_my_shares") : L("section_connections")
-        return "\(section) / \(upper(name))"
+        return "\(section) / \(isolated(upper(name)))"
     }
 
     // Status header line, with a ticking session clock when active.
@@ -129,7 +129,7 @@ struct ConnectionDetail: View {
             DetailStatus(dot: .active, text: "↓ " + L("st_connected"), color: SporaColor.successText,
                          since: model.useConnectedAt)
         case (.use, .pending):
-            DetailStatus(dot: .pending, text: "↓ " + Lf("st_connecting_via", "«\(upper(name))»"), color: SporaColor.pendingText)
+            DetailStatus(dot: .pending, text: "↓ " + Lf("st_connecting_via", quoted(upper(name))), color: SporaColor.pendingText)
         case (_, .error(let e)):
             DetailStatus(dot: .error, text: L(e.messageKey), color: SporaColor.error, mono: false)
         default:
@@ -145,6 +145,7 @@ struct ConnectionDetail: View {
                 HStack(spacing: 8) {
                     Text(url).sporaType(.data).foregroundStyle(SporaColor.textPrimary)
                         .lineLimit(1).truncationMode(.middle)
+                        .leftToRightValue()
                     Button { controller.copy(url) } label: {
                         SporaIcon(.copy, size: 14).foregroundStyle(SporaColor.textMuted)
                     }.buttonStyle(.plain)
@@ -152,12 +153,12 @@ struct ConnectionDetail: View {
             }
             Divider().overlay(SporaColor.borderDivider)
             infoRow(L("label_created")) {
-                Text(Fmt.date(createdAt)).sporaType(.data).foregroundStyle(SporaColor.textPrimary)
+                Text(Fmt.date(createdAt)).sporaType(.date).foregroundStyle(SporaColor.textPrimary)
             }
             if isActive {
                 Divider().overlay(SporaColor.borderDivider)
                 infoRow(L("label_last_activity")) {
-                    Text(Fmt.date(createdAt)).sporaType(.data).foregroundStyle(SporaColor.textPrimary)
+                    Text(Fmt.date(createdAt)).sporaType(.date).foregroundStyle(SporaColor.textPrimary)
                 }
             }
         }
@@ -220,7 +221,7 @@ struct ConnectionDetail: View {
         switch (role, toggleOn) {
         case (.share, true): return L("share_toggle_on_body")
         case (.share, false): return L("share_toggle_off_body")
-        case (.use, true): return Lf("use_connected_body", "«\(name)»")
+        case (.use, true): return Lf("use_connected_body", quoted(name))
         case (.use, false): return L("use_off_body")
         }
     }
@@ -313,7 +314,7 @@ struct RetryRow: View {
     let action: () -> Void
     var body: some View {
         Button(action: action) {
-            MicroLabel(title + " →", color: SporaColor.textPrimary)
+            MicroLabel(onward(title), color: SporaColor.textPrimary)
         }.buttonStyle(.plain)
     }
 }

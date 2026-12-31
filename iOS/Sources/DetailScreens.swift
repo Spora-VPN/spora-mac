@@ -28,7 +28,7 @@ struct UseDetailScreen: View {
             VStack(alignment: .leading, spacing: 14) {
                 ToggleRow(on: isOn,
                           title: L(isOn ? "use_connected_title" : "use_off_title"),
-                          message: isOn ? Lf("use_connected_body", "«\(name)»") : L("use_off_body")) {
+                          message: isOn ? Lf("use_connected_body", quoted(name)) : L("use_off_body")) {
                     controller.toggleUse(id)
                 }
                 if state == .active {
@@ -46,7 +46,7 @@ struct UseDetailScreen: View {
                 }
                 Divider().overlay(SporaColor.borderDivider)
                 DetailRow(label: L("label_created")) {
-                    Text(Fmt.date(use?.createdAt ?? .distantPast)).sporaType(.data)
+                    Text(Fmt.date(use?.createdAt ?? .distantPast)).sporaType(.date)
                         .foregroundStyle(SporaColor.textPrimary)
                 }
             }
@@ -68,7 +68,7 @@ struct UseDetailScreen: View {
             DetailStatus(dot: .active, text: "↓ " + L("st_connected"), color: SporaColor.successText,
                          since: model.useConnectedAt)
         case .pending:
-            DetailStatus(dot: .pending, text: "↓ " + Lf("st_connecting_via", "«\(upper(name))»"),
+            DetailStatus(dot: .pending, text: "↓ " + Lf("st_connecting_via", quoted(upper(name))),
                          color: SporaColor.pendingText)
         case .error(let e):
             DetailStatus(dot: .error, text: L(e.messageKey), color: SporaColor.error, mono: false)
@@ -123,7 +123,7 @@ struct ShareDetailScreen: View {
                 DetailRow(label: L("label_link")) { LinkValue(url: url ?? "spora.to/s/··········") }
                 Divider().overlay(SporaColor.borderDivider)
                 DetailRow(label: L("label_created")) {
-                    Text(Fmt.date(share?.createdAt ?? .distantPast)).sporaType(.data)
+                    Text(Fmt.date(share?.createdAt ?? .distantPast)).sporaType(.date)
                         .foregroundStyle(SporaColor.textPrimary)
                 }
             }
@@ -212,6 +212,7 @@ struct LinkValue: View {
                 Text(url.replacingOccurrences(of: "https://", with: ""))
                     .sporaType(.data).foregroundStyle(SporaColor.textPrimary)
                     .lineLimit(1).truncationMode(.middle)
+                    .leftToRightValue()
                 SporaIcon(.copy, size: 14).foregroundStyle(SporaColor.textMuted)
             }
             .frame(minHeight: 44)

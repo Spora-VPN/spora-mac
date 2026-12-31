@@ -336,6 +336,7 @@ enum DebugController {
             let size = NSSize(width: 280, height: max(fitting.height, 120))
             let window = NSWindow(contentRect: NSRect(origin: NSPoint(x: -2000, y: -2000), size: size),
                                   styleMask: [.borderless], backing: .buffered, defer: false)
+            window.isReleasedWhenClosed = false // ARC releases it
             window.contentView = hosting
             hosting.frame = NSRect(origin: .zero, size: size)
             hosting.layoutSubtreeIfNeeded()

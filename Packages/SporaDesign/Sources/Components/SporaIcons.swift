@@ -5,7 +5,8 @@ import SwiftUI
 /// The design SVGs are line-only strokes with `stroke=currentColor`; they are
 /// reproduced here as SwiftUI `Path`s so they tint with `foregroundStyle` and
 /// stay crisp at any size. Direction is semantic: ↑ share (give), ↓ use
-/// (receive).
+/// (receive). The glyphs that point forward or back mirror in a right-to-left
+/// layout; the others do not.
 public struct SporaIcon: View {
     public enum Glyph {
         case plus            // add / create
@@ -26,6 +27,7 @@ public struct SporaIcon: View {
     private let glyph: Glyph
     private let size: CGFloat
     private let strokeWidth: CGFloat
+    @Environment(\.layoutDirection) private var layoutDirection
 
     public init(_ glyph: Glyph, size: CGFloat = 16, strokeWidth: CGFloat? = nil) {
         self.glyph = glyph
@@ -40,10 +42,24 @@ public struct SporaIcon: View {
         }
     }
 
+    /// Points along the reading direction (forward, back, out).
+    private var isDirectional: Bool {
+        switch glyph {
+        case .arrowRight, .chevronRight, .chevronLeft, .external: return true
+        default: return false
+        }
+    }
+
     public var body: some View {
+        drawing.scaleEffect(x: isDirectional && layoutDirection == .rightToLeft ? -1 : 1)
+    }
+
+    @ViewBuilder private var drawing: some View {
         // Bespoke copy glyph has a rounded corner (an arc); draw it explicitly.
         if case .copy = glyph {
             CopyGlyph(size: size, strokeWidth: strokeWidth)
+                // Its offset would mirror and its path would not
+                .environment(\.layoutDirection, .leftToRight)
         } else {
             SVGLineShape(pathData: Self.data(glyph))
                 .stroke(style: StrokeStyle(lineWidth: strokeWidth, lineCap: .round, lineJoin: .round))

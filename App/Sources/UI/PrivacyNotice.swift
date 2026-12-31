@@ -27,7 +27,7 @@ enum PrivacyNotice {
     /// spora.to's privacy policy in the language the app is shown in.
     static var policyURL: URL {
         let shown = Bundle.main.preferredLocalizations.first ?? "en"
-        let lang = ["ru", "be"].first { shown.hasPrefix($0) } ?? "en"
+        let lang = ["ru", "be", "es", "ar"].first { shown.hasPrefix($0) } ?? "en"
         return URL(string: "https://spora.to/\(lang)/privacy/")!
     }
 
@@ -64,7 +64,7 @@ struct PrivacyNoticePoints: View {
             ForEach(PrivacyNotice.points, id: \.title) { point in
                 (Text(L(point.title)).font(SporaFont.sans(size, .semibold)).foregroundColor(SporaColor.textPrimary)
                     + Text(" " + L(point.body)).font(SporaFont.sans(size)).foregroundColor(SporaColor.textMuted))
-                    .lineSpacing(large ? 3.5 : 2.5)
+                    .lineSpacing(SporaScript.isArabic ? 0.5 : large ? 3.5 : 2.5)
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
@@ -111,6 +111,7 @@ struct PrivacySettingsPage: View {
                             .foregroundStyle(SporaColor.textPrimary)
                         Text(PrivacyNotice.policyURL.absoluteString.replacingOccurrences(of: "https://", with: ""))
                             .sporaType(.data).foregroundStyle(SporaColor.textMuted)
+                            .leftToRightValue()
                     }
                     Spacer(minLength: 0)
                     SporaIcon(.external, size: 16).foregroundStyle(SporaColor.textMuted)

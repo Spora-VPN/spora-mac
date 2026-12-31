@@ -126,10 +126,10 @@ struct HomeStatus: View {
         VStack(alignment: .leading, spacing: 5) {
             switch status.down {
             case .connected(let label):
-                StatusLine(dot: .active, text: "↓ " + L("st_connected") + " — " + upper(label),
+                StatusLine(dot: .active, text: "↓ " + Lf("st_connected_to", isolated(upper(label))),
                            color: SporaColor.successText)
             case .connecting(let label):
-                StatusLine(dot: .pending, text: "↓ " + Lf("st_connecting_via", "«\(upper(label))»"),
+                StatusLine(dot: .pending, text: "↓ " + Lf("st_connecting_via", quoted(upper(label))),
                            color: SporaColor.pendingText)
             case .none: EmptyView()
             }

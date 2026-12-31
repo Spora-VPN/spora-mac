@@ -21,6 +21,18 @@
             "state": "translated",
             "value": "Накіроўвае трафік гэтага Mac праз падключэнне Spora, якое вы ўключаеце."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lleva el tráfico de este Mac a través de la conexión de Spora que actives."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ينقل حركة البيانات من جهاز Mac هذا عبر اتصال Spora الذي تفعّله."
+          }
         }
       }
     }

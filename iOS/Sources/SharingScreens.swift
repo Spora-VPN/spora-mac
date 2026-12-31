@@ -106,6 +106,7 @@ struct NewShareScreen: View {
             Text(url.replacingOccurrences(of: "https://", with: ""))
                 .font(SporaFont.mono(15, .medium)).foregroundStyle(SporaColor.textPrimary)
                 .lineLimit(1).truncationMode(.middle)
+                .leftToRightValue()
             Spacer()
             SporaIcon(.copy, size: 16).foregroundStyle(SporaColor.textMuted)
         }
@@ -121,7 +122,7 @@ struct ActionLabel: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Text(title).font(SporaFont.sans(15, .semibold)).tracking(0.8)
+            Text(title).font(SporaFont.sans(15, .semibold)).tracking(SporaScript.tracking(0.8))
             Spacer(minLength: 0)
             SporaIcon(.arrowRight, size: 18)
         }
@@ -167,7 +168,7 @@ struct SharingLiveScreen: View {
                 StatusLine(dot: .active, text: "↑ " + L("st_sharing_keep_open"), color: SporaColor.successText)
                     .padding(.top, 14)
             }
-            Text(running.map(\.label).joined(separator: ", "))
+            Text(listed(running.map(\.label)))
                 .sporaType(.displayLarge).foregroundStyle(SporaColor.textPrimary)
                 .lineLimit(3).minimumScaleFactor(0.7)
                 .fixedSize(horizontal: false, vertical: true)
@@ -209,7 +210,10 @@ struct SharingLiveScreen: View {
                 Text("↑ " + L("st_sharing")).sporaType(.status)
                 if let since {
                     TimelineView(.periodic(from: .now, by: 1)) { ctx in
-                        Text("· " + Fmt.elapsed(since: since, now: ctx.date)).sporaType(.status)
+                        // Digits set no direction: the mark keeps the dot
+                        // between the two in Arabic.
+                        Text((SporaScript.isArabic ? "\u{200F}" : "") + "· "
+                             + Fmt.elapsed(since: since, now: ctx.date)).sporaType(.status)
                     }
                 }
             }

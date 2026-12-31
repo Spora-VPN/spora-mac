@@ -11,10 +11,14 @@ public struct InputField: View {
     private let error: String?
     private let multiline: Bool
     private let mono: Bool
+    private let leftToRight: Bool
+    @Environment(\.layoutDirection) private var layoutDirection
 
     /// - Parameters:
     ///   - multiline: grows downward as the text wraps (a message body).
-    ///   - mono: data entry (addresses, tokens) in the mono face.
+    ///   - mono: data entry (addresses, tokens) in the mono face, left to right.
+    ///   - leftToRight: what is entered reads left to right in every language
+    ///     (a link).
     public init(
         label: String? = nil,
         placeholder: String = "",
@@ -22,7 +26,8 @@ public struct InputField: View {
         helper: String? = nil,
         error: String? = nil,
         multiline: Bool = false,
-        mono: Bool = false
+        mono: Bool = false,
+        leftToRight: Bool = false
     ) {
         self.label = label
         self.placeholder = placeholder
@@ -31,6 +36,7 @@ public struct InputField: View {
         self.error = error
         self.multiline = multiline
         self.mono = mono
+        self.leftToRight = mono || leftToRight
     }
 
     public var body: some View {
@@ -38,9 +44,9 @@ public struct InputField: View {
             if let label {
                 Text(label).sporaType(.micro).foregroundStyle(SporaColor.textMuted)
             }
-            field
+            directedField
                 .textFieldStyle(.plain)
-                .font(mono ? SporaFont.mono(16) : SporaFont.sans(multiline ? 15 : 21))
+                .font(fieldFont)
                 .foregroundStyle(SporaColor.textPrimary)
                 .tint(SporaColor.primary)
                 .padding(.top, 8)
@@ -60,11 +66,30 @@ public struct InputField: View {
                 .padding(.top, 8)
             } else if let helper {
                 Text(helper)
-                    .font(SporaFont.sans(11)).lineSpacing(2)
+                    .font(SporaFont.sans(11)).lineSpacing(SporaScript.lineSpacing(2, size: 11))
                     .foregroundStyle(SporaColor.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
                     .padding(.top, 8)
             }
+        }
+    }
+
+    private var fieldFont: Font {
+        // The mono face has no Arabic, which a placeholder can be
+        let isArabicPlaceholder = SporaScript.isArabic && text.isEmpty
+            && placeholder.unicodeScalars.contains { (0x0600...0x06FF).contains($0.value) }
+        if mono { return isArabicPlaceholder ? SporaFont.sans(16) : SporaFont.mono(16) }
+        if leftToRight { return SporaFont.latin(21) }
+        return SporaFont.sans(multiline ? 15 : 21)
+    }
+
+    /// In a right-to-left layout a link or an address keeps its own direction
+    /// and starts under its label, at the right.
+    @ViewBuilder private var directedField: some View {
+        if leftToRight && layoutDirection == .rightToLeft {
+            field.multilineTextAlignment(.trailing).leftToRightValue()
+        } else {
+            field
         }
     }
 

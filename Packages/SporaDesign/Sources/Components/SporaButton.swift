@@ -66,7 +66,7 @@ public struct SporaButton: View {
     private func row(bg: Color, fg: Color, radius: CGFloat, padV: CGFloat, padH: CGFloat,
                      font: Font, tracking: CGFloat, shadow: Bool) -> some View {
         HStack(spacing: 12) {
-            Text(title).font(font).tracking(tracking)
+            Text(title).font(font).tracking(SporaScript.tracking(tracking))
             if fullWidth { Spacer(minLength: 0) }
             if trailingArrow { SporaIcon(.arrowRight, size: 18) }
         }

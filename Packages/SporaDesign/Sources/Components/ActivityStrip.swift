@@ -10,6 +10,9 @@ import SwiftUI
 /// three heights. Fewer than `bars` (before the first reading) are the
 /// newest, the rest idle, so the strip keeps its shape. As many bars as
 /// fit are drawn, the newest of them: a narrow pane drops the oldest.
+///
+/// Time runs left to right in every language; a right-to-left layout only
+/// starts the strip at the right edge, where the text starts.
 public struct ActivityStrip: View {
     private let levels: [UInt8]
     private let bars: Int
@@ -44,8 +47,10 @@ public struct ActivityStrip: View {
         Canvas { ctx, size in
             let step = barWidth + gap
             let shown = min(bars, Int((size.width + gap) / step))
+            let start = ctx.environment.layoutDirection == .rightToLeft
+                ? size.width - (CGFloat(shown) * step - gap) : 0
             for i in 0..<max(shown, 0) {
-                let x = CGFloat(i) * step
+                let x = start + CGFloat(i) * step
                 let level = level(at: i + (bars - shown))
                 guard level > 0 else {
                     let dot = CGRect(x: x, y: size.height - barWidth, width: barWidth, height: barWidth)

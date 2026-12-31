@@ -41,7 +41,7 @@ public struct ActionCard: View {
         VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 9) {
                 Text(eyebrow)
-                    .font(SporaFont.mono(10, .medium)).tracking(1.6)
+                    .font(SporaFont.label(10, .medium)).tracking(SporaScript.tracking(1.6))
                     .foregroundStyle(SporaColor.onActionMicro)
                 Text(title)
                     .sporaType(.display)
@@ -53,7 +53,7 @@ public struct ActionCard: View {
             HStack(alignment: .bottom, spacing: 12) {
                 if let subtitle {
                     Text(subtitle)
-                        .font(SporaFont.sans(12.5)).lineSpacing(3)
+                        .font(SporaFont.sans(12.5)).lineSpacing(SporaScript.lineSpacing(3, size: 12.5))
                         .foregroundStyle(SporaColor.onActionTitle.opacity(0.85))
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -74,7 +74,7 @@ public struct ActionCard: View {
             VStack(alignment: .leading, spacing: 6) {
                 Text(eyebrow).sporaType(.micro).foregroundStyle(SporaColor.textMuted)
                 Text(title)
-                    .font(SporaFont.sans(19, .semibold)).tracking(-0.2)
+                    .font(SporaFont.sans(19, .semibold)).tracking(SporaScript.tracking(-0.2))
                     .foregroundStyle(SporaColor.textPrimary)
                 if let subtitle {
                     Text(subtitle).sporaType(.bodySmall).foregroundStyle(SporaColor.textMuted)
@@ -97,7 +97,7 @@ public struct ActionCard: View {
     private func circleArrow(color: Color) -> some View {
         SporaIcon(.arrowRight, size: 16)
             .foregroundStyle(color)
-            .rotationEffect(.degrees(-45))
+            .rotationEffect(.degrees(-45)) // mirrored with the layout, as the arrow is
             .frame(width: 40, height: 40)
             .overlay(Circle().strokeBorder(color, lineWidth: 1.5))
     }

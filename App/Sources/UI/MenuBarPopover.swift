@@ -136,7 +136,7 @@ struct MenuBarPopover: View {
         HStack(alignment: .top, spacing: 10) {
             HStack(spacing: 8) {
                 SporaMark(.ink, height: 16)
-                Text("SPORA").font(SporaFont.sans(11, .bold)).tracking(2.2).foregroundStyle(SporaColor.textPrimary)
+                Text("SPORA").font(SporaFont.latin(11, .bold)).tracking(2.2).foregroundStyle(SporaColor.textPrimary)
             }
             Spacer(minLength: 0)
             CompactAggregateStatus()
@@ -272,7 +272,7 @@ struct PopoverRow: View {
                     }
                     controller.retry(Selection(id: id, role: role))
                 } label: {
-                    MicroLabel(L(e == .shareLinkLost ? "share_new_link" : "retry") + " →", color: SporaColor.textPrimary)
+                    MicroLabel(onward(L(e == .shareLinkLost ? "share_new_link" : "retry")), color: SporaColor.textPrimary)
                 }.buttonStyle(.plain)
             }
         case (_, .waiting):

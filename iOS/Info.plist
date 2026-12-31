@@ -52,6 +52,9 @@
 		<string>Fonts/IBMPlexMono-Regular.ttf</string>
 		<string>Fonts/IBMPlexMono-Medium.ttf</string>
 		<string>Fonts/IBMPlexMono-SemiBold.ttf</string>
+		<string>Fonts/IBMPlexSansArabic-Regular.ttf</string>
+		<string>Fonts/IBMPlexSansArabic-Medium.ttf</string>
+		<string>Fonts/IBMPlexSansArabic-SemiBold.ttf</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>

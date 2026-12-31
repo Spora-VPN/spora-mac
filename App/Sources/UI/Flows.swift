@@ -42,11 +42,11 @@ struct CreateShareView: View {
                 HStack(spacing: 22) {
                     if error.opensRelaySettings {
                         Button { controller.openRelaySettings() } label: {
-                            MicroLabel(L("action_open_settings") + " →", color: SporaColor.textPrimary)
+                            MicroLabel(onward(L("action_open_settings")), color: SporaColor.textPrimary)
                         }.buttonStyle(.plain)
                     }
                     Button { controller.retryCreateShare() } label: {
-                        MicroLabel(L("retry") + " →", color: SporaColor.textPrimary)
+                        MicroLabel(onward(L("retry")), color: SporaColor.textPrimary)
                     }.buttonStyle(.plain)
                 }
                 .padding(.top, 12)
@@ -56,6 +56,7 @@ struct CreateShareView: View {
             }
             HStack {
                 Text("spora.to/s/··········").font(SporaFont.mono(15, .medium)).foregroundStyle(SporaColor.textMuted)
+                    .leftToRightValue()
                 Spacer()
                 SporaIcon(.copy, size: 16).foregroundStyle(SporaColor.textMuted)
             }
@@ -87,6 +88,7 @@ struct CreateShareView: View {
             HStack {
                 Text(draft.url).font(SporaFont.mono(15, .medium)).foregroundStyle(SporaColor.textPrimary)
                     .lineLimit(1).truncationMode(.middle)
+                    .leftToRightValue()
                 Spacer()
                 SporaIcon(.copy, size: 16).foregroundStyle(SporaColor.textMuted)
             }
@@ -139,7 +141,7 @@ struct SaveConnectionSheet: View {
         VStack(alignment: .leading, spacing: 0) {
             MicroLabel(L("sheet_new_connection"))
             InputField(label: L("sheet_url_label"), placeholder: L("use_modal_url_placeholder"),
-                       text: $url, error: showError ? L("sheet_url_error") : nil)
+                       text: $url, error: showError ? L("sheet_url_error") : nil, leftToRight: true)
                 .padding(.top, 18)
             InputField(label: L("sheet_name_label"), placeholder: L("sheet_name_placeholder"),
                        text: $label, helper: L("sheet_name_helper"))

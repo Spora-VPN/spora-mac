@@ -10,6 +10,7 @@ struct SporaApp: App {
     @StateObject private var controller: AppController
 
     init() {
+        LayoutDirection.followAppLanguage()
         // Before anything logs: the diagnostic log file, and crash capture
         SporaKit.initLogging()
         CrashCapture.install()
@@ -78,6 +79,22 @@ struct SporaApp: App {
         default:
             break
         }
+    }
+}
+
+/// macOS lays an app out right to left only when the system's own language is
+/// written so. Spora in Arabic on a Mac in another language (System Settings ›
+/// Language & Region › Applications) gets Arabic text in a left-to-right
+/// window, so the direction is set here, for this launch only.
+enum LayoutDirection {
+    /// Takes effect before anything asks AppKit for the direction.
+    static func followAppLanguage() {
+        guard SporaScript.isArabic else { return }
+        let defaults = UserDefaults.standard
+        var launch = defaults.volatileDomain(forName: UserDefaults.argumentDomain)
+        launch["AppleTextDirection"] = true
+        defaults.removeVolatileDomain(forName: UserDefaults.argumentDomain)
+        defaults.setVolatileDomain(launch, forName: UserDefaults.argumentDomain)
     }
 }
 

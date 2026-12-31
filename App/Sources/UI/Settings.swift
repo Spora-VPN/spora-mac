@@ -270,6 +270,7 @@ private struct OwnRelayRow: View {
                 VStack(alignment: .leading, spacing: 5) {
                     Text(relay.endpoint).font(SporaFont.mono(12.5, .medium)).foregroundStyle(SporaColor.textPrimary)
                         .lineLimit(2).truncationMode(.middle)
+                        .leftToRightValue()
                     MicroLabel(L(relay.token != nil ? "settings_relay_token_set" : "settings_relay_no_token"))
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -355,7 +356,8 @@ struct TelemetrySettingsPage: View {
             if let status, status.uploadEnabled || status.lastUploadUnixMs != nil {
                 DataField(label: L("diagnostics_last_upload_label"),
                           value: status.lastUploadUnixMs.map { Fmt.dateTime(unixMs: $0) }
-                            ?? L("diagnostics_last_upload_never"))
+                            ?? L("diagnostics_last_upload_never"),
+                          isText: true)
                     .padding(.top, 18)
             }
         }
@@ -391,13 +393,22 @@ struct DataField: View {
     let label: String
     let value: String
     var helper: String? = nil
+    /// Words (a date), which read as the language does, rather than data.
+    var isText = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             MicroLabel(label)
-            Text(value).font(SporaFont.mono(12.5, .medium)).foregroundStyle(SporaColor.textPrimary)
-                .textSelection(.enabled)
-                .padding(.top, 6)
+            Group {
+                if isText {
+                    Text(value).font(SporaFont.label(12.5, .medium))
+                } else {
+                    Text(value).font(SporaFont.mono(12.5, .medium)).leftToRightValue()
+                }
+            }
+            .foregroundStyle(SporaColor.textPrimary)
+            .textSelection(.enabled)
+            .padding(.top, 6)
             if let helper {
                 Text(helper).sporaType(.bodySmall).foregroundStyle(SporaColor.textMuted).padding(.top, 4)
             }
@@ -485,6 +496,7 @@ struct RemoveRelaySheet: View {
                 .padding(.top, 8)
             if let relay = service.relaySettings.own[safe: index] {
                 Text(relay.endpoint).font(SporaFont.mono(12.5, .medium)).foregroundStyle(SporaColor.textPrimary)
+                    .leftToRightValue()
                     .padding(.top, 10)
             }
             Text(L("settings_relay_remove_message")).sporaType(.body).foregroundStyle(SporaColor.textMuted)

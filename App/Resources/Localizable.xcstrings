@@ -21,6 +21,18 @@
             "state": "translated",
             "value": "МАЕ РАЗДАЧЫ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MIS ENLACES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركاتي"
+          }
         }
       }
     },
@@ -43,6 +55,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ПАДКЛЮЧЭННІ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONEXIONES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاتصالات"
           }
         }
       }
@@ -67,6 +91,18 @@
             "state": "translated",
             "value": "Пакуль пуста."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay nada."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء بعد."
+          }
         }
       }
     },
@@ -89,6 +125,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "АФЛАЙН"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIN CONEXIÓN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متصل"
           }
         }
       }
@@ -113,6 +161,53 @@
             "state": "translated",
             "value": "ПАДКЛЮЧАНА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONECTADO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متصل"
+          }
+        }
+      }
+    },
+    "st_connected_to": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONNECTED — %@"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПОДКЛЮЧЕНО — %@"
+          }
+        },
+        "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ПАДКЛЮЧАНА — %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONECTADO: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متصل: %@"
+          }
         }
       }
     },
@@ -135,6 +230,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ПАДКЛЮЧАЕМ…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONECTANDO…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ الاتصال…"
           }
         }
       }
@@ -159,6 +266,18 @@
             "state": "translated",
             "value": "ПАДКЛЮЧАЕМ ПРАЗ %@…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONECTANDO A TRAVÉS DE %@…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ الاتصال عبر %@…"
+          }
         }
       }
     },
@@ -181,6 +300,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ДЗЯЛЮСЯ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPARTIENDO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة جارية"
           }
         }
       }
@@ -205,6 +336,18 @@
             "state": "translated",
             "value": "ЗАПУСКАЕМ…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "INICIANDO…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ البدء…"
+          }
         }
       }
     },
@@ -227,6 +370,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НЕАКТЫЎНА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "INACTIVO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير نشط"
           }
         }
       }
@@ -251,6 +406,18 @@
             "state": "translated",
             "value": "ДЗЯЛЮСЯ — %@"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPARTIENDO: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة جارية: %@"
+          }
         }
       }
     },
@@ -273,6 +440,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ДЗЯЛЮСЯ — %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPARTIENDO: %lld"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة جارية: %lld"
           }
         }
       }
@@ -297,6 +476,18 @@
             "state": "translated",
             "value": "Падзяліцца інтэрнэтам"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte tu internet"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شارك الإنترنت لديك"
+          }
         }
       }
     },
@@ -319,6 +510,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падключыцца праз сябра"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conéctate a través de un amigo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل عبر صديق"
           }
         }
       }
@@ -343,6 +546,18 @@
             "state": "translated",
             "value": "Тут будуць вашы падключэнні"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus conexiones aparecerán aquí"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستظهر اتصالاتك هنا"
+          }
         }
       }
     },
@@ -365,6 +580,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падзяліцеся інтэрнэтам або падключыцеся праз сябра — спасылкі перадаюцца ў месэнджары."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte tu internet o conéctate a través de un amigo: los enlaces se envían por mensajería."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شارك الإنترنت لديك أو اتصل عبر صديق: تُرسَل الروابط عبر تطبيقات المراسلة."
           }
         }
       }
@@ -389,6 +616,18 @@
             "state": "translated",
             "value": "СТВАРЫЦЬ СПАСЫЛКУ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CREAR UN ENLACE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء رابط"
+          }
         }
       }
     },
@@ -411,6 +650,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падзяліцца інтэрнэтам"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparte tu internet"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "شارك الإنترنت لديك"
           }
         }
       }
@@ -435,6 +686,18 @@
             "state": "translated",
             "value": "Дашліце спасылку таму, каму давяраеце."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envía el enlace a alguien de confianza."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسل الرابط إلى شخص تثق به."
+          }
         }
       }
     },
@@ -457,6 +720,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ЁСЦЬ СПАСЫЛКА?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿TIENES UN ENLACE?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل لديك رابط؟"
           }
         }
       }
@@ -481,6 +756,18 @@
             "state": "translated",
             "value": "Падключыцца праз сябра"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conéctate a través de un amigo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصل عبر صديق"
+          }
         }
       }
     },
@@ -503,6 +790,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Устаўце спасылку, якую даслаў сябар."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pega el enlace que te enviaron."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصق الرابط الذي أرسله إليك صديق."
           }
         }
       }
@@ -527,6 +826,18 @@
             "state": "translated",
             "value": "СПАСЫЛКА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENLACE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرابط"
+          }
         }
       }
     },
@@ -549,6 +860,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "СТВОРАНА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CREADO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ الإنشاء"
           }
         }
       }
@@ -573,6 +896,18 @@
             "state": "translated",
             "value": "АПОШНЯЯ АКТЫЎНАСЦЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÚLTIMA ACTIVIDAD"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر نشاط"
+          }
         }
       }
     },
@@ -595,6 +930,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Раздача ідзе"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás compartiendo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة مفعّلة"
           }
         }
       }
@@ -619,6 +966,18 @@
             "state": "translated",
             "value": "Ваш інтэрнэт даступны па гэтай спасылцы."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu internet está disponible a través de este enlace."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإنترنت لديك متاح عبر هذا الرابط."
+          }
         }
       }
     },
@@ -641,6 +1000,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Раздача"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة"
           }
         }
       }
@@ -665,6 +1036,18 @@
             "state": "translated",
             "value": "Уключыце, каб падзяліцца інтэрнэтам."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actívalo para compartir tu internet."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّلها لمشاركة الإنترنت لديك."
+          }
         }
       }
     },
@@ -687,6 +1070,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падключана"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متصل"
           }
         }
       }
@@ -747,6 +1142,42 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Todo el tráfico de este iPhone pasa por %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Todo el tráfico de este Mac pasa por %@."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمر كل حركة البيانات من جهاز iPhone هذا عبر %@."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "تمر كل حركة البيانات من جهاز Mac هذا عبر %@."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -769,6 +1200,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падключэнне"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاتصال"
           }
         }
       }
@@ -793,6 +1236,18 @@
             "state": "translated",
             "value": "Уключыце, каб накіраваць трафік праз сябра."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actívala para que tu tráfico pase por un amigo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فعّله لتمرير حركة بياناتك عبر صديق."
+          }
         }
       }
     },
@@ -815,6 +1270,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ПАДЗЯЛІЦЦА ЗНОЎ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPARTIR DE NUEVO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة مجددًا"
           }
         }
       }
@@ -839,6 +1306,18 @@
             "state": "translated",
             "value": "Каб выдаліць, спыніце раздачу."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para eliminarlo, primero deja de compartir."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للحذف، أوقف المشاركة أولًا."
+          }
         }
       }
     },
@@ -861,6 +1340,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ВЫДАЛІЦЬ РАЗДАЧУ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ELIMINAR ENLACE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف المشاركة"
           }
         }
       }
@@ -885,6 +1376,18 @@
             "state": "translated",
             "value": "ВЫДАЛІЦЬ ПАДКЛЮЧЭННЕ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ELIMINAR CONEXIÓN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف الاتصال"
+          }
         }
       }
     },
@@ -907,6 +1410,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Каб выдаліць, спачатку адключыцеся."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para eliminarla, primero desconéctate."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للحذف، اقطع الاتصال أولًا."
           }
         }
       }
@@ -931,6 +1446,18 @@
             "state": "translated",
             "value": "ПАЎТАРЫЦЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REINTENTAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة المحاولة"
+          }
         }
       }
     },
@@ -953,6 +1480,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ЗАКРЫЦЬ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CERRAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
           }
         }
       }
@@ -977,6 +1516,18 @@
             "state": "translated",
             "value": "НОВАЯ РАЗДАЧА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NUEVO ENLACE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة جديدة"
+          }
         }
       }
     },
@@ -999,6 +1550,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "СТВАРАЕМ СПАСЫЛКУ…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CREANDO ENLACE…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ إنشاء الرابط…"
           }
         }
       }
@@ -1023,6 +1586,18 @@
             "state": "translated",
             "value": "Адну секунду…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un momento…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لحظة واحدة…"
+          }
         }
       }
     },
@@ -1045,6 +1620,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спасылка з'явіцца тут — застанецца скапіраваць і адправіць."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El enlace aparecerá aquí. Después solo tienes que copiarlo y enviarlo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيظهر الرابط هنا، وما عليك بعدها إلا نسخه وإرساله."
           }
         }
       }
@@ -1069,6 +1656,18 @@
             "state": "translated",
             "value": "СКАСАВАЦЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CANCELAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إلغاء"
+          }
         }
       }
     },
@@ -1091,6 +1690,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НОВАЯ РАЗДАЧА — СПАСЫЛКА ГАТОВАЯ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NUEVO ENLACE: LISTO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة جديدة: الرابط جاهز"
           }
         }
       }
@@ -1115,6 +1726,18 @@
             "state": "translated",
             "value": "СКАПІРАВАЦЬ СПАСЫЛКУ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COPIAR ENLACE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ الرابط"
+          }
         }
       }
     },
@@ -1137,6 +1760,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Адпраўце яе ў месэнджары таму, каму давяраеце."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envíalo por mensajería a alguien de confianza."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أرسله عبر تطبيق مراسلة إلى شخص تثق به."
           }
         }
       }
@@ -1161,6 +1796,18 @@
             "state": "translated",
             "value": "НАЗВА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOMBRE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم"
+          }
         }
       }
     },
@@ -1183,6 +1830,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Мамін тэлефон"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teléfono de mamá"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هاتف أمي"
           }
         }
       }
@@ -1207,6 +1866,18 @@
             "state": "translated",
             "value": "Назва дапаможа пазнаць, хто карыстаецца вашым інтэрнэтам."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El nombre te ayuda a ver quién usa tu internet."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يساعدك الاسم على معرفة من يستخدم الإنترنت لديك."
+          }
         }
       }
     },
@@ -1229,6 +1900,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ГАТОВА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LISTO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم"
           }
         }
       }
@@ -1253,6 +1936,18 @@
             "state": "translated",
             "value": "Падключэнне %lld"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión %lld"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال %lld"
+          }
         }
       }
     },
@@ -1275,6 +1970,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Невядомае падключэнне"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión sin nombre"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال بلا اسم"
           }
         }
       }
@@ -1299,6 +2006,18 @@
             "state": "translated",
             "value": "НОВАЕ ПАДКЛЮЧЭННЕ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NUEVA CONEXIÓN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اتصال جديد"
+          }
         }
       }
     },
@@ -1321,6 +2040,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ССЫЛКА НА ПАДКЛЮЧЭННЕ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENLACE DE CONEXIÓN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط الاتصال"
           }
         }
       }
@@ -1345,6 +2076,18 @@
             "state": "translated",
             "value": "Гэта не падобна на спасылку Spora."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto no parece un enlace de Spora."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يبدو هذا رابطًا من Spora."
+          }
         }
       }
     },
@@ -1367,6 +2110,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НАЗВА — НЕАБАВЯЗКОВА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NOMBRE (OPCIONAL)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاسم (اختياري)"
           }
         }
       }
@@ -1391,6 +2146,18 @@
             "state": "translated",
             "value": "Дом Даны"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casa de Dana"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "منزل دانا"
+          }
         }
       }
     },
@@ -1413,6 +2180,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Назва дапаможа пазнаць, чыё гэта падключэнне."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El nombre te ayuda a reconocer de quién es."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يساعدك الاسم على معرفة صاحب الاتصال."
           }
         }
       }
@@ -1437,6 +2216,18 @@
             "state": "translated",
             "value": "ЗАХАВАЦЬ ПАДКЛЮЧЭННЕ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GUARDAR CONEXIÓN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ الاتصال"
+          }
         }
       }
     },
@@ -1456,6 +2247,18 @@
           }
         },
         "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spora.to/s/…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "spora.to/s/…"
+          }
+        },
+        "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "spora.to/s/…"
@@ -1483,6 +2286,18 @@
             "state": "translated",
             "value": "Стварыць спасылку для раздачы…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear un enlace…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء رابط مشاركة…"
+          }
         }
       }
     },
@@ -1505,6 +2320,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падключыцца праз спасылку…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectar con un enlace…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاتصال عبر رابط…"
           }
         }
       }
@@ -1529,6 +2356,18 @@
             "state": "translated",
             "value": "Адкрыць Spora"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir Spora"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح Spora"
+          }
         }
       }
     },
@@ -1551,6 +2390,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Гэта не падобна на спасылку Spora."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Esto no parece un enlace de Spora."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يبدو هذا رابطًا من Spora."
           }
         }
       }
@@ -1575,6 +2426,18 @@
             "state": "translated",
             "value": "Не атрымалася падключыцца. Праверце інтэрнэт і паспрабуйце зноў."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo conectar. Revisa tu conexión a internet e inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الاتصال. تحقق من اتصالك بالإنترنت وحاول مجددًا."
+          }
         }
       }
     },
@@ -1597,6 +2460,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Для гэтай спасылкі патрэбна навейшая версія Spora. Абнавіце праграму і паспрабуйце яшчэ раз."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este enlace necesita una versión más reciente de Spora. Actualiza la app e inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج هذا الرابط إلى إصدار أحدث من Spora. حدّث التطبيق وحاول مجددًا."
           }
         }
       }
@@ -1621,6 +2496,18 @@
             "state": "translated",
             "value": "На прыладзе, якая дзеліцца гэтым падключэннем, старая версія Spora. Папрасіце таго, хто прыслаў спасылку, абнавіць там Spora."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dispositivo que comparte esta conexión tiene una versión anterior de Spora. Pide a quien te envió el enlace que actualice Spora allí."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجهاز الذي يشارك هذا الاتصال لديه إصدار أقدم من Spora. اطلب ممن أرسل إليك الرابط تحديث Spora على ذلك الجهاز."
+          }
         }
       }
     },
@@ -1643,6 +2530,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не атрымалася пачаць раздачу. Праверце інтэрнэт і паспрабуйце зноў."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo empezar a compartir. Revisa tu conexión a internet e inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر بدء المشاركة. تحقق من اتصالك بالإنترنت وحاول مجددًا."
           }
         }
       }
@@ -1667,6 +2566,18 @@
             "state": "translated",
             "value": "Spora патрэбен дазвол на VPN. Паспрабуйце зноў і дазвольце запыт."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora necesita permiso de VPN para conectarse. Inténtalo de nuevo y acepta la solicitud de VPN."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج Spora إلى إذن VPN للاتصال. حاول مجددًا واسمح بطلب VPN."
+          }
         }
       }
     },
@@ -1689,6 +2600,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не атрымалася наладзіць VPN-тунэль. Перазапусціце Spora і паспрабуйце зноў."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo configurar el túnel VPN. Reinicia la app e inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر إعداد نفق VPN. أعد تشغيل التطبيق وحاول مجددًا."
           }
         }
       }
@@ -1713,6 +2636,18 @@
             "state": "translated",
             "value": "Нешта пайшло не так. Паспрабуйце зноў."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algo salió mal. Inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حدث خطأ ما. حاول مجددًا."
+          }
         }
       }
     },
@@ -1735,6 +2670,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Раздача ідзе"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estás compartiendo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة مفعّلة"
           }
         }
       }
@@ -1759,6 +2706,18 @@
             "state": "translated",
             "value": "Дзялюся: %@."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartiendo: %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة جارية: %@."
+          }
         }
       }
     },
@@ -1781,6 +2740,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падключана"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conectado"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متصل"
           }
         }
       }
@@ -1805,6 +2776,18 @@
             "state": "translated",
             "value": "Ваш трафік ідзе праз %@."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu tráfico pasa por %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمر حركة بياناتك عبر %@."
+          }
         }
       }
     },
@@ -1827,6 +2810,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Падключэнне страчана"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión perdida"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقطع الاتصال"
           }
         }
       }
@@ -1851,6 +2846,18 @@
             "state": "translated",
             "value": "Не атрымалася падключыцца праз %@."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo conectar a través de %@."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الاتصال عبر %@."
+          }
         }
       }
     },
@@ -1873,6 +2880,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Спыніць усё"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detener todo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف الكل"
           }
         }
       }
@@ -1897,6 +2916,18 @@
             "state": "translated",
             "value": "Паўтарыць"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة المحاولة"
+          }
         }
       }
     },
@@ -1919,6 +2950,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Закрыць"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cerrar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
           }
         }
       }
@@ -1943,6 +2986,18 @@
             "state": "translated",
             "value": "НАЛАДЫ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AJUSTES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
+          }
         }
       }
     },
@@ -1965,6 +3020,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рэтранслятары"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetidores"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المُرحِّلات"
           }
         }
       }
@@ -1989,6 +3056,18 @@
             "state": "translated",
             "value": "РЭТРАНСЛЯТАРЫ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "REPETIDORES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المُرحِّلات"
+          }
         }
       }
     },
@@ -2011,6 +3090,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Тэлеметрыя"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telemetría"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القياس عن بُعد"
           }
         }
       }
@@ -2035,6 +3126,18 @@
             "state": "translated",
             "value": "ТЭЛЕМЕТРЫЯ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TELEMETRÍA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القياس عن بُعد"
+          }
         }
       }
     },
@@ -2057,6 +3160,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рэтранслятары Spora"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los de Spora"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلات Spora"
           }
         }
       }
@@ -2081,6 +3196,18 @@
             "state": "translated",
             "value": "Spora і вашы (%lld)"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los de Spora y los tuyos (%lld)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلات Spora ومُرحِّلاتك (%lld)"
+          }
         }
       }
     },
@@ -2103,6 +3230,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Толькі вашы (%lld)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo los tuyos (%lld)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلاتك فقط (%lld)"
           }
         }
       }
@@ -2127,6 +3266,18 @@
             "state": "translated",
             "value": "Няма: новыя спасылкі стварыць нельга"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ninguno: no se pueden crear enlaces nuevos"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد: لا يمكن إنشاء روابط جديدة"
+          }
         }
       }
     },
@@ -2149,6 +3300,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Уключана"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activada"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مفعّل"
           }
         }
       }
@@ -2173,6 +3336,18 @@
             "state": "translated",
             "value": "Выключана"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivada"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف"
+          }
         }
       }
     },
@@ -2195,6 +3370,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зараз недаступная"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No disponible ahora mismo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير متاح الآن"
           }
         }
       }
@@ -2219,6 +3406,18 @@
             "state": "translated",
             "value": "Выкарыстоўваць рэтранслятары Spora"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Usar los repetidores de Spora"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدام مُرحِّلات Spora"
+          }
         }
       }
     },
@@ -2241,6 +3440,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Гатова да працы."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todo listo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جاهزة."
           }
         }
       }
@@ -2265,6 +3476,18 @@
             "state": "translated",
             "value": "Правяраем…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comprobando…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحقق…"
+          }
         }
       }
     },
@@ -2287,6 +3510,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не ўдалося звязацца са Spora. Spora будзе спрабаваць зноў."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo contactar con Spora. Se seguirá intentando."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الوصول إلى Spora. ستستمر المحاولة."
           }
         }
       }
@@ -2311,6 +3546,18 @@
             "state": "translated",
             "value": "Рэтранслятары Spora зараз недаступныя для гэтай прылады."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los repetidores de Spora no están disponibles para este dispositivo ahora mismo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلات Spora غير متاحة لهذا الجهاز الآن."
+          }
         }
       }
     },
@@ -2333,6 +3580,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рэтранслятары Spora зараз недаступныя. Spora паспрабуе зноў, калі вы наступным разам адкрыеце праграму."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los repetidores de Spora no están disponibles ahora mismo. Spora volverá a intentarlo la próxima vez que la abras."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلات Spora غير متاحة الآن. سيحاول Spora مجددًا عند فتحه في المرة القادمة."
           }
         }
       }
@@ -2357,6 +3616,18 @@
             "state": "translated",
             "value": "ВАШЫ РЭТРАНСЛЯТАРЫ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TUS REPETIDORES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلاتك"
+          }
         }
       }
     },
@@ -2379,6 +3650,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рэтранслятары, якія трымаеце вы самі або той, каму вы давяраеце. Працуюць разам з рэтранслятарамі Spora або без іх."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repetidores que mantienes tú o alguien de confianza. Funcionan junto con los de Spora o por su cuenta."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلات تشغّلها بنفسك أو يشغّلها شخص تثق به. تعمل إلى جانب مُرحِّلات Spora أو وحدها."
           }
         }
       }
@@ -2403,6 +3686,18 @@
             "state": "translated",
             "value": "ТОКЕН ЗАДАДЗЕНЫ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CON TOKEN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مع رمز وصول"
+          }
         }
       }
     },
@@ -2425,6 +3720,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "БЕЗ ТОКЕНА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIN TOKEN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بلا رمز وصول"
           }
         }
       }
@@ -2449,6 +3756,18 @@
             "state": "translated",
             "value": "ДАДАЦЬ РЭТРАНСЛЯТАР"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AÑADIR UN REPETIDOR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة مُرحِّل"
+          }
         }
       }
     },
@@ -2471,6 +3790,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Змяніць"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل"
           }
         }
       }
@@ -2495,6 +3826,18 @@
             "state": "translated",
             "value": "Выдаліць рэтранслятар"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar repetidor"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة المُرحِّل"
+          }
         }
       }
     },
@@ -2517,6 +3860,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Без рэтранслятараў новыя спасылкі стварыць нельга."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin repetidores no se pueden crear enlaces nuevos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "من دون مُرحِّلات لا يمكن إنشاء روابط جديدة."
           }
         }
       }
@@ -2541,6 +3896,18 @@
             "state": "translated",
             "value": "Рэтранслятары ўваходзяць у кожную спасылку. Гэтыя налады дзейнічаюць для спасылак, якія вы створыце далей, а ў ранейшых спасылак рэтранслятары не мяняюцца."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los repetidores forman parte de cada enlace. Estos ajustes se aplican a los enlaces que crees a partir de ahora; los que ya tienes conservan sus repetidores."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المُرحِّلات جزء من كل رابط. تنطبق هذه الإعدادات على الروابط التي تنشئها من الآن فصاعدًا؛ أما الروابط الموجودة لديك فتحتفظ بمُرحِّلاتها."
+          }
         }
       }
     },
@@ -2563,6 +3930,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НОВЫ РЭТРАНСЛЯТАР"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AÑADIR UN REPETIDOR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة مُرحِّل"
           }
         }
       }
@@ -2587,6 +3966,18 @@
             "state": "translated",
             "value": "ЗМЕНА РЭТРАНСЛЯТАРА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EDITAR REPETIDOR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل المُرحِّل"
+          }
         }
       }
     },
@@ -2609,6 +4000,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ваш рэтранслятар"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu repetidor"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مُرحِّلك"
           }
         }
       }
@@ -2633,6 +4036,18 @@
             "state": "translated",
             "value": "АДРАС РЭТРАНСЛЯТАРА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DIRECCIÓN DEL REPETIDOR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عنوان المُرحِّل"
+          }
         }
       }
     },
@@ -2655,6 +4070,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "хост:порт. Для рэтранслятара на іншым пратаколе дадайце ў пачатак nz/ або tcptls/."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "host:puerto. Para un repetidor con otro protocolo, pon nz/ o tcptls/ delante."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بالصيغة ⁦host:port⁩. إذا كان المُرحِّل يستخدم بروتوكولًا آخر، ضع ⁦nz/⁩ أو ⁦tcptls/⁩ في البداية."
           }
         }
       }
@@ -2679,6 +4106,18 @@
             "state": "translated",
             "value": "ТОКЕН — НЕАБАВЯЗКОВА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TOKEN (OPCIONAL)"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رمز الوصول (اختياري)"
+          }
         }
       }
     },
@@ -2701,6 +4140,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Калі рэтранслятар яго патрабуе"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si el repetidor lo pide"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إذا كان المُرحِّل يطلبه"
           }
         }
       }
@@ -2725,6 +4176,18 @@
             "state": "translated",
             "value": "Ён адпраўляецца рэтранслятару і ніколі не трапляе ў вашы спасылкі."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se envía al repetidor y nunca forma parte de tus enlaces."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُرسَل إلى المُرحِّل ولا يدخل أبدًا في روابطك."
+          }
         }
       }
     },
@@ -2747,6 +4210,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Увядзіце адрас у выглядзе хост:порт, напрыклад relay.example.org:443."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escríbela como host:puerto, por ejemplo relay.example.org:443."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أدخله بالصيغة ⁦host:port⁩، مثل ⁦relay.example.org:443⁩."
           }
         }
       }
@@ -2771,6 +4246,18 @@
             "state": "translated",
             "value": "Невядомы пратакол. Укажыце nz/ або tcptls/ ці нічога — для пратакола па змаўчанні."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protocolo desconocido. Usa nz/ o tcptls/, o nada para el predeterminado."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بروتوكول غير معروف. استخدم ⁦nz/⁩ أو ⁦tcptls/⁩، أو لا تضع شيئًا للبروتوكول الافتراضي."
+          }
         }
       }
     },
@@ -2793,6 +4280,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "IPv6-адрас трэба ўзяць у квадратныя дужкі: [2001:db8::1]:443."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pon las direcciones IPv6 entre corchetes: [2001:db8::1]:443."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ضع عنوان IPv6 بين قوسين مربعين: ⁦[2001:db8::1]:443⁩."
           }
         }
       }
@@ -2817,6 +4316,18 @@
             "state": "translated",
             "value": "Порт павінен быць лікам ад 1 да 65535."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El puerto debe ser un número del 1 al 65535."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يجب أن يكون المنفذ رقمًا من 1 إلى 65535."
+          }
         }
       }
     },
@@ -2839,6 +4350,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Гэты рэтранслятар ужо ёсць у спісе."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este repetidor ya está en la lista."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا المُرحِّل موجود في القائمة بالفعل."
           }
         }
       }
@@ -2863,6 +4386,18 @@
             "state": "translated",
             "value": "ВЫДАЛЕННЕ РЭТРАНСЛЯТАРА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "QUITAR REPETIDOR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إزالة المُرحِّل"
+          }
         }
       }
     },
@@ -2885,6 +4420,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ужо створаныя спасылкі будуць і далей яго выкарыстоўваць, новыя — не."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los enlaces que ya creaste seguirán usándolo. Los nuevos, no."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستستمر الروابط التي أنشأتها في استخدامه، أما الروابط الجديدة فلن تستخدمه."
           }
         }
       }
@@ -2909,6 +4456,18 @@
             "state": "translated",
             "value": "ЗАХАВАЦЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GUARDAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ"
+          }
         }
       }
     },
@@ -2931,6 +4490,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ВЫДАЛІЦЬ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ELIMINAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف"
           }
         }
       }
@@ -2955,6 +4526,18 @@
             "state": "translated",
             "value": "Вы ўпэўнены?"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Seguro?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هل تريد المتابعة؟"
+          }
         }
       }
     },
@@ -2977,6 +4560,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "АДКРЫЦЬ НАЛАДЫ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ABRIR AJUSTES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح الإعدادات"
           }
         }
       }
@@ -3001,6 +4596,18 @@
             "state": "translated",
             "value": "СТВАРЫЦЬ НОВУЮ СПАСЫЛКУ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CREAR UN ENLACE NUEVO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء رابط جديد"
+          }
         }
       }
     },
@@ -3023,6 +4630,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Па іх мы бачым, дзе і як сеткі блакуюць Spora, і выпраўляем праблемы."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nos muestran dónde y cómo las redes bloquean Spora, y nos ayudan a resolver problemas."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تبيّن لنا أين وكيف تحجب الشبكات Spora، وتساعدنا على حل المشكلات."
           }
         }
       }
@@ -3047,6 +4666,18 @@
             "state": "translated",
             "value": "Калі тэлеметрыя выключана, нічога не адпраўляецца. Але Spora ўсё роўна прыкладна раз на дзень пытаецца ў нас, ці не патрабуе яе ваш акаўнт, і калі патрабуе — уключае яе і паведамляе вам пра гэта. Справаздача дадаецца да водгуку і адпраўляецца, толькі калі вы самі яе адправіце."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Con la telemetría desactivada, no se envía nada. Aun así, Spora nos consulta más o menos una vez al día si tu cuenta la exige; si es así, la activa y te avisa. Los comentarios llevan un informe, que solo sale cuando tú lo envías."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند إيقاف القياس عن بُعد لا يُرسَل شيء. ومع ذلك يسألنا Spora مرة في اليوم تقريبًا هل يتطلبه حسابك، فإن كان كذلك فعّله وأخبرك. تُرفَق الملاحظات بتقرير لا يُرسَل إلا عندما ترسله أنت."
+          }
         }
       }
     },
@@ -3069,6 +4700,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Адпраўляць тэлеметрыю аўтаматычна"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar telemetría automáticamente"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال بيانات القياس عن بُعد تلقائيًا"
           }
         }
       }
@@ -3093,6 +4736,18 @@
             "state": "translated",
             "value": "Апошняя адпраўка не прайшла. Spora паспрабуе яшчэ раз."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El último envío no se completó. Spora volverá a intentarlo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يكتمل الإرسال الأخير. سيحاول Spora مجددًا."
+          }
         }
       }
     },
@@ -3115,6 +4770,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не ўдалося змяніць наладу. Паспрабуйце яшчэ раз."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo cambiar el ajuste. Inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر تغيير الإعداد. حاول مجددًا."
           }
         }
       }
@@ -3139,6 +4806,18 @@
             "state": "translated",
             "value": "Тэлеметрыя зараз недаступная. Spora паспрабуе зноў, калі вы наступным разам адкрыеце праграму; водгук са справаздачай можна даслаць і так."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La telemetría no está disponible ahora mismo. Spora volverá a intentarlo la próxima vez que la abras; aún puedes enviar comentarios con un informe."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القياس عن بُعد غير متاح الآن. سيحاول Spora مجددًا عند فتحه في المرة القادمة؛ وما زال بإمكانك إرسال ملاحظات مع تقرير."
+          }
         }
       }
     },
@@ -3161,6 +4840,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ID ПРЫЛАДЫ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ID DEL DISPOSITIVO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معرّف الجهاز"
           }
         }
       }
@@ -3185,6 +4876,18 @@
             "state": "translated",
             "value": "Паведаміце яго, калі звяртаецеся ў падтрымку."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indícalo cuando escribas a soporte."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اذكره عند التواصل مع الدعم."
+          }
         }
       }
     },
@@ -3207,6 +4910,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "АПОШНЯЯ АДПРАЎКА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ÚLTIMO ENVÍO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "آخر إرسال"
           }
         }
       }
@@ -3231,6 +4946,18 @@
             "state": "translated",
             "value": "Яшчэ не было"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد بعد"
+          }
         }
       }
     },
@@ -3253,6 +4980,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ТЭЛЕМЕТРЫЯ АБАВЯЗКОВАЯ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TELEMETRÍA OBLIGATORIA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القياس عن بُعد مطلوب"
           }
         }
       }
@@ -3277,6 +5016,18 @@
             "state": "translated",
             "value": "Тэлеметрыя застаецца ўключанай"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La telemetría sigue activada"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يبقى القياس عن بُعد مفعّلًا"
+          }
         }
       }
     },
@@ -3299,6 +5050,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Для вашага акаўнта тэлеметрыя абавязковая (хутчэй за ўсё, таму што вы ўдзельнічаеце ў акцыі). Вы можаце пакінуць яе ўключанай, увайсці ў іншы акаўнт або звярнуцца ў падтрымку."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu cuenta exige que la telemetría esté activada (lo más probable es que sea porque te apuntaste a una promoción). Puedes dejarla activada, iniciar sesión con otra cuenta o escribir a soporte."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتطلب حسابك تفعيل القياس عن بُعد (والأرجح أن السبب هو اشتراكك في عرض ترويجي). يمكنك إبقاؤه مفعّلًا، أو تسجيل الدخول بحساب آخر، أو التواصل مع الدعم."
           }
         }
       }
@@ -3323,6 +5086,18 @@
             "state": "translated",
             "value": "ПАКІНУЦЬ УКЛЮЧАНАЙ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEJARLA ACTIVADA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إبقاؤه مفعّلًا"
+          }
         }
       }
     },
@@ -3345,6 +5120,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НАПІСАЦЬ У ПАДТРЫМКУ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ESCRIBIR A SOPORTE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التواصل مع الدعم"
           }
         }
       }
@@ -3369,6 +5156,18 @@
             "state": "translated",
             "value": "ДАСЛАЦЬ ВОДГУК"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENVIAR COMENTARIOS"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال ملاحظات"
+          }
         }
       }
     },
@@ -3391,6 +5190,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Дапамажыце нам стаць лепшымі"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayúdanos a mejorar"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ساعدنا على التحسين"
           }
         }
       }
@@ -3415,6 +5226,18 @@
             "state": "translated",
             "value": "Раскажыце, што пайшло не так або што можна палепшыць."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuéntanos qué falló o qué podría ir mejor."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخبرنا بما حدث من خطأ أو بما يمكن تحسينه."
+          }
         }
       }
     },
@@ -3437,6 +5260,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Да водгуку дадаецца дыягнастычная справаздача: запісы пра падключэнні, журнал праграмы і звесткі пра збоі за апошнія дні. Адпраўляеце яе вы самі — праз праграму на ваш выбар."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se adjunta un informe de diagnóstico: los registros de conexión, el registro de la app y los informes de fallos de los últimos días. Lo envías tú, desde la app que elijas."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُرفَق بها تقرير تشخيصي: سجلات الاتصال وسجل التطبيق وتقارير الأعطال من الأيام القليلة الماضية. أنت من يرسلها، من التطبيق الذي تختاره."
           }
         }
       }
@@ -3461,6 +5296,18 @@
             "state": "translated",
             "value": "ТЭМА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ASUNTO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الموضوع"
+          }
         }
       }
     },
@@ -3483,6 +5330,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Знікае падключэнне"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La conexión se corta"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الاتصال ينقطع باستمرار"
           }
         }
       }
@@ -3507,6 +5366,18 @@
             "state": "translated",
             "value": "ПАВЕДАМЛЕННЕ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MENSAJE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرسالة"
+          }
         }
       }
     },
@@ -3529,6 +5400,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Што здарылася?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Qué pasó?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ماذا حدث؟"
           }
         }
       }
@@ -3553,6 +5436,18 @@
             "state": "translated",
             "value": "ДАСЛАЦЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENVIAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال"
+          }
         }
       }
     },
@@ -3575,6 +5470,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "РЫХТУЕМ…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PREPARANDO…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جارٍ التحضير…"
           }
         }
       }
@@ -3599,6 +5506,18 @@
             "state": "translated",
             "value": "Амаль гатова"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya casi está"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أوشكت على الانتهاء"
+          }
         }
       }
     },
@@ -3621,6 +5540,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Завяршыце адпраўку ў выбранай праграме: пакуль вы гэтага не зробіце, да нас нічога не дойдзе. Калі праграма спытае адрас — ён ніжэй."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Termina el envío en la app que elegiste: hasta que lo hagas, no nos llega nada. Si esa app te pide una dirección, usa la de abajo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكمل الإرسال في التطبيق الذي اخترته: لن يصلنا شيء قبل ذلك. إذا طلب ذلك التطبيق عنوانًا، فاستخدم العنوان أدناه."
           }
         }
       }
@@ -3645,6 +5576,18 @@
             "state": "translated",
             "value": "Не ўдалося прыкласці дыягнастычную справаздачу — паведамленне пойдзе без яе."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo adjuntar el informe de diagnóstico, así que tu mensaje va sin él."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر إرفاق التقرير التشخيصي، لذا ستُرسَل رسالتك من دونه."
+          }
         }
       }
     },
@@ -3667,6 +5610,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "АДРАС ПАДТРЫМКІ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DIRECCIÓN DE SOPORTE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عنوان الدعم"
           }
         }
       }
@@ -3691,6 +5646,18 @@
             "state": "translated",
             "value": "ВЫБРАЦЬ ПРАГРАМУ ЯШЧЭ РАЗ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ELEGIR OTRA VEZ UNA APP"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار تطبيق مجددًا"
+          }
         }
       }
     },
@@ -3713,6 +5680,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Раздача зараз недаступная. Перазапусціце праграму і паспрабуйце яшчэ раз."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede compartir ahora mismo. Reinicia la app e inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة غير متاحة الآن. أعد تشغيل التطبيق وحاول مجددًا."
           }
         }
       }
@@ -3737,6 +5716,18 @@
             "state": "translated",
             "value": "Няма рэтранслятараў для новай спасылкі. Уключыце рэтранслятары Spora або дадайце свае ў наладах."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay repetidores con los que crear un enlace. Activa los de Spora o añade los tuyos en Ajustes."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد مُرحِّلات لإنشاء رابط. فعّل مُرحِّلات Spora أو أضف مُرحِّلاتك في الإعدادات."
+          }
         }
       }
     },
@@ -3759,6 +5750,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не ўдалося атрымаць рэтранслятары ад Spora. Праверце інтэрнэт-злучэнне і паспрабуйце яшчэ раз."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudieron obtener los repetidores de Spora. Revisa tu conexión a internet e inténtalo de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّر الحصول على المُرحِّلات من Spora. تحقق من اتصالك بالإنترنت وحاول مجددًا."
           }
         }
       }
@@ -3783,6 +5786,18 @@
             "state": "translated",
             "value": "У Spora зараз няма для вас рэтранслятараў. Паспрабуйце пазней або дадайце свае ў наладах."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora no tiene repetidores para ti ahora mismo. Inténtalo más tarde o añade los tuyos en Ajustes."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس لدى Spora مُرحِّلات لك الآن. حاول لاحقًا، أو أضف مُرحِّلاتك في الإعدادات."
+          }
         }
       }
     },
@@ -3805,6 +5820,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Налады"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
           }
         }
       }
@@ -3829,6 +5856,18 @@
             "state": "translated",
             "value": "Назад"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atrás"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجوع"
+          }
         }
       }
     },
@@ -3851,6 +5890,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НАЛАДЫ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AJUSTES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات"
           }
         }
       }
@@ -3875,6 +5926,18 @@
             "state": "translated",
             "value": "ЗВАРОТНАЯ СУВЯЗЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMENTARIOS"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظات"
+          }
         }
       }
     },
@@ -3897,6 +5960,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Налады…"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإعدادات…"
           }
         }
       }
@@ -3921,6 +5996,18 @@
             "state": "translated",
             "value": "Даслаць водгук…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enviar comentarios…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال ملاحظات…"
+          }
         }
       }
     },
@@ -3944,6 +6031,18 @@
             "state": "translated",
             "value": "Праверыць абнаўленні…"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Buscar actualizaciones…"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التحقق من وجود تحديثات…"
+          }
         }
       }
     },
@@ -3963,6 +6062,18 @@
           }
         },
         "be": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "relay.example.org:443"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "relay.example.org:443"
+          }
+        },
+        "ar": {
           "stringUnit": {
             "state": "translated",
             "value": "relay.example.org:443"
@@ -4026,6 +6137,42 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cada enlace necesita al menos un repetidor: a través de él, las personas con las que compartes llegan a tu iPhone por primera vez. Una vez conectadas, Spora intenta pasar a una ruta directa."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Cada enlace necesita al menos un repetidor: a través de él, las personas con las que compartes llegan a tu Mac por primera vez. Una vez conectadas, Spora intenta pasar a una ruta directa."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يحتاج كل رابط إلى مُرحِّل واحد على الأقل: من خلاله يصل من تشارك معهم إلى جهاز iPhone لديك أول مرة. وبعد اتصالهم، يحاول Spora الانتقال إلى مسار مباشر."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يحتاج كل رابط إلى مُرحِّل واحد على الأقل: من خلاله يصل من تشارك معهم إلى جهاز Mac لديك أول مرة. وبعد اتصالهم، يحاول Spora الانتقال إلى مسار مباشر."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4081,6 +6228,42 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Spora дае іх бясплатна. Усё, што праз іх праходзіць, абаронена скразным шыфраваннем; яны бачаць адрасы ўдзельнікаў і аб'ём перададзеных даных. Каб імі карыстацца, гэты Mac рэгіструецца ў Spora."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora los ofrece gratis. Lo que pasa por ellos va cifrado de extremo a extremo; ven las direcciones que intervienen y cuántos datos se mueven. Para usarlos, este iPhone se registra en Spora."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora los ofrece gratis. Lo que pasa por ellos va cifrado de extremo a extremo; ven las direcciones que intervienen y cuántos datos se mueven. Para usarlos, este Mac se registra en Spora."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يشغّلها Spora مجانًا. يبقى ما يمر عبرها مشفّرًا من طرف إلى طرف؛ وهي ترى العناوين المعنية وكمية البيانات المنقولة. لاستخدامها، يُسجَّل جهاز iPhone هذا لدى Spora."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يشغّلها Spora مجانًا. يبقى ما يمر عبرها مشفّرًا من طرف إلى طرف؛ وهي ترى العناوين المعنية وكمية البيانات المنقولة. لاستخدامها، يُسجَّل جهاز Mac هذا لدى Spora."
                 }
               }
             }
@@ -4144,6 +6327,42 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora guarda en este iPhone un registro de cada conexión, un registro de la app e informes de fallos. Con la telemetría activada, se nos envían automáticamente, por la red que estés usando. Contienen direcciones de red: la tuya, tal como la ve internet, y las de los dispositivos y servidores con los que se conecta Spora. También vemos la dirección desde la que llega cada envío."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Spora guarda en este Mac un registro de cada conexión, un registro de la app e informes de fallos. Con la telemetría activada, se nos envían automáticamente, por la red que estés usando. Contienen direcciones de red: la tuya, tal como la ve internet, y las de los dispositivos y servidores con los que se conecta Spora. También vemos la dirección desde la que llega cada envío."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يحتفظ Spora على جهاز iPhone هذا بسجل لكل اتصال وبسجل للتطبيق وبتقارير الأعطال. عند تفعيل القياس عن بُعد، تُرسَل إلينا تلقائيًا عبر أي شبكة تستخدمها. وهي تحتوي على عناوين شبكة: عنوانك كما يراه الإنترنت، وعناوين الأجهزة والخوادم التي يتصل بها Spora. ونرى أيضًا العنوان الذي يأتي منه كل إرسال."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "يحتفظ Spora على جهاز Mac هذا بسجل لكل اتصال وبسجل للتطبيق وبتقارير الأعطال. عند تفعيل القياس عن بُعد، تُرسَل إلينا تلقائيًا عبر أي شبكة تستخدمها. وهي تحتوي على عناوين شبكة: عنوانك كما يراه الإنترنت، وعناوين الأجهزة والخوادم التي يتصل بها Spora. ونرى أيضًا العنوان الذي يأتي منه كل إرسال."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4203,6 +6422,42 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Este enlace ya no funciona: se restablecieron los datos de Spora en este iPhone. Crea un enlace nuevo y vuelve a enviarlo."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Este enlace ya no funciona: se restablecieron los datos de Spora en este Mac. Crea un enlace nuevo y vuelve a enviarlo."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم يعد هذا الرابط يعمل: أُعيد ضبط بيانات Spora على جهاز iPhone هذا. أنشئ رابطًا جديدًا وأرسله مجددًا."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "لم يعد هذا الرابط يعمل: أُعيد ضبط بيانات Spora على جهاز Mac هذا. أنشئ رابطًا جديدًا وأرسله مجددًا."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4225,6 +6480,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ПАКАЗАЦЬ СПРАВАЗДАЧУ Ў FINDER"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MOSTRAR EL INFORME EN EL FINDER"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إظهار التقرير في فايندر"
           }
         }
       }
@@ -4249,6 +6516,18 @@
             "state": "translated",
             "value": "НОВАЯ СПАСЫЛКА"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENLACE NUEVO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط جديد"
+          }
         }
       }
     },
@@ -4271,6 +6550,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НОВАЯ СПАСЫЛКА — ГАТОВАЯ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENLACE NUEVO: LISTO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رابط جديد: جاهز"
           }
         }
       }
@@ -4295,6 +6586,18 @@
             "state": "translated",
             "value": "Спасылка не створаная"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se creó el enlace"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُنشأ الرابط"
+          }
         }
       }
     },
@@ -4317,6 +6620,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "АДНАРАЗОВАЯ НАЛАДА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONFIGURACIÓN ÚNICA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعداد لمرة واحدة"
           }
         }
       }
@@ -4341,6 +6656,18 @@
             "state": "translated",
             "value": "Дазвольце сеткавае пашырэнне Spora"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite la extensión de red de Spora"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمح بملحق الشبكة الخاص بتطبيق Spora"
+          }
         }
       }
     },
@@ -4363,6 +6690,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spora падключаецца праз сеткавае пашырэнне, і macOS адзін раз просіць яго дазволіць."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora se conecta mediante una extensión de red, y macOS te pide que la permitas una vez."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتصل Spora عبر ملحق شبكة، ويطلب منك macOS السماح به مرة واحدة."
           }
         }
       }
@@ -4387,6 +6726,18 @@
             "state": "translated",
             "value": "Адкрыйце Сістэмныя налады, націсніце кнопку інфармацыі побач з сеткавымі пашырэннямі і ўключыце Spora. macOS можа спытаць пароль. Потым дазвольце Spora дадаць канфігурацыю VPN."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Ajustes del Sistema, haz clic en el botón de información junto a «Extensiones de red» y activa Spora. Es posible que macOS te pida la contraseña. Después, permite que Spora añada su configuración de VPN."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح إعدادات النظام، وانقر زر المعلومات بجانب «ملحقات الشبكة»، ثم فعّل Spora. قد يطلب macOS كلمة السر. بعد ذلك اسمح لتطبيق Spora بإضافة تكوين VPN الخاص به."
+          }
         }
       }
     },
@@ -4409,6 +6760,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Адкрыйце Сістэмныя налады, знайдзіце паведамленне пра заблакаванае сістэмнае ПЗ ад Spora і дазвольце яго. macOS можа спытаць пароль. Потым дазвольце Spora дадаць канфігурацыю VPN."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre Ajustes del Sistema, busca el aviso de que se ha bloqueado el software del sistema de Spora y haz clic en «Permitir». Es posible que macOS te pida la contraseña. Después, permite que Spora añada su configuración de VPN."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "افتح إعدادات النظام، وابحث عن الملاحظة التي تفيد بحظر برامج النظام من Spora، ثم انقر «سماح». قد يطلب macOS كلمة السر. بعد ذلك اسمح لتطبيق Spora بإضافة تكوين VPN الخاص به."
           }
         }
       }
@@ -4433,6 +6796,18 @@
             "state": "translated",
             "value": "АДКРЫЦЬ НАЛАДЫ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ABRIR AJUSTES DEL SISTEMA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "فتح إعدادات النظام"
+          }
         }
       }
     },
@@ -4455,6 +6830,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Сеткавае пашырэнне Spora яшчэ не дазволена. Падключыцеся зноў і дазвольце яго ў Сістэмных наладах."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La extensión de red de Spora aún no está permitida. Conéctate de nuevo y permítela en Ajustes del Sistema."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُسمح بعد بملحق الشبكة الخاص بتطبيق Spora. اتصل مجددًا واسمح به في إعدادات النظام."
           }
         }
       }
@@ -4479,6 +6866,18 @@
             "state": "translated",
             "value": "Перамясціце Spora ў папку праграм і падключыцеся зноў."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve Spora a la carpeta Aplicaciones y conéctate de nuevo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقل Spora إلى مجلد «التطبيقات»، ثم اتصل مجددًا."
+          }
         }
       }
     },
@@ -4501,6 +6900,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ЯШЧЭ АДЗІН КРОК"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UN PASO MÁS"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطوة أخرى"
           }
         }
       }
@@ -4525,6 +6936,18 @@
             "state": "translated",
             "value": "Перамясціце Spora ў папку праграм"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mueve Spora a Aplicaciones"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "انقل Spora إلى «التطبيقات»"
+          }
         }
       }
     },
@@ -4547,6 +6970,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Цяпер Spora працуе проста з вобраза дыска, а падключацца macOS дазваляе толькі з папкі праграм. Закрыйце Spora, у акне вобраза дыска перацягніце Spora на папку Applications і запускайце адтуль."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora se está ejecutando desde la imagen de disco, pero macOS solo le permite conectarse desde la carpeta Aplicaciones. Sal de Spora, arrástrala a la carpeta «Applications» en la ventana de la imagen de disco y ábrela desde Aplicaciones."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل Spora الآن من صورة القرص، لكن macOS لا يسمح له بالاتصال إلا من مجلد «التطبيقات». أنهِ Spora، واسحبه إلى مجلد «Applications» في نافذة صورة القرص، ثم افتحه من «التطبيقات»."
           }
         }
       }
@@ -4571,6 +7006,18 @@
             "state": "translated",
             "value": "Цяпер Spora працуе не з папкі праграм, а падключацца macOS дазваляе толькі адтуль. Закрыйце Spora, перамясціце Spora ў папку праграм і запускайце адтуль."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora se está ejecutando fuera de la carpeta Aplicaciones, pero macOS solo le permite conectarse desde ella. Sal de Spora, muévela a Aplicaciones y ábrela desde allí."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يعمل Spora الآن من خارج مجلد «التطبيقات»، لكن macOS لا يسمح له بالاتصال إلا من داخله. أنهِ Spora، وانقله إلى «التطبيقات»، ثم افتحه من هناك."
+          }
         }
       }
     },
@@ -4593,6 +7040,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ЗАКРЫЦЬ І ПАКАЗАЦЬ У FINDER"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SALIR Y MOSTRAR EN EL FINDER"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء وإظهار في فايندر"
           }
         }
       }
@@ -4617,6 +7076,18 @@
             "state": "translated",
             "value": "ЗАКРЫЦЬ SPORA"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SALIR DE SPORA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنهاء Spora"
+          }
         }
       }
     },
@@ -4639,6 +7110,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НЕ ЗАРАЗ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AHORA NO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ليس الآن"
           }
         }
       }
@@ -4663,6 +7146,18 @@
             "state": "translated",
             "value": "ПЕРШ ЧЫМ ПАЧАЦЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ANTES DE EMPEZAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قبل أن تبدأ"
+          }
         }
       }
     },
@@ -4686,6 +7181,18 @@
             "state": "translated",
             "value": "Што збірае Spora"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué recopila Spora"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما الذي يجمعه Spora"
+          }
         }
       }
     },
@@ -4708,6 +7215,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Рэгістрацыя прылады."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registro del dispositivo."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تسجيل الجهاز."
           }
         }
       }
@@ -4768,6 +7287,42 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Los repetidores de Spora están activados de forma predeterminada. Para usarlos, este iPhone se registra en Spora y envía un ID de dispositivo aleatorio, una huella de su clave, la plataforma y la versión de la app. Puedes desactivarlos en Ajustes › Repetidores."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Los repetidores de Spora están activados de forma predeterminada. Para usarlos, este Mac se registra en Spora y envía un ID de dispositivo aleatorio, una huella de su clave, la plataforma y la versión de la app. Puedes desactivarlos en Ajustes › Repetidores."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "مُرحِّلات Spora مفعّلة افتراضيًا. لاستخدامها، يُسجَّل جهاز iPhone هذا لدى Spora ويرسل معرّف جهاز عشوائيًا وبصمة مفتاحه والمنصة وإصدار التطبيق. يمكنك إيقافها في الإعدادات › المُرحِّلات."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "مُرحِّلات Spora مفعّلة افتراضيًا. لاستخدامها، يُسجَّل جهاز Mac هذا لدى Spora ويرسل معرّف جهاز عشوائيًا وبصمة مفتاحه والمنصة وإصدار التطبيق. يمكنك إيقافها في الإعدادات › المُرحِّلات."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -4790,6 +7345,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Журналы рэтранслятараў."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Registros de los repetidores."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سجلات المُرحِّلات."
           }
         }
       }
@@ -4814,6 +7381,18 @@
             "state": "translated",
             "value": "Калі вы карыстаецеся рэтранслятарамі Spora, яны запісваюць IP-адрасы абедзвюх прылад, час і колькі даных прайшло. Мы захоўваем гэтыя журналы 90 дзён, каб абслугоўваць рэтранслятары і разбіраць скаргі на злоўжыванні. Змесціва трафіку туды не трапляе: у рэтранслятараў няма ключоў."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando usas los repetidores de Spora, estos registran las direcciones IP de ambos dispositivos, la fecha y la hora, y cuántos datos pasaron. Conservamos estos registros durante 90 días, para mantener los repetidores y atender denuncias de abuso. Nunca el contenido: los repetidores no tienen las claves."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عند استخدامك مُرحِّلات Spora، تسجّل عنواني IP للجهازين والوقت وكمية البيانات المنقولة. نحتفظ بهذه السجلات 90 يومًا لتشغيل المُرحِّلات ومعالجة بلاغات إساءة الاستخدام. ولا تسجّل المحتوى أبدًا: فالمُرحِّلات لا تملك المفاتيح."
+          }
         }
       }
     },
@@ -4837,6 +7416,18 @@
             "state": "translated",
             "value": "Тэлеметрыя."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telemetría."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "القياس عن بُعد."
+          }
         }
       }
     },
@@ -4859,6 +7450,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Па змаўчанні выключана; уключыць яе можна ў раздзеле «Налады › Тэлеметрыя». Яна адпраўляе нам запісы пра падключэнні, журнал праграмы і звесткі пра збоі, у якіх ёсць IP-адрасы: так мы бачым, дзе сеткі блакуюць Spora, і выпраўляем памылкі. Акаўнт можа патрабаваць тэлеметрыю, напрыклад для акцыі; калі ваш патрабуе, Spora вам пра гэта скажа."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desactivada de forma predeterminada; puedes activarla en Ajustes › Telemetría. Nos envía registros de conexión, el registro de la app e informes de fallos, que contienen direcciones IP, para que podamos ver dónde las redes bloquean Spora y resolver problemas. Una cuenta puede exigirla, por ejemplo por una promoción; Spora te avisa si es el caso de la tuya."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متوقف افتراضيًا؛ يمكنك تفعيله في الإعدادات › القياس عن بُعد. يرسل إلينا سجلات الاتصال وسجل التطبيق وتقارير الأعطال، وهي تحتوي على عناوين IP، لنرى أين تحجب الشبكات Spora ونحل المشكلات. قد يتطلبه حساب ما، من أجل عرض ترويجي مثلًا؛ ويخبرك Spora إن كان حسابك كذلك."
           }
         }
       }
@@ -4915,6 +7518,42 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "На гэтым Mac."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En este iPhone."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "En este Mac."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "على جهاز iPhone هذا."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "على جهاز Mac هذا."
                 }
               }
             }
@@ -4978,6 +7617,42 @@
               }
             }
           }
+        },
+        "es": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Si compartes tu conexión, este iPhone guarda durante 90 días un registro de las direcciones a las que llegan las conexiones que pasan por él. Ese registro nunca sale de este iPhone. La persona a través de la que te conectas guarda en su dispositivo el mismo tipo de registro de tus conexiones."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Si compartes tu conexión, este Mac guarda durante 90 días un registro de las direcciones a las que llegan las conexiones que pasan por él. Ese registro nunca sale de este Mac. La persona a través de la que te conectas guarda en su dispositivo el mismo tipo de registro de tus conexiones."
+                }
+              }
+            }
+          }
+        },
+        "ar": {
+          "variations": {
+            "device": {
+              "iphone": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إذا شاركت اتصالك، يحتفظ جهاز iPhone هذا مدة 90 يومًا بسجل للعناوين التي تصل إليها الاتصالات المارة عبره. لا يغادر هذا السجل جهاز iPhone هذا أبدًا. ومن تتصل عبره يحتفظ على جهازه بسجل من النوع نفسه لاتصالاتك."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "إذا شاركت اتصالك، يحتفظ جهاز Mac هذا مدة 90 يومًا بسجل للعناوين التي تصل إليها الاتصالات المارة عبره. لا يغادر هذا السجل جهاز Mac هذا أبدًا. ومن تتصل عبره يحتفظ على جهازه بسجل من النوع نفسه لاتصالاتك."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -5000,6 +7675,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Чаго мы ніколі не збіраем."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que nunca recopilamos."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما لا نجمعه أبدًا."
           }
         }
       }
@@ -5024,6 +7711,18 @@
             "state": "translated",
             "value": "Змесціва вашага трафіку і сайты, якія вы наведваеце. Адзінае выключэнне: калі вы падключаецеся праз адзін з уласных VPN-сервераў Spora, яго журнал адрасоў, куды ідуць вашы злучэнні, трапляе да нас."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ni el contenido de tu tráfico ni los sitios que visitas. La única excepción: cuando te conectas a través de uno de los servidores VPN de Spora, recibimos su registro de las direcciones a las que llegan tus conexiones."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "محتوى حركة بياناتك والمواقع التي تزورها. الاستثناء الوحيد: عندما تتصل عبر أحد خوادم VPN التابعة لـ Spora، يصل إلينا سجله للعناوين التي تصل إليها اتصالاتك."
+          }
         }
       }
     },
@@ -5046,6 +7745,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ПРАЦЯГНУЦЬ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CONTINUAR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "متابعة"
           }
         }
       }
@@ -5070,6 +7781,18 @@
             "state": "translated",
             "value": "ПАЛІТЫКА ПРЫВАТНАСЦІ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LEER LA POLÍTICA DE PRIVACIDAD"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة سياسة الخصوصية"
+          }
         }
       }
     },
@@ -5092,6 +7815,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Палітыка прыватнасці"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياسة الخصوصية"
           }
         }
       }
@@ -5116,6 +7851,18 @@
             "state": "translated",
             "value": "Адкрыецца ў браўзеры"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se abre en tu navegador"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تُفتح في متصفحك"
+          }
         }
       }
     },
@@ -5138,6 +7885,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Прыватнасць"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacidad"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية"
           }
         }
       }
@@ -5162,6 +7921,18 @@
             "state": "translated",
             "value": "ПРЫВАТНАСЦЬ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PRIVACIDAD"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الخصوصية"
+          }
         }
       }
     },
@@ -5184,6 +7955,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Што збірае Spora, палітыка прыватнасці"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Qué recopila Spora y la política de privacidad"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما الذي يجمعه Spora، وسياسة الخصوصية"
           }
         }
       }
@@ -5208,6 +7991,18 @@
             "state": "translated",
             "value": "Палітыка прыватнасці"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سياسة الخصوصية"
+          }
         }
       }
     },
@@ -5230,6 +8025,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "НАЗАД"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ATRÁS"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "رجوع"
           }
         }
       }
@@ -5254,6 +8061,18 @@
             "state": "translated",
             "value": "ПАДРАБЯЗНАСЦІ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DETALLES"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التفاصيل"
+          }
         }
       }
     },
@@ -5276,6 +8095,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ВЕРСІЯ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "VERSIÓN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإصدار"
           }
         }
       }
@@ -5300,6 +8131,18 @@
             "state": "translated",
             "value": "АДПРАВІЦЬ СПАСЫЛКУ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENVIAR ENLACE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إرسال الرابط"
+          }
         }
       }
     },
@@ -5322,6 +8165,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "СПЫНІЦЬ РАЗДАЧУ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DEJAR DE COMPARTIR"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف المشاركة"
           }
         }
       }
@@ -5346,6 +8201,18 @@
             "state": "translated",
             "value": "ПРЫГЛУШЫЦЬ ЭКРАН"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ATENUAR LA PANTALLA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعتيم الشاشة"
+          }
         }
       }
     },
@@ -5368,6 +8235,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ДАКРАНІЦЕСЯ ДА ЭКРАНА, КАБ ВЯРНУЦЦА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TOCA LA PANTALLA PARA VOLVER"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المس أي مكان للعودة"
           }
         }
       }
@@ -5392,6 +8271,18 @@
             "state": "translated",
             "value": "РАЗДАЧА ІДЗЕ"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPARTIENDO DESDE HACE"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مدة المشاركة"
+          }
         }
       }
     },
@@ -5414,6 +8305,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "ДЗЯЛЮСЯ — НЕ ЗАКРЫВАЙЦЕ SPORA"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPARTIENDO: NO CIERRES SPORA"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة جارية: أبقِ Spora مفتوحًا"
           }
         }
       }
@@ -5438,6 +8341,18 @@
             "state": "translated",
             "value": "Працуе, пакуль Spora адкрытая на гэтым iPhone."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Funciona mientras Spora está abierta en este iPhone."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعمل ما دام Spora مفتوحًا على جهاز iPhone هذا."
+          }
         }
       }
     },
@@ -5460,6 +8375,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Раздача ідзе, пакуль Spora адкрытая"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compartir funciona mientras Spora está abierta"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعمل المشاركة ما دام Spora مفتوحًا"
           }
         }
       }
@@ -5484,6 +8411,18 @@
             "state": "translated",
             "value": "На iPhone раздача становіцца на паўзу, калі вы пераходзіце ў іншую праграму або блакуеце экран. Уключайце яе, калі сябар гатовы падключыцца."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En el iPhone, se deja de compartir de forma temporal cuando cambias de app o bloqueas la pantalla. Empieza cuando la otra persona esté lista para conectarse."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "على iPhone، تتوقف المشاركة مؤقتًا عند الانتقال إلى تطبيق آخر أو قفل الشاشة. ابدأها عندما يكون صديقك مستعدًا للاتصال."
+          }
         }
       }
     },
@@ -5506,6 +8445,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не закрывайце гэты экран"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deja esta pantalla abierta"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أبقِ هذه الشاشة مفتوحة"
           }
         }
       }
@@ -5530,6 +8481,18 @@
             "state": "translated",
             "value": "Раздача стане на паўзу, калі перайсці ў іншую праграму або заблакаваць iPhone. Пакуль яна ідзе, экран не гасне сам. Калі дзеліцеся надоўга, падключыце зарадку."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La conexión compartida se pausa si cambias de app o bloqueas el iPhone. La pantalla no se apaga mientras compartes. Para una sesión larga, conecta el cargador."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تتوقف المشاركة مؤقتًا إذا انتقلت إلى تطبيق آخر أو قفلت iPhone. تبقى الشاشة مضاءة من تلقاء نفسها أثناء المشاركة. للجلسات الطويلة، صِل الجهاز بالشاحن."
+          }
         }
       }
     },
@@ -5552,6 +8515,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "РАЗДАЧА АДНОЎЛЕНА"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "COMPARTIENDO DE NUEVO"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استُؤنفت المشاركة"
           }
         }
       }
@@ -5576,6 +8551,18 @@
             "state": "translated",
             "value": "Пакуль Spora была ў фоне, раздача стаяла на паўзе: %@."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estuvo en pausa durante %@ mientras Spora estaba en segundo plano."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "توقفت مؤقتًا مدة %@ بينما كان Spora في الخلفية."
+          }
         }
       }
     },
@@ -5598,6 +8585,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Раздача на паўзе"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conexión compartida en pausa"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المشاركة متوقفة مؤقتًا"
           }
         }
       }
@@ -5622,6 +8621,18 @@
             "state": "translated",
             "value": "Пакуль вы зноў не адкрыеце Spora, %@ не зможа карыстацца вашым інтэрнэтам."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ no puede usar tu internet hasta que vuelvas a abrir Spora."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن لـ %@ استخدام الإنترنت لديك حتى تفتح Spora مجددًا."
+          }
         }
       }
     },
@@ -5644,6 +8655,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пакуль вы зноў не адкрыеце Spora, вашым інтэрнэтам ніхто не зможа карыстацца."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nadie puede usar tu internet hasta que vuelvas a abrir Spora."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يمكن لأحد استخدام الإنترنت لديك حتى تفتح Spora مجددًا."
           }
         }
       }
@@ -5668,6 +8691,18 @@
             "state": "translated",
             "value": "Дазвольце Spora дадаць VPN"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permite que Spora añada una VPN"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اسمح لتطبيق Spora بإضافة VPN"
+          }
         }
       }
     },
@@ -5690,6 +8725,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spora падключаецца праз канфігурацыю VPN, і iOS адзін раз просіць яе дазволіць."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora se conecta mediante una configuración de VPN, y iOS te pide que la permitas una vez."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتصل Spora عبر تكوين VPN، ويطلب منك iOS السماح به مرة واحدة."
           }
         }
       }
@@ -5714,6 +8761,18 @@
             "state": "translated",
             "value": "iOS спытае, ці можна Spora дадаваць канфігурацыі VPN. Націсніце «Дазволіць»."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS pregunta si Spora puede añadir configuraciones de VPN. Toca «Permitir»."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يسألك iOS هل يُسمح لتطبيق Spora بإضافة تكوينات VPN. اضغط «السماح»."
+          }
         }
       }
     },
@@ -5736,6 +8795,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Пацвердзіце код-паролем, Face ID або Touch ID."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirma con tu código, Face ID o Touch ID."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أكّد برمز الدخول أو بصمة الوجه أو بصمة الإصبع."
           }
         }
       }
@@ -5760,6 +8831,18 @@
             "state": "translated",
             "value": "Spora падключыцца. Пакуль вы падключаныя, iOS паказвае значок VPN у радку стану."
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spora se conecta. Mientras haya conexión, iOS muestra VPN en la barra de estado."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يتصل Spora. وما دمت متصلًا، يعرض iOS رمز VPN في شريط الحالة."
+          }
         }
       }
     },
@@ -5782,6 +8865,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Зваротная сувязь"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comentarios"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملاحظات"
           }
         }
       }
@@ -5806,6 +8901,18 @@
             "state": "translated",
             "value": "Раскажыце, што пайшло не так або што палепшыць"
           }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuéntanos qué falló o qué podría ir mejor"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أخبرنا بما حدث من خطأ أو بما يمكن تحسينه"
+          }
         }
       }
     },
@@ -5828,6 +8935,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "АДПРАВІЦЬ ПРАЗ ІНШУЮ ПРАГРАМУ"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ENVIAR CON OTRA APP"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الإرسال بتطبيق آخر"
           }
         }
       }

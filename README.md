@@ -38,7 +38,7 @@ The app talks to Spora's API (device registration, relay access, telemetry when 
 
 ## Languages
 
-English, Russian and Belarusian, in the String Catalog `App/Resources/Localizable.xcstrings`, always updated together.
+English, Russian, Belarusian, Spanish and Arabic, in the String Catalog `App/Resources/Localizable.xcstrings`, always updated together.
 
 ## License
 
